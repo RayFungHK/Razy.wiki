@@ -1,0 +1,114 @@
+# Agent
+
+The `Agent` object is injected into your controller's `__onInit()` and `__onLoad()` hooks. Use it to register routes, events, API commands, bridge commands, and configure module behaviour.
+
+## Route Registration
+
+### `addRoute(mixed $route, $path = null): static`
+
+Register a URL route pattern mapped to a controller closure file. The framework matches the URL left-to-right against registered patterns.
+
+#### Pattern Syntax
+
+| Token | Matches | Example |
+| --- | --- | --- |
+| `:d` | Digits only | `/user/:d` → `/user/42` |
+| `:a` | Alphanumeric | `/post/:a` → `/post/abc123` |
+| `:w` | Word chars (a-z, 0-9, \_, -) | `/tag/:w` → `/tag/my-tag` |
+| `:W` | Word + special chars | `/file/:W` → `/file/my.file` |
+| `:*` | Wildcard (anything) | `/path/:*` → `/path/a/b/c` |
+| `{min,max}` | Length constraint | `:a{3,50}` → 3-50 char alphanumeric |
+
+```php
+// Single route
+$agent->addRoute('/', 'index');
+$agent->addRoute('/user/:d', 'showUser');
+$agent->addRoute('/post/:a{3,50}', 'showPost');
+
+// Array syntax for multiple routes
+$agent->addRoute([
+    '/'           => 'index',
+    '/create'     => 'createForm',
+    '/edit/:d'    => 'editForm',
+    '/file/:*'    => 'serveFile',
+]);
+```
+
+> **ℹ️ Note:** **Closure files:** The `$path` maps to a PHP file in `controller/`. E.g. `'showUser'` → `controller/{module_code}.showUser.php`.
+
+### `addLazyRoute(mixed $route, mixed $path = null): static`
+
+Register a lazily-resolved route. The handler file is only loaded when the route is actually matched.
+
+> **💡 Tip:** **Use for:** Large modules with many routes where loading all handlers upfront would hurt startup performance.
+
+### `addShadowRoute(string $route, string $moduleCode, string $path = ''): static`
+
+Redirect a matched route to another module's handler. The URL stays the same but processing is delegated.
+
+```php
+// Delegate /admin routes to admin_panel module
+$agent->addShadowRoute('/admin', 'admin_panel', 'dashboard');
+```
+
+### `addScript($route, $path = null): self`
+
+Add a script-mode route. Scripts execute after normal routing and can produce additional output (e.g. analytics, footers).
+
+## Event Listening
+
+### `listen(mixed $event, null|string|callable $path = null): bool|array`
+
+Register event listener(s). When another module fires the event via `trigger()`, your callback runs.
+
+```php
+// Single event
+$agent->listen('user.login', 'handleUserLogin');
+
+// Multiple events
+$agent->listen([
+    'user.login'  => 'handleLogin',
+    'user.logout' => 'handleLogout',
+    'order.placed' => 'handleOrder',
+]);
+```
+
+## API & Bridge
+
+### `addAPICommand(mixed $command, ?string $path = null): static`
+
+Register a command that other modules can call via `$this->api('your_module')->commandName()`.
+
+```php
+$agent->addAPICommand('getUser', 'apiGetUser');
+$agent->addAPICommand('validateEmail', 'apiValidateEmail');
+
+// Array syntax
+$agent->addAPICommand([
+    'getUser'       => 'apiGetUser',
+    'updateProfile' => 'apiUpdateProfile',
+]);
+```
+
+### `addBridgeCommand(mixed $command, ?string $path = null): static`
+
+Register commands for cross-distributor (cross-domain) communication via the internal bridge.
+
+## Module Interaction
+
+### `await(string $moduleCode, callable $caller): static`
+
+Register a callback to execute when a specific module becomes ready. Useful when your module depends on another module's initialization.
+
+```php
+$agent->await('auth_module', function(ModuleInfo $authInfo) {
+    // auth_module is now ready, safe to use its API
+});
+```
+
+### `thread(): ThreadManager`
+
+Get the module's `ThreadManager` for spawning background processes. See [[Thread-ThreadManager|Thread & ThreadManager]].
+
+[[Controller|← PreviousController]]
+[[Routing|Next →Routing]]
