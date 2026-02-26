@@ -6,6 +6,8 @@ Understanding how Razy modules are organized on disk.
 
 Every Razy module follows a strict directory convention. The framework uses this structure to auto-discover controllers, views, API handlers, web assets, and plugins. Modules live directly under the distributor's own folder (e.g., `sites/{dist}/`) or the global `shared/module/` folder.
 
+> **New to Razy?** See the [Hello World demo module](../demo_modules/demo/hello_world/) — a 4-file minimal module with only one route and plain text output. Every file is commented explaining why each line exists.
+
 ## Canonical Layout
 
 ```

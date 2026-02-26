@@ -6,7 +6,7 @@ Every module's main class extends `Razy\Controller`. It provides lifecycle hooks
 
 When the framework boots, each module goes through a well-defined lifecycle. Override the hooks below to plug into each stage.
 
-\_\_onInit→\_\_onLoad→\_\_onReady→\_\_onDispatch→\_\_onEntry→\_\_onDispose
+\_\_onInit→\_\_onLoad→\_\_onDispatch→\_\_onRequire→\_\_onReady→\_\_onRouted/\_\_onScriptReady→\_\_onEntry→\_\_onDispose
 
 ## Lifecycle Hooks
 
@@ -139,7 +139,7 @@ Bitflags passed to `registerPluginLoader()` to tell the framework which plugin t
 | `PLUGIN_ALL` | `0b1111` | All plugin types at once |
 | `PLUGIN_TEMPLATE` | `0b0001` | Template modifiers & function tags |
 | `PLUGIN_COLLECTION` | `0b0010` | Collection processor plugins |
-| `PLUGIN_FLOWMANAGER` | `0b0100` | FlowManager flow types |
+| `PLUGIN_PIPELINE` | `0b0100` | Pipeline action types |
 | `PLUGIN_STATEMENT` | `0b1000` | Statement builder presets |
 
 ## Utility Methods
@@ -215,9 +215,11 @@ Register this module as a plugin provider using `PLUGIN_*` bitflags. The framewo
 
 | Method | Return | Description |
 | --- | --- | --- |
-| `getAssetPath()` | `string` | Module's asset URL path (CSS/JS/images) |
-| `getDataPath(string $module = '')` | `string` | Module's writable data directory |
-| `getDataPathURL(string $module = '')` | `string` | URL to data path |
+| `resolve(string $abstract)` | `mixed` | Resolve a service from the DI Container |
+| `hasService(string $abstract)` | `bool` | Check if a service is registered in the Container |
+| `getAssetPath()` | `string` | Module's webassets URL base path (e.g. `{siteURL}/webassets/{alias}/{version}/`) |
+| `getDataPath(string $module = '')` | `string` | Per-distributor writable data directory. Filesystem path: `data/{domain}-{dist}/{module}`. Pass a module code to get that module's sub-folder, or empty for the distributor root. |
+| `getDataPathURL(string $module = '')` | `string` | URL to data path: `{siteURL}/data/{module}`. Served via Apache rewrite rules that map to the filesystem data folder. |
 | `getModuleConfig()` | `Configuration` | Module's config file as Configuration |
 | `getModuleURL()` | `string` | Module's root URL |
 | `getModuleInfo()` | `ModuleInfo` | Module metadata |

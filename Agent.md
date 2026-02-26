@@ -13,11 +13,12 @@ Register a URL route pattern mapped to a controller closure file. The framework 
 | Token | Matches | Example |
 | --- | --- | --- |
 | `:d` | Digits only | `/user/:d` → `/user/42` |
-| `:a` | Alphanumeric | `/post/:a` → `/post/abc123` |
-| `:w` | Word chars (a-z, 0-9, \_, -) | `/tag/:w` → `/tag/my-tag` |
-| `:W` | Word + special chars | `/file/:W` → `/file/my.file` |
-| `:*` | Wildcard (anything) | `/path/:*` → `/path/a/b/c` |
-| `{min,max}` | Length constraint | `:a{3,50}` → 3-50 char alphanumeric |
+| `:a` | Any non-slash characters | `/post/:a` → `/post/abc-123` |
+| `:w` | Word characters (a-zA-Z, 0-9, _) | `/tag/:w` → `/tag/my_tag` |
+| `:W` | Non-word characters | `/sep/:W` → `/sep/--..` |
+| `:D` | Non-digit characters | `/code/:D` → `/code/abc` |
+| `:[regex]` | Custom character class | `:[a-z0-9-]` → custom match |
+| `{min,max}` | Length constraint | `:a{3,50}` → 3-50 non-slash characters |
 
 ```php
 // Single route

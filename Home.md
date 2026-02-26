@@ -3,10 +3,14 @@
 A modular PHP framework built for manageable development environments. Multi-site, distributor-based architecture with high performance and flexibility.
 
 PHP 8.2+
-PSR-4 / PSR-12
-238+ Tests
-82%+ Coverage
-MIT License[[Installation|Get Started →]]
+PSR-4 / PSR-11 / PSR-12 / PSR-16
+4,564 Tests
+8,178 Assertions
+MIT License
+
+[[Getting-Started-Tutorial|🚀 Tutorial — Build Your First App →]]
+[[Roadmap|🗺️ Learning Roadmap — 30 min → 1 day → 1 week →]]
+[[Installation|Get Started →]]
 [GitHub](https://github.com/rayfunghk/razy)
 
 ## Features
@@ -27,13 +31,13 @@ Run multiple sites from one codebase. Distributors manage domains, modules, and 
 
 ### Plugin System
 
-Extend Template, Collection, Statement, and FlowManager with custom plugins. Shared plugin trait across subsystems.
+Extend Template, Collection, Statement, and Pipeline with custom plugins. Shared plugin trait across subsystems.
 
 🗄️
 
 ### Database Abstraction
 
-Multi-driver support (MySQL, SQLite, MSSQL) with fluent Statement builder and Simple Syntax for shorthand SQL.
+Multi-driver support (MySQL, PostgreSQL, SQLite) with fluent Statement builder, Strategy-pattern SQL syntax builders, and Simple Syntax for shorthand SQL.
 
 🎨
 
@@ -63,7 +67,13 @@ Full CLI tooling via Razy.phar. Interactive shell, module validation, GitHub ins
 
 ### Testing Suite
 
-PHPUnit 10.5 with 238+ test cases. PSR-12 linting with PHP CS Fixer. Enterprise-grade quality.
+PHPUnit 10.5 with 4,564 tests and 8,178 assertions across 102 test classes. PSR-12 linting with PHP CS Fixer.
+
+🏗️
+
+### Dependency Injection
+
+PSR-11 compliant DI Container with auto-wiring, singleton/transient bindings, and alias support. Semantic exception hierarchy with 17 typed exceptions.
 
 ## Quick Start
 
@@ -96,13 +106,16 @@ The framework follows a pipeline from bootstrap to route execution. Each distrib
 
 | Feature | Status |
 | --- | --- |
-| GitHub Module Installer | Done |
-| Simplified Application Flow | Done |
-| App Container CLI (runapp) | Done |
-| Revamped Action & Validate | Done |
-| Cache System | Planned |
-| Thread System | Planned |
-| Table/Column Class Revamp | Planned |
+| GitHub Module Installer | ✅ Done |
+| Simplified Application Flow | ✅ Done |
+| App Container CLI (runapp) | ✅ Done |
+| Revamped Action & Validate | ✅ Done |
+| Cache System (PSR-16) | ✅ Done |
+| Thread System | ✅ Done |
+| Table/Column Class Revamp | ✅ Done |
+| DI Container (PSR-11) | ✅ Done |
+| Semantic Exception Hierarchy | ✅ Done |
+| Statement Builder Refactor | ✅ Done |
 | Cross-Distributor Communication | Planned |
 
 [[Installation|

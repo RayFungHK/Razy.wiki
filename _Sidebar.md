@@ -1,6 +1,7 @@
 ### ⭐ Start Here
 - [[Quick-Start|Quick Start (5 min)]]
 - [[Installation]]
+- [[Standalone-Mode|Standalone Mode (Lite)]]
 - [[Getting-Started-Tutorial|Tutorial]]
 - [[Roadmap|Learning Roadmap]]
 - [[Module-System|Module System]]

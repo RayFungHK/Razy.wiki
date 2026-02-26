@@ -54,6 +54,8 @@ return [
 ];
 ```
 
+> **`require` vs `prerequisite`:** The `require` key declares dependencies on **other Razy modules** (resolved by the module loader at startup). The `prerequisite` key declares dependencies on **Composer packages** from Packagist or a private mirror (resolved by `PrerequisiteResolver` + `PackageManager` when you run `php Razy.phar compose <distcode>`). Packages are extracted into `autoload/{distributor_code}/` with per-distributor isolation. See [[Packaging-Distribution|Packaging & Distribution]] for details.
+
 ## Controller Pattern
 
 Controllers use the anonymous class pattern, extending `Razy\Controller`:

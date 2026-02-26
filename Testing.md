@@ -1,6 +1,6 @@
 # Testing
 
-Razy uses **PHPUnit 10.5** for testing with **4,406 test cases**, **7,557 assertions**, and **87 skipped tests** across **95 test classes**. The framework follows **PSR-12** coding standards enforced by PHP CS Fixer.
+Razy uses **PHPUnit 10.5** for testing with **4,564 test cases**, **8,178 assertions**, and **0 skipped tests** across **102 test classes**. The framework follows **PSR-12** coding standards enforced by PHP CS Fixer.
 
 ## Running Tests
 

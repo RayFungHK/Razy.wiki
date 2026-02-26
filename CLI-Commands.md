@@ -37,7 +37,7 @@ php Razy.phar version
 
 ```bash
 # Output
-Razy v0.5.4
+Razy v1.0-beta
 ```
 
 ### `help`
@@ -241,7 +241,7 @@ php Razy.phar sync main --yes
 
 ### `compose`
 
-Install required libraries and dependencies for a distributor as declared in its configuration.
+Install required Composer-compatible libraries and dependencies for a distributor. The command collects all `prerequisite` entries from every loaded module's `package.php`, resolves version constraints, downloads packages from Packagist (or a configured transport), and extracts them into the distributor's isolated autoload directory.
 
 ```bash
 # Usage
@@ -252,8 +252,19 @@ php Razy.phar compose <distcode>
 | --- | --- | --- |
 | `<distcode>` | Yes | Distributor code to install dependencies for |
 
+**What happens when you run `compose`:**
+
+1. The `PrerequisiteResolver` scans every module loaded by the target distributor and collects all `prerequisite` entries.
+2. Version constraints from multiple modules are merged. Conflicts (incompatible constraints for the same package) are reported as errors.
+3. The `PackageManager` fetches package metadata and downloads distribution archives.
+4. Packages are extracted into `autoload/{distcode}/` with PSR-4/PSR-0 namespace mapping.
+5. Installed versions are recorded in `autoload/lock.json`, scoped by distributor code.
+
 ```bash
 php Razy.phar compose main
+# → Collects prerequisites from all 'main' modules
+# → Downloads & extracts packages
+# → Writes autoload/lock.json
 ```
 
 ### `inspect`
@@ -481,7 +492,7 @@ php Razy.phar runapp <dist_code[@tag]>
 php Razy.phar runapp main
 
 # Example session
-Razy v0.5.4 Interactive Shell [main]
+Razy v1.0-beta Interactive Shell [main]
 > modules
 > run /api/users
 > exit
@@ -535,12 +546,12 @@ php Razy.phar bridge '{"dist":"main","command":"user.list","params":{"page":1}}'
 
 Miscellaneous utility commands.
 
-### `generate-llm-docs`
+### `generate-skills`
 
-Generate `LLM-CAS.md` documentation files from the current project structure. Creates a comprehensive architecture summary for LLM-assisted development.
+Generate `skills.md` documentation files from the current project structure. Creates a comprehensive architecture summary for LLM-assisted development.
 
 ```bash
-php Razy.phar generate-llm-docs
+php Razy.phar generate-skills
 ```
 
 ## Quick Reference
@@ -568,7 +579,7 @@ php Razy.phar generate-llm-docs
 |  | `runapp <dist>` | Interactive shell |
 |  | `routes <dist>` | List routes |
 |  | `bridge <json>` | Cross-distributor API call |
-| **Utilities** | `generate-llm-docs` | Generate LLM-CAS.md |
+| **Utilities** | `generate-skills` | Generate skills.md |
 
 [[Caddy-Worker-Mode|← PreviousCaddy Worker Mode]]
 [[API-Reference|Next →API Reference]]

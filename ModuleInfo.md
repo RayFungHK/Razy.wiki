@@ -58,8 +58,8 @@ class Controller extends Razy\Controller
         $author  = $module->getAuthor();     // 'Author'
 
         // Get paths
-        $absPath = $module->getPath();            // '/var/www/modules/vendor/my-module'
-        $relPath = $module->getPath(true);       // 'modules/vendor/my-module'
+        $absPath = $module->getPath();            // '/var/www/sites/mysite/vendor/my-module'
+        $relPath = $module->getPath(true);       // 'sites/mysite/vendor/my-module'
 
         // Check module properties
         if ($module->isShared()) {

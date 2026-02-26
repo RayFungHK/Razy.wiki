@@ -50,9 +50,18 @@ Understanding what persists and what resets between requests is critical for cor
 | Category | Behavior | Examples |
 | --- | --- | --- |
 | **Persists** | Shared across all requests | Controller class definitions, framework code, autoloader registry, module metadata |
-| **Resets** | Cleared per request | Routing tables, event bindings, closures, Agent state |
+| **Resets** | Cleared per request | Routing tables, event bindings, closures, Agent state, compiled template cache, plugin folder registrations |
 
 The framework automatically handles resetting request-scoped state. Class definitions and autoloaders persist because they are immutable and expensive to rebuild.
+
+### Worker Loop Reset Sequence
+
+Between requests, the framework performs these cleanup steps:
+
+1. `PluginManager::resetAll()` — clears all cached plugins
+2. **Re-registers default plugin folders** — Template, Collection, Statement, Pipeline (fixes the plugin folder bug)
+3. `CompiledTemplate::clearCache()` — prevents memory growth from cached template segments
+4. Application and Distributor state reset
 
 ## Best Practices
 
@@ -93,6 +102,108 @@ Benchmark results comparing traditional PHP-FPM with FrankenPHP worker mode:
 
 These gains come from eliminating per-request PHAR loading, autoloader registration, and framework bootstrapping.
 
+## Caddyfile Generation (CLI)
+
+Razy can automatically generate a production-ready Caddyfile from your `sites.inc.php` multisite configuration. This is the Caddy equivalent of `php Razy.phar rewrite` which generates `.htaccess` for Apache.
+
+### Basic Usage
+
+```bash
+# Generate Caddyfile (FrankenPHP worker mode, default)
+php Razy.phar rewrite --caddy
+
+# Generate .htaccess (Apache, default without --caddy)
+php Razy.phar rewrite
+```
+
+### Options
+
+| Option | Description | Default |
+| --- | --- | --- |
+| `--caddy` | Generate Caddyfile instead of .htaccess | Off (Apache) |
+| `--no-worker` | Use standard `php_server` instead of FrankenPHP worker mode | Worker mode on |
+| `--document-root=PATH` | Set the server document root path | `/app/public` |
+
+### Examples
+
+```bash
+# Worker mode with default document root
+php Razy.phar rewrite --caddy
+
+# Standard mode (no worker) for development
+php Razy.phar rewrite --caddy --no-worker
+
+# Custom document root
+php Razy.phar rewrite --caddy --document-root=/var/www/html
+```
+
+### What Gets Generated
+
+The generated Caddyfile includes:
+
+- **Global options** — `frankenphp` directive and `order php_server before file_server`
+- **Per-domain site blocks** — One block per domain in `sites.inc.php`, including domain aliases as additional addresses
+- **Webasset handlers** — Named matchers (`@webasset_*`) with `uri strip_prefix` + `file_server` for each module's `webassets/` directory
+- **Data mapping handlers** — Named matchers (`@data_*`) for distributor data directories
+- **Shared module paths** — Handler for `/*/shared/*` paths
+- **PHP execution** — Either `worker /app/public/index.php` (worker mode) or plain `php_server` (standard mode)
+
+### Generated Output Example
+
+For a multisite configuration with `example.com` and alias `www.example.com`:
+
+```caddy
+{
+    frankenphp
+    order php_server before file_server
+}
+
+example.com, www.example.com {
+    root * /app/public
+
+    # Webassets: mymodule
+    @webasset_mymodule_ path /webassets/mymodule/*
+    handle @webasset_mymodule_ {
+        uri strip_prefix /webassets/mymodule
+        root * sites/example.com/vendor/mymodule/1.0.0
+        file_server
+    }
+
+    # Data mapping: main
+    @data_main__0 path /data/*
+    handle @data_main__0 {
+        uri strip_prefix /data
+        root * /app/public/data/example.com-main
+        file_server
+    }
+
+    # Shared modules
+    @shared path /*/shared/*
+    handle @shared {
+        root * /app/public
+        uri replace /shared/ /shared/ 1
+        file_server
+    }
+
+    php_server {
+        worker /app/public/index.php
+    }
+}
+```
+
+### Architecture
+
+The Caddyfile generation pipeline:
+
+| Component | File | Role |
+| --- | --- | --- |
+| `CaddyfileCompiler` | `src/library/Razy/Routing/CaddyfileCompiler.php` | Compiles multisite config into Caddyfile output |
+| `caddyfile.tpl` | `src/asset/setup/caddyfile.tpl` | Razy template for Caddyfile structure |
+| `Application::updateCaddyfile()` | `src/library/Razy/Application.php` | Entry point, writes `Caddyfile` to project root |
+| `rewrite` CLI command | `src/system/terminal/rewrite.inc.php` | CLI interface with `--caddy` flag |
+
+This mirrors the existing Apache pipeline (`RewriteRuleCompiler` → `htaccess.tpl` → `Application::updateRewriteRules()`).
+
 ## Configuration
 
 Docker Compose setup for FrankenPHP worker mode:
@@ -108,10 +219,10 @@ services:
       - CADDY_WORKER_MODE=true
 ```
 
-Caddyfile configuration:
+Caddyfile configuration (manual):
 
 ```bash
-# Caddyfile
+# Caddyfile (manual example — or generate with: php Razy.phar rewrite --caddy)
 {
     frankenphp
     order php_server before file_server

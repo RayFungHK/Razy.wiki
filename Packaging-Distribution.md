@@ -47,6 +47,9 @@ return [
     'require' => [
         'vendor/other-module' => '>=1.0.0',
     ],
+    'prerequisite' => [
+        'monolog/monolog' => '^3.0',
+    ],
 ];
 ```
 
@@ -57,7 +60,8 @@ return [
 | `description` | `string` | Version-specific description |
 | `version` | `string` | Version string for this package |
 | `api_name` | `string` | Cross-module API name (used by other modules to call this module) |
-| `require` | `array` | Dependencies — module codes mapped to version constraints |
+| `require` | `array` | Razy module dependencies — module codes mapped to version constraints |
+| `prerequisite` | `array` | Composer package dependencies — `vendor/package` names mapped to version constraints (e.g., `^1.0`, `>=2.0`) |
 
 ## Version Management
 
@@ -270,6 +274,74 @@ class S3Transport implements PackageTransportInterface
 }
 ```
 
+## Compose Workflow & Per-Distributor Isolation
+
+The `compose` command installs Composer-compatible packages declared in module `prerequisite` entries. Each distributor gets its own isolated dependency tree.
+
+### How It Works
+
+1. **Collect** — The `PrerequisiteResolver` scans every loaded module's `package.php` and gathers all `prerequisite` entries for the target distributor.
+2. **Resolve** — Version constraints from multiple modules are merged. If two modules require the same package with incompatible constraints, a conflict error is raised.
+3. **Download** — The `PackageManager` fetches package metadata (from Packagist by default or a custom transport) and downloads the matching distribution archive.
+4. **Extract** — Packages are extracted into `autoload/{distributor_code}/` with their original PSR-4/PSR-0 namespace directory structure.
+5. **Lock** — Installed versions are recorded in `autoload/lock.json`, scoped by distributor code.
+
+### Running Compose
+
+```bash
+php Razy.phar compose <distcode>
+```
+
+Example:
+
+```bash
+php Razy.phar compose mysite
+# → Collects prerequisites from all mysite modules
+# → Downloads & extracts monolog/monolog ^3.0
+# → Downloads & extracts guzzlehttp/guzzle ^7.0
+# → Writes autoload/lock.json
+```
+
+### Autoload Directory Structure
+
+Packages are extracted per distributor, keeping each site's dependencies completely isolated:
+
+```
+autoload/
+├── lock.json                          # Version lock (all distributors)
+├── mysite/                            # Packages for "mysite" distributor
+│   ├── Monolog/
+│   └── GuzzleHttp/
+└── admin/                             # Packages for "admin" distributor
+    └── Monolog/
+```
+
+### lock.json
+
+The `autoload/lock.json` file records the exact installed version for each package, keyed by distributor code. This ensures reproducible installs and prevents unnecessary re-downloads:
+
+```json
+{
+    "mysite": {
+        "monolog/monolog": {
+            "version": "3.5.0",
+            "constraint": "^3.0"
+        },
+        "guzzlehttp/guzzle": {
+            "version": "7.8.1",
+            "constraint": "^7.0"
+        }
+    }
+}
+```
+
+### require vs prerequisite
+
+| Key | Purpose | Resolved By |
+| --- | --- | --- |
+| `require` | Declares dependencies on **other Razy modules** | Module loader — checks that required modules are loaded before dispatch |
+| `prerequisite` | Declares dependencies on **Composer packages** | `PrerequisiteResolver` + `PackageManager` — downloads from Packagist/mirror |
+
 ## Complete Packaging Example
 
 Here's a full end-to-end workflow for creating and distributing a module:
@@ -298,6 +370,9 @@ return [
     'require'      => [
         'vendor/auth'     => '>=1.0.0',
         'vendor/database' => '>=2.0.0',
+    ],
+    'prerequisite' => [
+        'league/commonmark' => '^2.0',
     ],
 ];
 ```

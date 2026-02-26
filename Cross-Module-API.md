@@ -6,62 +6,70 @@ The Cross-Module API allows modules to expose and consume typed commands through
 
 The flow is:
 
-1. **Provider** registers API commands via `Agent::addAPICommand()` in `__onReady()`.
-2. **Consumer** requests an API handle via `Agent::getAPI()` in `__onReady()`.
-3. Framework performs a **handshake**: calls the provider's `__onAPICall()` with the consumer's module code.
-4. If the provider grants access, the consumer receives an `API` object and can invoke commands.
+1. **Provider** registers API commands via `Agent::addAPICommand()` in `__onInit()`.
+2. **Consumer** requests an API handle via `$this->api()` in `__onReady()` (after all modules are loaded).
+3. Framework performs a **handshake**: calls the provider's `__onAPICall()` with the consumer's `ModuleInfo`.
+4. If the provider grants access, the consumer receives an `Emitter` object and can invoke commands.
 
 ## Defining an API Provider
 
 ```php
-// In controller __onReady()
-public function __onReady(Agent $agent): bool
+// In controller __onInit()
+public function __onInit(Agent $agent): bool
 {
-    // Register commands with the API
-    $agent->addAPICommand('getVersion', function() {
-        return '1.0.0';
-    });
-
-    $agent->addAPICommand('processData', function($data) {
-        // Process and return result
-        return strtoupper($data);
-    });
+    // Register API commands — second argument is a closure file path (without .php)
+    $agent->addAPICommand('getVersion', 'api/getVersion');
+    $agent->addAPICommand('processData', 'api/processData');
 
     return true;
 }
+```
+
+Then create the closure files:
+
+```php
+// controller/api/getVersion.php
+return function(): string {
+    return '1.0.0';
+};
+```
+
+```php
+// controller/api/processData.php
+return function(string $data): string {
+    return strtoupper($data);
+};
 ```
 
 ## Authorizing the Handshake
 
 ```php
 // Provider's controller
-public function __onAPICall(Agent $agent, string $moduleCode): bool
+public function __onAPICall(ModuleInfo $module, string $method, string $fqdn = ''): bool
 {
     // Grant access to specific modules
-    return in_array($moduleCode, [
+    return in_array($module->getCode(), [
         'demo/consumer_module',
         'demo/another_module',
     ]);
 }
 ```
 
-> **⚠️ Warning:** **Security:** Always validate the caller's module code in `__onAPICall()`. Returning `true` unconditionally allows any module to call your API.
+> **⚠️ Warning:** **Security:** Always validate the caller in `__onAPICall()`. Returning `true` unconditionally allows any module to call your API.
 
 ## Consuming an API
 
 ```php
 // Consumer's controller __onReady()
-public function __onReady(Agent $agent): bool
+public function __onReady(): void
 {
-    $api = $agent->getAPI('demo/provider_module');
+    $api = $this->api('demo/provider_module');
 
     if ($api) {
         // Invoke the provider's command
-        $version = $api->exec('getVersion');
-        $result  = $api->exec('processData', 'hello');
+        $version = $api->getVersion();
+        $result  = $api->processData('hello');
     }
-
-    return true;
 }
 ```
 
@@ -69,7 +77,7 @@ public function __onReady(Agent $agent): bool
 
 | Method | Return | Description |
 | --- | --- | --- |
-| `exec(string $command, ...$args)` | `mixed` | Execute a registered API command |
+| `__call(string $command, array $args)` | `mixed` | Invoke a registered API command via magic method |
 | `has(string $command)` | `bool` | Check if a command exists |
 | `getModuleCode()` | `string` | Get the provider's module code |
 
@@ -77,14 +85,14 @@ public function __onReady(Agent $agent): bool
 
 | Method | Context | Description |
 | --- | --- | --- |
-| `addAPICommand(string $name, callable $callback)` | Provider | Register a callable command in your API |
+| `addAPICommand(mixed $command, ?string $path = null)` | Provider (`__onInit`) | Register an API command mapped to a closure file path (without `.php`) |
 | `getAPI(string $moduleCode)` | Consumer | Request API handle from another module |
 
 ## Best Practices
 
-- Register API commands in `__onReady()`, not `__onInit()`, as all modules must be initialized first.
+- Register API commands in `__onInit()`, where the `Agent` is available. Use `__onReady()` to **consume** APIs.
 - Use `__onAPICall()` to whitelist consumers by module code.
-- Always check the return value of `getAPI()` — it returns `null` if the handshake is denied.
+- Always check the return value of `getAPI()` or `$this->api()` — it returns `null` if the handshake is denied.
 - Keep API commands focused and well-named to serve as a stable contract between modules.
 
 [[Event-System|← PreviousEvent System]]

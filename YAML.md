@@ -98,7 +98,7 @@ $success = YAML::dumpFile('/path/to/output.yaml', $settings);
 use Razy\YAML;
 
 // Parse a module's manifest file
-$manifest = YAML::parseFile('modules/blog/manifest.yaml');
+$manifest = YAML::parseFile('sites/mysite/blog/default/manifest.yaml');
 
 echo $manifest['module_code'];   // "blog"
 echo $manifest['version'];       // "1.2.0"

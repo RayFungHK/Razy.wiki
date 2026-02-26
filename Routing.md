@@ -1,6 +1,6 @@
 # Routing
 
-Razy provides multiple types of URL routing and command registration through the **Agent**. This includes **lazy routes** for simple path-based matching, **regex routes** for URL parameter capture, **shadow routes** for internal-only endpoints, **API commands** for cross-module communication, **bridge commands** for cross-distributor calls, and **script registration** for CLI-only routes.
+Razy provides multiple types of URL routing and command registration through the **Agent**. This includes **lazy routes** for simple path-based matching, **regex routes** for URL parameter capture, **HTTP method filtering** for RESTful endpoints, **shadow routes** for internal-only endpoints, **API commands** for cross-module communication, **bridge commands** for cross-distributor calls, and **script registration** for CLI-only routes.
 
 ## Lazy Routes
 
@@ -20,6 +20,87 @@ public function __onInit(Agent $agent): bool
 }
 ```
 
+## HTTP Method Filtering
+
+Both lazy routes and regex routes support HTTP method prefixes for RESTful routing. Prefix the route string with an HTTP method followed by a space to restrict which request methods the route will match.
+
+### Syntax
+
+```
+METHOD /path
+```
+
+If no prefix is given, the route matches **any** HTTP method (wildcard `*`).
+
+### Supported Methods
+
+| Method | Description |
+| --- | --- |
+| `GET` | Read / retrieve |
+| `POST` | Create / submit |
+| `PUT` | Replace entirely |
+| `PATCH` | Partial update |
+| `DELETE` | Remove |
+| `HEAD` | Headers only |
+| `OPTIONS` | CORS preflight / capabilities |
+| `*` | Any method (default) |
+
+### With Lazy Routes
+
+```php
+$agent->addLazyRoute([
+    '/'              => 'main',      // Any method
+    'GET /users'     => 'list',      // GET only
+    'POST /users'    => 'create',    // POST only
+    'DELETE /users'  => 'remove',    // DELETE only
+]);
+```
+
+### With Regex Routes
+
+```php
+$agent->addRoute('GET /users/(:d)', 'view');       // GET /users/42
+$agent->addRoute('PUT /users/(:d)', 'update');      // PUT /users/42
+$agent->addRoute('DELETE /users/(:d)', 'delete');   // DELETE /users/42
+$agent->addRoute('/users/(:d)', 'any_method');      // Any method
+```
+
+### Multi-Method Routes
+
+Use pipe (`|`) to allow multiple methods on a single route:
+
+```php
+$agent->addRoute('GET|POST /form', 'handle_form');
+$agent->addRoute('PUT|PATCH /users/(:d)', 'update_user');
+```
+
+### Using the Route Object
+
+The `Route` class provides a fluent `method()` setter for method constraints:
+
+```php
+use Razy\Route;
+
+$route = (new Route('handler'))->method('POST');
+$agent->addRoute('/api/submit', $route);
+
+// Chain with other Route methods
+$route = (new Route('handler'))
+    ->method('PUT')
+    ->name('user.update')
+    ->middleware($authMiddleware);
+$agent->addRoute('/users/(:d)', $route);
+```
+
+> **⚠️ Priority:** When both a method prefix and a `Route` object's `method()` are set, the Route object's method takes precedence (unless it is wildcard `*`).
+
+### How Matching Works
+
+1. The method check happens **first**, before any path matching — efficient early rejection.
+2. Routes with method `*` match any HTTP request method.
+3. In CLI mode, `$requestMethod` is `'CLI'`, so only wildcard routes match HTTP-method-filtered routes are skipped.
+4. Method matching is case-insensitive at registration (`'post'` → stored as `'POST'`).
+
 ## Regex Routes (URL Parameter Capture)
 
 Use `addRoute()` when you need to capture URL parameters like IDs, slugs, or custom patterns:
@@ -38,7 +119,7 @@ $agent->addRoute('/module/tag/(:[a-z0-9-]{1,30})', 'tag');
 | --- | --- | --- |
 | `:a` | Any non-slash characters | `hello-world_123` |
 | `:d` | Digits 0-9 | `42` |
-| `:w` | Alphabets a-zA-Z | `Widget` |
+| `:w` | Word characters (a-zA-Z, 0-9, _) | `Widget_1` |
 | `:[regex]` | Custom character class | `:[a-z0-9-]` |
 | `{n}` | Exactly n characters | `:a{6}` |
 | `{min,max}` | Length range | `:a{3,10}` |
@@ -65,30 +146,29 @@ return function (string $id): void {
 
 ## Shadow Routes
 
-Shadow routes are hidden routes that don't appear in URL matching but can be called internally by other modules or the framework itself. They are useful for internal service endpoints that should not be exposed to external HTTP requests.
+Shadow routes delegate URL handling to **another module's** controller closure while keeping the original URL unchanged. The URL is still matched and reachable — only the *executor* changes. This is useful for delegating part of your URL space to a different module without the user seeing a redirect.
 
 ```php
 public function __onInit(Agent $agent): bool
 {
-    // Register a shadow route — not reachable by URL, only internally
-    $agent->addShadowRoute('generateReport', 'shadow/report');
-    $agent->addShadowRoute('validateToken', 'shadow/validate');
+    // Delegate /admin to the admin_panel module's 'dashboard' closure
+    $agent->addShadowRoute('/admin', 'vendor/admin_panel', 'dashboard');
+
+    // If $path is omitted, the route name is used as the target path
+    $agent->addShadowRoute('/reports', 'vendor/reporting');
     return true;
 }
 ```
 
-The handler file follows the same closure pattern as regular routes:
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$route` | `string` | The URL path to match (prefixed with the current module's alias) |
+| `$moduleCode` | `string` | The target module code to delegate execution to (cannot be self) |
+| `$path` | `string` | The closure path in the target module's controller (defaults to `$route`) |
 
-```php
-<?php
-// controller/shadow/module.report.php
-return function (array $params): mixed {
-    // Generate and return report data
-    return ['status' => 'ok', 'data' => $params];
-};
-```
+At dispatch time, the matched route's `routedInfo` includes `'is_shadow' => true`, and the target module's closure is executed instead of the registering module's.
 
-> **ℹ️ Note:** Shadow routes are ideal for internal microservice-style calls between modules where you don't want external URL access.
+> **💡 Tip:** Shadow routes are ideal for delegating URL segments to specialized modules (e.g. admin panels, reporting dashboards) without URL redirects.
 
 ## Event System Integration
 
@@ -219,7 +299,9 @@ CLI scripts are invoked through the Razy CLI tool. See [[CLI-Commands|CLI Comman
 | --- | --- | --- |
 | `addLazyRoute()` | Path-segment based URL routing | HTTP |
 | `addRoute()` | Regex URL routing with parameter capture | HTTP |
-| `addShadowRoute()` | Internal-only hidden routes | Internal only |
+| Method prefix (`GET /path`) | HTTP method filtering on lazy/regex routes | HTTP |
+| `Route::method()` | Fluent HTTP method constraint on Route objects | HTTP |
+| `addShadowRoute()` | URL delegation to another module | Internal only |
 | `addAPICommand()` | Cross-module callable endpoints | Internal API |
 | `addBridgeCommand()` | Cross-distributor callable endpoints | Internal bridge |
 | `addScript()` | CLI-only route registration | CLI only |
