@@ -43,13 +43,13 @@ if (!$limiter->attempt($key, maxAttempts: 5, decaySeconds: 60)) {
 
 ### attempt()
 
-The primary method — checks if an attempt is allowed and records it in one call:
+The primary method ??checks if an attempt is allowed and records it in one call:
 
 ```php
 $key = 'api:' . $userId;
 
 if ($limiter->attempt($key, maxAttempts: 100, decaySeconds: 3600)) {
-    // Request is allowed — proceed
+    // Request is allowed ??proceed
     $remaining = $limiter->remaining($key, maxAttempts: 100);
     echo "You have {$remaining} requests remaining.";
 } else {
@@ -66,7 +66,7 @@ For finer control, use `hit()` and `tooManyAttempts()` separately:
 ```php
 // Check without recording (read-only)
 if ($limiter->tooManyAttempts($key, maxAttempts: 10)) {
-    // Already exceeded — don't process
+    // Already exceeded ??don't process
     return;
 }
 
@@ -206,7 +206,7 @@ When `sendHeaders: true` (default), the middleware sets:
 
 ### ArrayStore (Testing)
 
-In-memory store — data is lost between requests:
+In-memory store ??data is lost between requests:
 
 ```php
 use Razy\RateLimit\Store\ArrayStore;
@@ -296,7 +296,7 @@ $limiter->attempt('test', 5, 60);
 $store->setCurrentTime(1700000061);  // 61 seconds later
 $limiter->setCurrentTime(1700000061);
 
-// Window has expired — attempts reset
+// Window has expired ??attempts reset
 $limiter->attempts('test'); // 0
 ```
 
@@ -368,5 +368,5 @@ try {
 | `set` | `(string $key, int $hits, int $resetAt): void` | Store record |
 | `delete` | `(string $key): void` | Remove record |
 
-[[AuthManager|← Previous: AuthManager]]
-[[Profiler|Next: Profiler →]]
+[[??Previous: AuthManager|AuthManager]]
+[[Profiler|Next: Profiler ?�]]

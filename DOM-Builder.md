@@ -114,5 +114,5 @@ $table->append($thead);
 echo $table->saveHTML();
 ```
 
-[[Template-Engine|← PreviousTemplate Engine]]
-[[Plugin-System|Next →Plugin System]]
+[[??PreviousTemplate Engine|Template-Engine]]
+[[Next ?�Plugin System|Plugin-System]]

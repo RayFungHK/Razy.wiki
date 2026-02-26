@@ -61,7 +61,7 @@ $profiler->checkpoint('response_sent');
 
 ## Generating Reports
 
-### report() — Consecutive Comparisons
+### report() ??Consecutive Comparisons
 
 Compare consecutive checkpoints to see deltas between each step:
 
@@ -69,12 +69,12 @@ Compare consecutive checkpoints to see deltas between each step:
 // Compare all consecutive pairs
 $report = $profiler->report();
 // [
-//   'boot → routes_loaded' => [
+//   'boot ??routes_loaded' => [
 //     'execution_time' => 0.0042,
 //     'memory_usage'   => 524288,
 //     ...
 //   ],
-//   'routes_loaded → controller_executed' => [
+//   'routes_loaded ??controller_executed' => [
 //     'execution_time' => 0.0156,
 //     ...
 //   ],
@@ -86,13 +86,13 @@ $report = $profiler->report(false, 'boot', 'controller_executed', 'response_sent
 // Compare each checkpoint against __init (total from start)
 $report = $profiler->report(compareWithInit: true);
 // [
-//   '__init → boot' => [...],
-//   '__init → routes_loaded' => [...],
-//   '__init → controller_executed' => [...],
+//   '__init ??boot' => [...],
+//   '__init ??routes_loaded' => [...],
+//   '__init ??controller_executed' => [...],
 // ]
 ```
 
-### reportTo() — Single Comparison
+### reportTo() ??Single Comparison
 
 Compare a specific checkpoint against the initial baseline:
 
@@ -130,7 +130,7 @@ Each checkpoint captures the following data:
 ### How Reports Compute Deltas
 
 - **Numeric metrics** (memory, time): arithmetic difference `(checkpoint - baseline)`
-- **Array metrics** (functions, classes): `array_diff(checkpoint, baseline)` — shows **new** entries only
+- **Array metrics** (functions, classes): `array_diff(checkpoint, baseline)` ??shows **new** entries only
 
 ---
 
@@ -210,5 +210,5 @@ if (count($delta['declared_classes']) > 50) {
 | `report` | `(bool $compareWithInit = false, string ...$labels): array` | Consecutive delta report |
 | `reportTo` | `(string $label): array` | Compare checkpoint to `__init` |
 
-[[RateLimiter|← Previous: RateLimiter]]
-[[FTP-SFTP|Next: FTP & SFTP →]]
+[[??Previous: RateLimiter|RateLimiter]]
+[[FTP-SFTP|Next: FTP & SFTP ?�]]

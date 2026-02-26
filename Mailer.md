@@ -25,7 +25,7 @@ new Mailer(string $hostname, int $port = 25, int $connectionTimeout = 30, int $r
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| `$hostname` | `string` | — | SMTP server hostname |
+| `$hostname` | `string` | ??| SMTP server hostname |
 | `$port` | `int` | `25` | SMTP server port |
 | `$connectionTimeout` | `int` | `30` | Connection timeout in seconds |
 | `$responseTimeout` | `int` | `5` | Response read timeout in seconds |
@@ -75,7 +75,7 @@ if ($success) {
 
 ### sendAsync(ThreadManager $threadManager, ?string $phpBinary = null)
 
-Sends the email in a background process via `ThreadManager`, returning a `Thread` object immediately. The email payload is serialized to a temp file arranged and executed by a runner script — fully non-blocking.
+Sends the email in a background process via `ThreadManager`, returning a `Thread` object immediately. The email payload is serialized to a temp file arranged and executed by a runner script ??fully non-blocking.
 
 ```php
 $thread = $mailer->sendAsync($threadManager);
@@ -129,7 +129,7 @@ $mailer->setProtocol(Mailer::SECURE_TLSv12)
        ->setSubject('Your order has shipped')
        ->setHTML('<p>Your order #1234 is on the way.</p>');
 
-// Send in background — returns immediately
+// Send in background ??returns immediately
 $thread = $mailer->sendAsync($tm);
 
 // Continue processing the request
@@ -142,5 +142,5 @@ if ($thread->getExitCode() === 0) {
 }
 ```
 
-[[SSE|← PreviousSSE]]
-[[SimplifiedMessage|Next →SimplifiedMessage]]
+[[??PreviousSSE|SSE]]
+[[Next ?�SimplifiedMessage|SimplifiedMessage]]

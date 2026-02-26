@@ -36,9 +36,9 @@ Razy includes a full-featured **dependency injection container** with auto-wirin
 The Container implements PSR-11 compatible interfaces without requiring `psr/container` as a Composer dependency. Razy defines its own matching interfaces:
 
 ```
-PsrContainerInterface              ‚Üê get(), has()
-  ‚îî‚îÄ‚îÄ ContainerInterface            ‚Üê bind(), singleton(), scoped(), instance(), make(), tag(), ...
-        ‚îî‚îÄ‚îÄ Container (concrete)
+PsrContainerInterface              ??get(), has()
+  ?î‚??Ä ContainerInterface            ??bind(), singleton(), scoped(), instance(), make(), tag(), ...
+        ?î‚??Ä Container (concrete)
 ```
 
 ```php
@@ -76,7 +76,7 @@ $container->bind(LoggerInterface::class, FileLogger::class);
 
 ### Singleton Binding
 
-A **shared instance** ‚Äî created on first access, reused for all subsequent calls:
+A **shared instance** ??created on first access, reused for all subsequent calls:
 
 ```php
 $container->singleton(DatabasePool::class, function () {
@@ -89,7 +89,7 @@ $container->singleton(CacheService::class);
 
 ### Scoped Binding
 
-A **request-scoped singleton** ‚Äî shared within a single request scope, cleared between requests via `forgetScopedInstances()`. Designed for **worker mode** (Caddy, Swoole, RoadRunner):
+A **request-scoped singleton** ??shared within a single request scope, cleared between requests via `forgetScopedInstances()`. Designed for **worker mode** (Caddy, Swoole, RoadRunner):
 
 ```php
 $container->scoped(RequestContext::class, function () {
@@ -106,10 +106,10 @@ $container->forgetScopedInstances(); // clears scoped caches, not definitions
 
 ```
               PHP-FPM (per-request)        Worker Mode (persistent)
-              ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ        ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ
+              ?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä        ?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä
 Transient     New every make()             New every make()
 Singleton     Created once, reused         Created once, lives forever
-Scoped        ‚â° Singleton (same effect)    Created once per request,
+Scoped        ??Singleton (same effect)    Created once per request,
                                            cleared by forgetScopedInstances()
 Instance      Pre-built object             Pre-built object
 ```
@@ -125,7 +125,7 @@ $container->instance('config', $configObject);
 
 ### Conditional Binding
 
-Register only if the abstract is not already bound ‚Äî prevents accidental overrides:
+Register only if the abstract is not already bound ??prevents accidental overrides:
 
 ```php
 $container->bindIf(MyService::class, ConcreteImpl::class);
@@ -148,7 +148,7 @@ $cache = $container->get('cache'); // resolves CacheService singleton
 
 ## Resolving Services
 
-### make() ‚Äî Resolve with Parameters
+### make() ??Resolve with Parameters
 
 ```php
 // Auto-wired resolution
@@ -176,14 +176,14 @@ $service = $container->make(UserRepository::class, [
 11. Return instance
 ```
 
-### get() ‚Äî PSR-11 Resolve
+### get() ??PSR-11 Resolve
 
 ```php
 $service = $container->get(UserRepository::class);
 // Throws ContainerNotFoundException if not bound
 ```
 
-### has() ‚Äî PSR-11 Check
+### has() ??PSR-11 Check
 
 ```php
 if ($container->has(UserRepository::class)) {
@@ -191,7 +191,7 @@ if ($container->has(UserRepository::class)) {
 }
 ```
 
-### bound() ‚Äî Local Check Only
+### bound() ??Local Check Only
 
 ```php
 // Checks local bindings/instances only (no parent, no auto-wire)
@@ -211,7 +211,7 @@ The Container automatically resolves constructor dependencies using PHP reflecti
 2. Contextual binding (when/needs/give)
 3. Global make() resolution (type-hint)
 4. Default value
-5. Nullable ‚Üí null
+5. Nullable ??null
 6. Throw ContainerException
 ```
 
@@ -228,7 +228,7 @@ class UserService {
 $service = $container->make(UserService::class);
 ```
 
-> **‚ö†Ô∏è Warning:** Circular dependencies are detected and throw a `ContainerException`.
+> **?†Ô? Warning:** Circular dependencies are detected and throw a `ContainerException`.
 
 ---
 
@@ -330,7 +330,7 @@ $container->extend(CacheService::class, function (object $cache, Container $c) {
     return new MetricsCacheDecorator($cache);
 });
 
-// Resolution: CacheService ‚Üí LoggingCacheDecorator ‚Üí MetricsCacheDecorator
+// Resolution: CacheService ??LoggingCacheDecorator ??MetricsCacheDecorator
 $cache = $container->make(CacheService::class);
 ```
 
@@ -343,18 +343,18 @@ $cache = $container->make(CacheService::class);
 Three lifecycle hooks fire during resolution. Each supports **type-specific** (by class name) and **global** (wildcard `*`) callbacks:
 
 ```php
-// Before resolving ‚Äî fires before the instance is built
+// Before resolving ??fires before the instance is built
 $container->beforeResolving(UserService::class, function (string $abstract, Container $c) {
     echo "About to resolve: {$abstract}\n";
 });
 
-// During resolving ‚Äî fires after build + extenders, before afterResolving
+// During resolving ??fires after build + extenders, before afterResolving
 $container->resolving(UserService::class, function (object $instance, Container $c) {
     // Inject runtime config, set up listeners, etc.
     $instance->setDebugMode(true);
 });
 
-// After resolving ‚Äî fires last, good for audit or logging
+// After resolving ??fires last, good for audit or logging
 $container->afterResolving(UserService::class, function (object $instance, Container $c) {
     $c->make(Logger::class)->info('Resolved: ' . get_class($instance));
 });
@@ -372,10 +372,10 @@ $container->resolving(function (object $instance, Container $c) {
 **Execution order:**
 
 ```
-beforeResolving (type-specific) ‚Üí beforeResolving (global *)
-    ‚Üí build() ‚Üí extenders
-        ‚Üí resolving (type-specific) ‚Üí resolving (global *)
-            ‚Üí afterResolving (type-specific) ‚Üí afterResolving (global *)
+beforeResolving (type-specific) ??beforeResolving (global *)
+    ??build() ??extenders
+        ??resolving (type-specific) ??resolving (global *)
+            ??afterResolving (type-specific) ??afterResolving (global *)
 ```
 
 ---
@@ -411,7 +411,7 @@ $result = $container->call(function (UserRepository $repo, string $role) {
 1. Explicit $params (by name)
 2. Type-hint resolution via make()
 3. Default value
-4. Nullable ‚Üí null
+4. Nullable ??null
 5. Throw ContainerException
 ```
 
@@ -445,7 +445,7 @@ $container->onRebind(CacheService::class, function (string $abstract, ?object $o
     // $old is the previous cached instance (if any)
 });
 
-// Replace the binding ‚Äî fires onRebind callbacks, returns old cached instance
+// Replace the binding ??fires onRebind callbacks, returns old cached instance
 $oldInstance = $container->rebind(CacheService::class, function () {
     return new RedisCacheService();
 });
@@ -468,16 +468,16 @@ $container->setMaxRebindsBeforeRestart(100);
 Razy uses a hierarchical container architecture. Each module receives its own **child container** that delegates to the **Application container** (parent) for unresolved bindings:
 
 ```
-‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê
-‚îÇ            Application Container            ‚îÇ  ‚Üê Root: core services
-‚îÇ  (ContainerInterface, PluginManager, ...)   ‚îÇ
-‚îú‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚î¨‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚î¨‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚î§
-‚îÇ Module A ‚îÇ Module B ‚îÇ Module C              ‚îÇ  ‚Üê Child containers
-‚îÇ Container‚îÇ Container‚îÇ Container             ‚îÇ
-‚îÇ          ‚îÇ          ‚îÇ                       ‚îÇ
-‚îÇ Local    ‚îÇ Local    ‚îÇ Local bindings        ‚îÇ
-‚îÇ bindings ‚îÇ bindings ‚îÇ (isolated per module) ‚îÇ
-‚îî‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚î¥‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚î¥‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îò
+?å‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä??
+??           Application Container            ?? ??Root: core services
+?? (ContainerInterface, PluginManager, ...)   ??
+?ú‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?¨‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?¨‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä??
+??Module A ??Module B ??Module C              ?? ??Child containers
+??Container??Container??Container             ??
+??         ??         ??                      ??
+??Local    ??Local    ??Local bindings        ??
+??bindings ??bindings ??(isolated per module) ??
+?î‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?¥‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?¥‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä??
 ```
 
 **Resolution priority chain:**
@@ -493,13 +493,13 @@ Razy uses a hierarchical container architecture. Each module receives its own **
 **Creating child containers:**
 
 ```php
-// No createChild() method ‚Äî instantiate directly with parent reference
+// No createChild() method ??instantiate directly with parent reference
 $child = new Container($parentContainer);
 
 // Child inherits parent bindings but can override locally
 $child->singleton(MyService::class, CustomImpl::class);
 
-// Resolution: child first ‚Üí parent fallback
+// Resolution: child first ??parent fallback
 $service = $child->make(SomeService::class);
 // If not bound in child, delegates to parent
 ```
@@ -549,7 +549,7 @@ $distributor = $app->getDistributor();
 $container = $distributor->getContainer();
 ```
 
-### Module Level ‚Äî package.php Services
+### Module Level ??package.php Services
 
 Define services in your module's `package.php` to auto-register them in the module's child container:
 
@@ -649,7 +649,7 @@ try {
 | `scoped(string $abstract, string\|Closure\|null $concrete = null)` | Request-scoped singleton |
 | `scopedIf(string $abstract, string\|Closure\|null $concrete = null)` | Scoped if not bound |
 | `instance(string $abstract, object $instance)` | Pre-built object |
-| `alias(string $alias, string $abstract)` | Alias mapping (chain depth ‚â§ 10) |
+| `alias(string $alias, string $abstract)` | Alias mapping (chain depth ??10) |
 
 ### Resolution
 
@@ -694,7 +694,7 @@ try {
 | `onRebind(string $abstract, Closure $callback)` | `fn(string, ?object, Container): void` |
 | `getRebindCount(string $abstract): int` | Per-abstract rebind count |
 | `getTotalRebindCount(): int` | Sum of all rebind counts |
-| `exceedsRebindThreshold(): bool` | `true` if total ‚â• max (default 50) |
+| `exceedsRebindThreshold(): bool` | `true` if total ??max (default 50) |
 | `setMaxRebindsBeforeRestart(int $max)` | Configure threshold (min 1) |
 
 ### Cleanup
@@ -719,7 +719,7 @@ try {
 | Interface not resolved | Bound interface has no concrete class | Call `$container->singleton(Interface::class, Concrete::class)` |
 | Rebind threshold exceeded | Too many re-bindings trigger restart guard | Raise `setMaxRebindsBeforeRestart()` or fix redundant bindings |
 
-## Decision Guide ‚Äî Lifecycle Types
+## Decision Guide ??Lifecycle Types
 
 | Lifecycle | Registration | When Resolved | Best For |
 | --- | --- | --- | --- |
@@ -728,5 +728,5 @@ try {
 | **Scoped** | `scoped()` | Same instance per request cycle; reset via `forgetScopedInstances()` | Per-request auth, tenant context |
 | **Instance** | `instance()` | Pre-built object returned as-is | Test doubles, existing objects |
 
-[[Agent|‚Üê Previous: Agent]]
-[[Routing|Next: Routing ‚Üí]]
+[[??Previous: Agent|Agent]]
+[[Routing|Next: Routing ?í]]

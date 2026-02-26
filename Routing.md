@@ -10,10 +10,10 @@ Lazy routes map URL path segments to controller handler files. They start with t
 public function __onInit(Agent $agent): bool
 {
     $agent->addLazyRoute([
-        '/'      => 'main',      // ‚Üí controller/module.main.php
-        'action' => 'action',    // ‚Üí controller/module.action.php
+        '/'      => 'main',      // ??controller/module.main.php
+        'action' => 'action',    // ??controller/module.action.php
         'nested' => [
-            'deep' => 'handler',  // ‚Üí controller/nested/deep.php
+            'deep' => 'handler',  // ??controller/nested/deep.php
         ],
     ]);
     return true;
@@ -92,22 +92,22 @@ $route = (new Route('handler'))
 $agent->addRoute('/users/(:d)', $route);
 ```
 
-> **‚ö†Ô∏è Priority:** When both a method prefix and a `Route` object's `method()` are set, the Route object's method takes precedence (unless it is wildcard `*`).
+> **?†Ô? Priority:** When both a method prefix and a `Route` object's `method()` are set, the Route object's method takes precedence (unless it is wildcard `*`).
 
 ### How Matching Works
 
-1. The method check happens **first**, before any path matching ‚Äî efficient early rejection.
+1. The method check happens **first**, before any path matching ??efficient early rejection.
 2. Routes with method `*` match any HTTP request method.
 3. In CLI mode, `$requestMethod` is `'CLI'`, so only wildcard routes match HTTP-method-filtered routes are skipped.
-4. Method matching is case-insensitive at registration (`'post'` ‚Üí stored as `'POST'`).
+4. Method matching is case-insensitive at registration (`'post'` ??stored as `'POST'`).
 
 ## Regex Routes (URL Parameter Capture)
 
 Use `addRoute()` when you need to capture URL parameters like IDs, slugs, or custom patterns:
 
 ```php
-// MUST have leading slash ‚Äî absolute path from site root
-// Parentheses for capture ‚Äî (:d) captures, :d just matches
+// MUST have leading slash ??absolute path from site root
+// Parentheses for capture ??(:d) captures, :d just matches
 $agent->addRoute('/module/user/(:d)', 'user');
 $agent->addRoute('/module/article/(:a)', 'article');
 $agent->addRoute('/module/tag/(:[a-z0-9-]{1,30})', 'tag');
@@ -146,7 +146,7 @@ return function (string $id): void {
 
 ## Shadow Routes
 
-Shadow routes delegate URL handling to **another module's** controller closure while keeping the original URL unchanged. The URL is still matched and reachable ‚Äî only the *executor* changes. This is useful for delegating part of your URL space to a different module without the user seeing a redirect.
+Shadow routes delegate URL handling to **another module's** controller closure while keeping the original URL unchanged. The URL is still matched and reachable ??only the *executor* changes. This is useful for delegating part of your URL space to a different module without the user seeing a redirect.
 
 ```php
 public function __onInit(Agent $agent): bool
@@ -168,11 +168,11 @@ public function __onInit(Agent $agent): bool
 
 At dispatch time, the matched route's `routedInfo` includes `'is_shadow' => true`, and the target module's closure is executed instead of the registering module's.
 
-> **üí° Tip:** Shadow routes are ideal for delegating URL segments to specialized modules (e.g. admin panels, reporting dashboards) without URL redirects.
+> **?í° Tip:** Shadow routes are ideal for delegating URL segments to specialized modules (e.g. admin panels, reporting dashboards) without URL redirects.
 
 ## Event System Integration
 
-Routing works closely with the [[Event-System|Event System]]. Modules can listen for events dispatched by other modules during routing, allowing cross-module reactions without tight coupling.
+Routing works closely with the [[Event System|Event-System]]. Modules can listen for events dispatched by other modules during routing, allowing cross-module reactions without tight coupling.
 
 In your module's `__onInit`, use `$agent->listen()` to subscribe to events by name and bind them to handler files:
 
@@ -197,7 +197,7 @@ return function (mixed $eventData): void {
 };
 ```
 
-> **‚ÑπÔ∏è Note:** **See also:** The [[Event-System|Event System]] page covers event dispatching, listener priority, and the full event lifecycle.
+> **?πÔ? Note:** **See also:** The [[Event System|Event-System]] page covers event dispatching, listener priority, and the full event lifecycle.
 
 ## API Commands
 
@@ -235,7 +235,7 @@ $user = $this->api('user_module', 'getUser', 42);
 // Returns: ['id' => 42, 'name' => 'John Doe']
 ```
 
-> **‚ÑπÔ∏è Note:** **See also:** The [[Cross-Module-API|Cross-Module API]] page covers the full API command lifecycle, return values, and error handling.
+> **?πÔ? Note:** **See also:** The [[Cross-Module API|Cross-Module-API]] page covers the full API command lifecycle, return values, and error handling.
 
 ## Bridge Commands
 
@@ -264,7 +264,7 @@ return function (mixed ...$args): mixed {
 };
 ```
 
-> **‚ÑπÔ∏è Note:** **See also:** The [[Sites-Configuration|Sites Configuration]] page covers how to configure distributors and bridge settings between them.
+> **?πÔ? Note:** **See also:** The [[Sites Configuration|Sites-Configuration]] page covers how to configure distributors and bridge settings between them.
 
 ## Script Registration
 
@@ -291,7 +291,7 @@ return function (mixed ...$args): void {
 };
 ```
 
-CLI scripts are invoked through the Razy CLI tool. See [[CLI-Commands|CLI Commands]] for usage details.
+CLI scripts are invoked through the Razy CLI tool. See [[CLI Commands|CLI-Commands]] for usage details.
 
 ## Route Registration Summary
 
@@ -306,5 +306,5 @@ CLI scripts are invoked through the Razy CLI tool. See [[CLI-Commands|CLI Comman
 | `addBridgeCommand()` | Cross-distributor callable endpoints | Internal bridge |
 | `addScript()` | CLI-only route registration | CLI only |
 
-[[Agent|‚Üê PreviousAgent]]
-[[Event-System|Next ‚ÜíEvent System]]
+[[??PreviousAgent|Agent]]
+[[Next ?íEvent System|Event-System]]

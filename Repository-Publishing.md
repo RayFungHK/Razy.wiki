@@ -6,10 +6,10 @@ Razy uses GitHub repositories as module registries. You can publish packed modul
 
 The publishing and installation workflow:
 
-1. **Pack** â€” Create `.phar` archives from modules (see [[Packaging-Distribution|Packaging]]).
-2. **Publish** â€” Push packed modules to a GitHub repository with auto-generated `index.json`.
-3. **Install** â€” Fetch and install modules from repositories into your project.
-4. **Sync** â€” Automatically install all modules defined in a distributor's repository config.
+1. **Pack** ??Create `.phar` archives from modules (see [[Packaging|Packaging-Distribution]]).
+2. **Publish** ??Push packed modules to a GitHub repository with auto-generated `index.json`.
+3. **Install** ??Fetch and install modules from repositories into your project.
+4. **Sync** ??Automatically install all modules defined in a distributor's repository config.
 
 ## repository.inc.php
 
@@ -30,11 +30,11 @@ To host your own module repository, structure your `packages/` directory as foll
 
 ```
 packages/
-â”œâ”€â”€ index.json           // Master module index
-â”œâ”€â”€ publish.inc.php      // Publishing credentials (DO NOT COMMIT)
-â””â”€â”€ vendor/
-    â””â”€â”€ module/
-        â””â”€â”€ 1.0.0.phar   // Packed module archives
+?œâ??€ index.json           // Master module index
+?œâ??€ publish.inc.php      // Publishing credentials (DO NOT COMMIT)
+?”â??€ vendor/
+    ?”â??€ module/
+        ?”â??€ 1.0.0.phar   // Packed module archives
 ```
 
 The `packages/` directory acts as your local repository. Packed modules are stored in vendor-namespaced subdirectories, and `index.json` provides the master index for discovery.
@@ -58,7 +58,7 @@ Each module entry includes its description, author, latest version, and a list o
 
 ## publish.inc.php
 
-Credentials for pushing to a GitHub repository. **Do not commit this file** â€” add it to `.gitignore`:
+Credentials for pushing to a GitHub repository. **Do not commit this file** ??add it to `.gitignore`:
 
 ```php
 return [
@@ -77,7 +77,7 @@ The full publishing workflow: pack your modules, then publish to a GitHub reposi
 # Step 1: Pack the module
 php Razy.phar pack vendor/module 1.0.0
 
-# Step 2: Publish â€” scan, generate index, and push
+# Step 2: Publish ??scan, generate index, and push
 php Razy.phar publish --scan --push
 ```
 
@@ -153,21 +153,21 @@ return [
 
 | Key | Description |
 | --- | --- |
-| `repositories` | GitHub repositories to fetch from (URL â†’ branch) |
-| `modules` | Modules to install â€” either a version string or an array with `version` and `is_shared` |
+| `repositories` | GitHub repositories to fetch from (URL ??branch) |
+| `modules` | Modules to install ??either a version string or an array with `version` and `is_shared` |
 
 The `--dry-run` flag previews which modules would be installed without making changes. Use `--yes` to skip confirmation prompts.
 
 ## Complete Publishing & Installation Example
 
-Hereâ€™s a full workflow from packing a module to installing it on another project:
+Here?™s a full workflow from packing a module to installing it on another project:
 
 ```bash
-# === On the publisherâ€™s machine ===
+# === On the publisher?™s machine ===
 
 # 1. Pack the module
 php Razy.phar pack vendor/blog 1.2.0
-# â†’ packages/vendor/blog/1.2.0.phar
+# ??packages/vendor/blog/1.2.0.phar
 
 # 2. Configure publish credentials (packages/publish.inc.php)
 # See publish.inc.php section above
@@ -180,7 +180,7 @@ php Razy.phar publish --scan --dry-run -v
 ```
 
 ```bash
-# === On the consumerâ€™s machine ===
+# === On the consumer?™s machine ===
 
 # 1. Install a specific module version
 php Razy.phar install vendor/blog --version=1.2.0 --from-repo
@@ -196,12 +196,12 @@ php Razy.phar search blog --verbose --refresh
 ```
 
 ```php
-// Consumerâ€™s repository.inc.php (project root)
+// Consumer?™s repository.inc.php (project root)
 return [
     'https://github.com/myorg/razy-modules/' => 'main',
 ];
 
-// Consumerâ€™s distributor-level repository.inc.php (sites/mysite/repository.inc.php)
+// Consumer?™s distributor-level repository.inc.php (sites/mysite/repository.inc.php)
 return [
     'repositories' => [
         'https://github.com/myorg/razy-modules/' => 'main',
@@ -214,5 +214,5 @@ return [
 ];
 ```
 
-[[Packaging-Distribution|â† PreviousPackaging & Distribution]]
-[[Caddy-Worker-Mode|Next â†’Caddy Worker Mode]]
+[[??PreviousPackaging & Distribution|Packaging-Distribution]]
+[[Next ?’Caddy Worker Mode|Caddy-Worker-Mode]]

@@ -12,13 +12,13 @@ Register a URL route pattern mapped to a controller closure file. The framework 
 
 | Token | Matches | Example |
 | --- | --- | --- |
-| `:d` | Digits only | `/user/:d` → `/user/42` |
-| `:a` | Any non-slash characters | `/post/:a` → `/post/abc-123` |
-| `:w` | Word characters (a-zA-Z, 0-9, _) | `/tag/:w` → `/tag/my_tag` |
-| `:W` | Non-word characters | `/sep/:W` → `/sep/--..` |
-| `:D` | Non-digit characters | `/code/:D` → `/code/abc` |
-| `:[regex]` | Custom character class | `:[a-z0-9-]` → custom match |
-| `{min,max}` | Length constraint | `:a{3,50}` → 3-50 non-slash characters |
+| `:d` | Digits only | `/user/:d` ??`/user/42` |
+| `:a` | Any non-slash characters | `/post/:a` ??`/post/abc-123` |
+| `:w` | Word characters (a-zA-Z, 0-9, _) | `/tag/:w` ??`/tag/my_tag` |
+| `:W` | Non-word characters | `/sep/:W` ??`/sep/--..` |
+| `:D` | Non-digit characters | `/code/:D` ??`/code/abc` |
+| `:[regex]` | Custom character class | `:[a-z0-9-]` ??custom match |
+| `{min,max}` | Length constraint | `:a{3,50}` ??3-50 non-slash characters |
 
 ```php
 // Single route
@@ -35,13 +35,13 @@ $agent->addRoute([
 ]);
 ```
 
-> **ℹ️ Note:** **Closure files:** The `$path` maps to a PHP file in `controller/`. E.g. `'showUser'` → `controller/{module_code}.showUser.php`.
+> **?��? Note:** **Closure files:** The `$path` maps to a PHP file in `controller/`. E.g. `'showUser'` ??`controller/{module_code}.showUser.php`.
 
 ### `addLazyRoute(mixed $route, mixed $path = null): static`
 
 Register a lazily-resolved route. The handler file is only loaded when the route is actually matched.
 
-> **💡 Tip:** **Use for:** Large modules with many routes where loading all handlers upfront would hurt startup performance.
+> **?�� Tip:** **Use for:** Large modules with many routes where loading all handlers upfront would hurt startup performance.
 
 ### `addShadowRoute(string $route, string $moduleCode, string $path = ''): static`
 
@@ -109,7 +109,7 @@ $agent->await('auth_module', function(ModuleInfo $authInfo) {
 
 ### `thread(): ThreadManager`
 
-Get the module's `ThreadManager` for spawning background processes. See [[Thread-ThreadManager|Thread & ThreadManager]].
+Get the module's `ThreadManager` for spawning background processes. See [[Thread & ThreadManager|Thread-ThreadManager]].
 
-[[Controller|← PreviousController]]
-[[Routing|Next →Routing]]
+[[??PreviousController|Controller]]
+[[Next ?�Routing|Routing]]

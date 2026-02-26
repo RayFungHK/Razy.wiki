@@ -17,7 +17,7 @@ The flow is:
 // In controller __onInit()
 public function __onInit(Agent $agent): bool
 {
-    // Register API commands — second argument is a closure file path (without .php)
+    // Register API commands ??second argument is a closure file path (without .php)
     $agent->addAPICommand('getVersion', 'api/getVersion');
     $agent->addAPICommand('processData', 'api/processData');
 
@@ -55,7 +55,7 @@ public function __onAPICall(ModuleInfo $module, string $method, string $fqdn = '
 }
 ```
 
-> **⚠️ Warning:** **Security:** Always validate the caller in `__onAPICall()`. Returning `true` unconditionally allows any module to call your API.
+> **?��? Warning:** **Security:** Always validate the caller in `__onAPICall()`. Returning `true` unconditionally allows any module to call your API.
 
 ## Consuming an API
 
@@ -92,8 +92,8 @@ public function __onReady(): void
 
 - Register API commands in `__onInit()`, where the `Agent` is available. Use `__onReady()` to **consume** APIs.
 - Use `__onAPICall()` to whitelist consumers by module code.
-- Always check the return value of `getAPI()` or `$this->api()` — it returns `null` if the handshake is denied.
+- Always check the return value of `getAPI()` or `$this->api()` ??it returns `null` if the handshake is denied.
 - Keep API commands focused and well-named to serve as a stable contract between modules.
 
-[[Event-System|← PreviousEvent System]]
-[[Database|Next →Database]]
+[[??PreviousEvent System|Event-System]]
+[[Next ?�Database|Database]]

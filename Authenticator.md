@@ -45,7 +45,7 @@ $isValid = Authenticator::verifyCode($secret, '123456');
 ```php
 use Razy\Authenticator;
 
-// Default: 20 bytes → 32 Base32 characters
+// Default: 20 bytes ??32 Base32 characters
 $secret = Authenticator::generateSecret();
 
 // Custom length (minimum 16 bytes)
@@ -219,7 +219,7 @@ foreach ($codes as $code) {
     // save $hashed
 }
 
-// Show plain codes to user ONCE — they must save them
+// Show plain codes to user ONCE ??they must save them
 ```
 
 ---
@@ -274,5 +274,5 @@ $decoded = Authenticator::base32Decode('JBSWY3DP'); // 'Hello'
 | `base32Encode` | `(string $data): string` | Base32 encode |
 | `base32Decode` | `(string $encoded): string` | Base32 decode |
 
-[[Env|← Previous: Env]]
-[[AuthManager|Next: AuthManager →]]
+[[??Previous: Env|Env]]
+[[AuthManager|Next: AuthManager ?�]]

@@ -131,11 +131,11 @@ $decoded = SimplifiedMessage::Decode($msg->getHeader('path'));
 
 ## Use Cases
 
-- **Inter-Process Communication (IPC)** — Exchange structured messages between PHP processes spawned via `ThreadManager`
-- **Message Queues** — Build lightweight task queues with command-based routing and header metadata
-- **Custom Protocols over SSE** — Send structured messages through Server-Sent Events streams using `getMessage()` as the event data
-- **Socket Communication** — Use the wire format over TCP or Unix sockets for real-time bidirectional messaging
-- **Worker Coordination** — Coordinate background workers with typed commands and metadata headers
+- **Inter-Process Communication (IPC)** ??Exchange structured messages between PHP processes spawned via `ThreadManager`
+- **Message Queues** ??Build lightweight task queues with command-based routing and header metadata
+- **Custom Protocols over SSE** ??Send structured messages through Server-Sent Events streams using `getMessage()` as the event data
+- **Socket Communication** ??Use the wire format over TCP or Unix sockets for real-time bidirectional messaging
+- **Worker Coordination** ??Coordinate background workers with typed commands and metadata headers
 
-[[Mailer|← PreviousMailer]]
-[[FileReader|Next →FileReader]]
+[[??PreviousMailer|Mailer]]
+[[Next ?�FileReader|FileReader]]

@@ -1,6 +1,6 @@
 # Crypt
 
-The `Crypt` class provides simple, symmetric encryption and decryption using AES-256-CBC. It exposes only two static methods — no instantiation required.
+The `Crypt` class provides simple, symmetric encryption and decryption using AES-256-CBC. It exposes only two static methods ??no instantiation required.
 
 ## Methods
 
@@ -24,18 +24,18 @@ $encrypted = Crypt::Encrypt($plaintext, $key);
 $hexEncrypted = Crypt::Encrypt($plaintext, $key, true);
 ```
 
-When `$toHex` is `true`, the output is a hexadecimal string safe for use in URLs, query parameters, and filenames — no base64 padding characters.
+When `$toHex` is `true`, the output is a hexadecimal string safe for use in URLs, query parameters, and filenames ??no base64 padding characters.
 
 ## Decrypt
 
 ```php
 // Decrypt base64-encoded ciphertext
 $decrypted = Crypt::Decrypt($encrypted, $key);
-// → "Sensitive data here"
+// ??"Sensitive data here"
 
 // Decrypt hex-encoded ciphertext
 $decrypted = Crypt::Decrypt($hexEncrypted, $key);
-// → "Sensitive data here"
+// ??"Sensitive data here"
 ```
 
 ## Example: Encrypting API Keys
@@ -51,7 +51,7 @@ $stored = Crypt::Encrypt($apiKey, $masterKey);
 
 // Retrieve and decrypt when needed
 $originalKey = Crypt::Decrypt($stored, $masterKey);
-// → "sk_live_abc123def456"
+// ??"sk_live_abc123def456"
 ```
 
 ## Example: URL-Safe Tokens
@@ -90,5 +90,5 @@ $dsn = 'mysql:host=localhost;dbname=app';
 $pdo = new PDO($dsn, 'root', Crypt::Decrypt($dbPassword, $masterKey));
 ```
 
-[[DOM-Builder|← PreviousDOM Builder]]
-[Next →OAuth2](oauth2.html)
+[[??PreviousDOM Builder|DOM-Builder]]
+[Next ?�OAuth2](oauth2.html)

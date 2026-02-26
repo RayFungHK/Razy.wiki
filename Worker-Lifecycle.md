@@ -1,6 +1,6 @@
 # Worker Lifecycle
 
-Razy includes a **Worker Lifecycle** system for long-running processes (e.g., Caddy worker mode, Swoole, RoadRunner). It monitors file changes, manages request inflight counts, handles drain/restart signalling, and supports hot-swap rebinding ‚Äî all without restarting the entire PHP process.
+Razy includes a **Worker Lifecycle** system for long-running processes (e.g., Caddy worker mode, Swoole, RoadRunner). It monitors file changes, manages request inflight counts, handles drain/restart signalling, and supports hot-swap rebinding ??all without restarting the entire PHP process.
 
 ---
 
@@ -26,25 +26,25 @@ Razy includes a **Worker Lifecycle** system for long-running processes (e.g., Ca
 
 In worker mode, a single PHP process stays alive between HTTP requests. This means:
 
-1. **Code changes** are not picked up automatically ‚Äî the running process still uses the originally loaded classes.
+1. **Code changes** are not picked up automatically ??the running process still uses the originally loaded classes.
 2. **Configuration changes** may require a full restart.
 3. **Container rebindings** (e.g., swapping a service implementation) can be hot-applied.
 
 The Worker Lifecycle system addresses all three scenarios.
 
 ```
-Boot ‚Üí Ready ‚Üí [handle requests]
-                    ‚îÇ
+Boot ??Ready ??[handle requests]
+                    ??
               checkForChanges()
-                    ‚îÇ
-        ‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îº‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê
+                    ??
+        ?å‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?º‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä??
     ClassFile    Rebindable    Config
    (restart)   (hot-swap)   (restart)
-        ‚îÇ           ‚îÇ           ‚îÇ
+        ??          ??          ??
    beginDrain   rebind      beginDrain
-        ‚îÇ       continue        ‚îÇ
+        ??      continue        ??
    Draining                 Draining
-        ‚îÇ                       ‚îÇ
+        ??                      ??
    Terminated               Terminated
 ```
 
@@ -83,9 +83,9 @@ Classifies detected changes by severity:
 use Razy\Worker\ChangeType;
 
 ChangeType::None;         // No change detected
-ChangeType::Config;       // Configuration file changed ‚Üí requires restart
-ChangeType::Rebindable;   // Container binding changed ‚Üí can hot-swap
-ChangeType::ClassFile;    // PHP class file changed ‚Üí requires restart
+ChangeType::Config;       // Configuration file changed ??requires restart
+ChangeType::Rebindable;   // Container binding changed ??can hot-swap
+ChangeType::ClassFile;    // PHP class file changed ??requires restart
 ```
 
 ### Helper Methods
@@ -171,9 +171,9 @@ switch ($result) {
 The method internally:
 1. Checks `RestartSignal` for cross-process signals
 2. Consults `ModuleChangeDetector` for file changes
-3. If rebindable ‚Üí triggers container rebind hooks
-4. If class/config change ‚Üí recommends restart
-5. If draining and inflight = 0 (or timeout) ‚Üí recommends termination
+3. If rebindable ??triggers container rebind hooks
+4. If class/config change ??recommends restart
+5. If draining and inflight = 0 (or timeout) ??recommends termination
 
 ### Request Tracking
 
@@ -263,9 +263,9 @@ $isStale = $signal->isStale(seconds: 300);
 
 Monitors PHP files for changes using MD5 hashing. It uses `token_get_all()` to classify files as:
 
-- **Named classes** ‚Äî normal class/interface/trait/enum definitions
-- **Anonymous classes** ‚Äî files containing anonymous classes (closures, factories)
-- **Config files** ‚Äî non-class PHP files
+- **Named classes** ??normal class/interface/trait/enum definitions
+- **Anonymous classes** ??files containing anonymous classes (closures, factories)
+- **Config files** ??non-class PHP files
 
 ```php
 use Razy\Worker\ModuleChangeDetector;
@@ -430,5 +430,5 @@ echo "Swap signal sent.\n";
 | `detectAll` | `(): array` | All changes as `[path, type]` pairs |
 | `detectOverall` | `(): ChangeType` | Highest severity change |
 
-[[FTP-SFTP|‚Üê Previous: FTP & SFTP]]
-[[Error-Handling|Next: Error Handling ‚Üí]]
+[[??Previous: FTP & SFTP|FTP-SFTP]]
+[[Error-Handling|Next: Error Handling ?í]]

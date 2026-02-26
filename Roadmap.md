@@ -1,10 +1,10 @@
 # Learning Roadmap
 
-A structured path from zero to production. Pick the track that matches your available time — each level builds on the one before it.
+A structured path from zero to production. Pick the track that matches your available time ??each level builds on the one before it.
 
 ---
 
-## ⚡ 30-Minute Quick Start
+## ??30-Minute Quick Start
 
 > **Goal:** Run a working Razy module locally and understand the core loop.
 
@@ -12,23 +12,23 @@ A structured path from zero to production. Pick the track that matches your avai
 |------|-------------|----------------|
 | 1 | [Install Razy](Installation) | Composer setup, `Razy.phar build` |
 | 2 | Copy the [Hello World demo](../demo_modules/demo/hello_world/) | 4-file minimal module anatomy |
-| 3 | `php Razy.phar runapp` → `run /hello_world/` | Interactive shell, route execution |
-| 4 | Read each file's comments | `module.php` → `package.php` → controller → handler |
+| 3 | `php Razy.phar runapp` ??`run /hello_world/` | Interactive shell, route execution |
+| 4 | Read each file's comments | `module.php` ??`package.php` ??controller ??handler |
 
 **After 30 minutes you know:**
 - What a module, controller, and route handler are
 - How to run a route in the interactive shell
 - The minimum file structure every module needs
 
-➡️ **Next:** Follow the [Getting Started Tutorial](Getting-Started-Tutorial) to build a module from scratch.
+?��? **Next:** Follow the [Getting Started Tutorial](Getting-Started-Tutorial) to build a module from scratch.
 
 ---
 
-## 🛠️ 1-Day Hands-On
+## ??�?1-Day Hands-On
 
 > **Goal:** Build a multi-page app with templates, a JSON API, and event communication.
 
-### Morning — Core Module Development (3 h)
+### Morning ??Core Module Development (3 h)
 
 | # | Topic | Read | Practice |
 |---|-------|------|----------|
@@ -37,7 +37,7 @@ A structured path from zero to production. Pick the track that matches your avai
 | 3 | [Routing](Routing) | `addRoute`, `addLazyRoute`, patterns | Add `(:d)`, `(:a)`, optional segments |
 | 4 | [Controller](Controller) | Lifecycle hooks, `$this` context | Add `__onReady`, try `$this->getModuleInfo()` |
 
-### Afternoon — Templates & APIs (3 h)
+### Afternoon ??Templates & APIs (3 h)
 
 | # | Topic | Read | Practice |
 |---|-------|------|----------|
@@ -52,15 +52,15 @@ A structured path from zero to production. Pick the track that matches your avai
 - Cross-module communication via API and events
 - All the core CLI commands
 
-➡️ **Next:** Pick a track below based on your project's needs.
+?��? **Next:** Pick a track below based on your project's needs.
 
 ---
 
-## 🚀 1-Week Mastery
+## ?? 1-Week Mastery
 
 > **Goal:** Be productive in all major framework subsystems.
 
-### Day 2-3 — Data Layer
+### Day 2-3 ??Data Layer
 
 | Topic | What You'll Build |
 |-------|--------------------|
@@ -70,7 +70,7 @@ A structured path from zero to production. Pick the track that matches your avai
 | [Cache](Cache) | PSR-16 cache with TTL and namespaces |
 | [YAML](YAML) | Parse config files, dump structured data |
 
-### Day 4 — Security & Auth
+### Day 4 ??Security & Auth
 
 | Topic | What You'll Build |
 |-------|--------------------|
@@ -80,7 +80,7 @@ A structured path from zero to production. Pick the track that matches your avai
 | [Crypt](Crypt) | Encryption, hashing, signing |
 | [OAuth2](OAuth2) | Third-party login integration |
 
-### Day 5 — IO & Real-time
+### Day 5 ??IO & Real-time
 
 | Topic | What You'll Build |
 |-------|--------------------|
@@ -90,7 +90,7 @@ A structured path from zero to production. Pick the track that matches your avai
 | [WebSocket](WebSocket) | Full-duplex real-time communication |
 | [Mailer](Mailer) | SMTP email with HTML templates |
 
-### Day 6 — Architecture & Patterns
+### Day 6 ??Architecture & Patterns
 
 | Topic | What You'll Build |
 |-------|--------------------|
@@ -100,7 +100,7 @@ A structured path from zero to production. Pick the track that matches your avai
 | [DI Container](Container) | Auto-wired services, interface binding |
 | [Validation](Validation) | Input validation rules and messages |
 
-### Day 7 — Deployment & Operations
+### Day 7 ??Deployment & Operations
 
 | Topic | What You'll Build |
 |-------|--------------------|
@@ -120,7 +120,7 @@ A structured path from zero to production. Pick the track that matches your avai
 
 ## Quick Reference Card
 
-| I want to… | Start with |
+| I want to??| Start with |
 |-------------|-----------|
 | Just see it work | [Hello World demo](../demo_modules/demo/hello_world/) |
 | Build my first module | [Tutorial](Getting-Started-Tutorial) |
@@ -128,12 +128,12 @@ A structured path from zero to production. Pick the track that matches your avai
 | Add URL routes | [Routing](Routing) |
 | Render HTML pages | [Template Engine](Template-Engine) |
 | Build a JSON API | [XHR](XHR) + [Cross-Module API](Cross-Module-API) |
-| Store data in a database | [Database](Database) → [ORM](ORM) |
-| Add user login | [Session](Session) → [Auth Manager](AuthManager) |
+| Store data in a database | [Database](Database) ??[ORM](ORM) |
+| Add user login | [Session](Session) ??[Auth Manager](AuthManager) |
 | Send real-time updates | [SSE](SSE) or [WebSocket](WebSocket) |
-| Deploy to production | [Sites Configuration](Sites-Configuration) → [Caddy Worker](Caddy-Worker-Mode) |
+| Deploy to production | [Sites Configuration](Sites-Configuration) ??[Caddy Worker](Caddy-Worker-Mode) |
 | Generate a module skeleton | [CLI Commands](CLI-Commands) (`scaffold`) |
 
 ---
 
-[[Home|← Home]] | [[Installation|Next → Installation]]
+[[??Home|Home]] | [[Next ??Installation|Installation]]

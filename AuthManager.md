@@ -7,7 +7,7 @@ Razy provides a **multi-guard authentication system** with an authorization gate
 ## Table of Contents
 
 - [Quick Start](#quick-start)
-- [AuthManager — Multi-Guard](#authmanager--multi-guard)
+- [AuthManager ??Multi-Guard](#authmanager--multi-guard)
 - [Guards](#guards)
   - [CallbackGuard](#callbackguard)
   - [Custom Guards](#custom-guards)
@@ -55,7 +55,7 @@ if ($auth->check()) {
 
 ---
 
-## AuthManager — Multi-Guard
+## AuthManager ??Multi-Guard
 
 The `AuthManager` manages multiple named guards and proxies common auth methods to the default guard:
 
@@ -115,7 +115,7 @@ $guard = new CallbackGuard(
     }
 );
 
-// Lazy resolution — userResolver is called once on first user() call
+// Lazy resolution ??userResolver is called once on first user() call
 $user = $guard->user();    // calls resolver
 $user = $guard->user();    // returns cached result
 
@@ -245,7 +245,7 @@ $gate->check(['edit-post', 'delete-post'], $post);  // ALL must pass
 $gate->any(['edit-post', 'delete-post'], $post);     // at least one
 $gate->none(['edit-post', 'delete-post'], $post);    // none pass
 
-// Authorize — throws AccessDeniedException if denied
+// Authorize ??throws AccessDeniedException if denied
 $gate->authorize('edit-post', $post);
 
 // Check as specific user
@@ -261,22 +261,22 @@ Map model classes to policy classes for organized authorization:
 $gate->policy(Post::class, PostPolicy::class);
 $gate->policy(Comment::class, CommentPolicy::class);
 
-// Policy class — methods match ability names (kebab → camelCase)
+// Policy class ??methods match ability names (kebab ??camelCase)
 class PostPolicy
 {
-    // 'edit-post' → editPost()
+    // 'edit-post' ??editPost()
     public function editPost(?AuthenticatableInterface $user, Post $post): bool
     {
         return $user && $user->getAuthIdentifier() === $post->authorId;
     }
 
-    // 'delete-post' → deletePost()
+    // 'delete-post' ??deletePost()
     public function deletePost(?AuthenticatableInterface $user, Post $post): bool
     {
         return $user && $user->getAttribute('role') === 'admin';
     }
 
-    // 'create-post' → createPost()
+    // 'create-post' ??createPost()
     public function createPost(?AuthenticatableInterface $user): bool
     {
         return $user !== null;
@@ -292,7 +292,7 @@ $gate->allows('edit-post', $post);   // invokes PostPolicy::editPost()
 Before/after interceptors can override individual ability checks:
 
 ```php
-// Before — runs BEFORE ability check; return non-null to override
+// Before ??runs BEFORE ability check; return non-null to override
 $gate->before(function (?AuthenticatableInterface $user, string $ability) {
     // Super admin can do anything
     if ($user && $user->getAttribute('role') === 'superadmin') {
@@ -301,7 +301,7 @@ $gate->before(function (?AuthenticatableInterface $user, string $ability) {
     return null; // continue to normal check
 });
 
-// After — runs AFTER ability check; can override the result
+// After ??runs AFTER ability check; can override the result
 $gate->after(function (?AuthenticatableInterface $user, string $ability, bool $result) {
     // Log all authorization decisions
     logger()->info("Gate: {$ability} = " . ($result ? 'allowed' : 'denied'));
@@ -458,5 +458,5 @@ interface AuthenticatableInterface {
 | `needsRehash` | `(string $hash, string\|int\|null $algo = PASSWORD_BCRYPT, array $options = []): bool` | Check rehash needed |
 | `info` | `(string $hash): array` | Hash info |
 
-[[Authenticator|← Previous: Authenticator]]
-[[RateLimiter|Next: RateLimiter →]]
+[[??Previous: Authenticator|Authenticator]]
+[[RateLimiter|Next: RateLimiter ?�]]

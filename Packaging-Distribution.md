@@ -6,10 +6,10 @@ Razy provides a complete packaging system for versioning, archiving, and distrib
 
 The packaging workflow follows these steps:
 
-1. **Define metadata** ‚Äî Create `module.php` at the module root with module code, name, and version.
-2. **Configure versions** ‚Äî Each version folder contains a `package.php` with dependencies and API settings.
-3. **Pack** ‚Äî Use the CLI to create a `.phar` archive for distribution.
-4. **Publish** ‚Äî Push packed modules to a GitHub-based repository (see [[Repository-Publishing|Repository & Publishing]]).
+1. **Define metadata** ??Create `module.php` at the module root with module code, name, and version.
+2. **Configure versions** ??Each version folder contains a `package.php` with dependencies and API settings.
+3. **Pack** ??Use the CLI to create a `.phar` archive for distribution.
+4. **Publish** ??Push packed modules to a GitHub-based repository (see [[Repository & Publishing|Repository-Publishing]]).
 
 ## module.php
 
@@ -60,8 +60,8 @@ return [
 | `description` | `string` | Version-specific description |
 | `version` | `string` | Version string for this package |
 | `api_name` | `string` | Cross-module API name (used by other modules to call this module) |
-| `require` | `array` | Razy module dependencies ‚Äî module codes mapped to version constraints |
-| `prerequisite` | `array` | Composer package dependencies ‚Äî `vendor/package` names mapped to version constraints (e.g., `^1.0`, `>=2.0`) |
+| `require` | `array` | Razy module dependencies ??module codes mapped to version constraints |
+| `prerequisite` | `array` | Composer package dependencies ??`vendor/package` names mapped to version constraints (e.g., `^1.0`, `>=2.0`) |
 
 ## Version Management
 
@@ -69,14 +69,14 @@ A module's directory structure supports multiple versions side-by-side:
 
 ```
 {vendor}/my-module/
-‚îú‚îÄ‚îÄ module.php           // Module-level metadata
-‚îú‚îÄ‚îÄ default/             // Default version
-‚îÇ   ‚îú‚îÄ‚îÄ package.php
-‚îÇ   ‚îú‚îÄ‚îÄ controller/
-‚îÇ   ‚îî‚îÄ‚îÄ view/
-‚îî‚îÄ‚îÄ 1.0.0/               // Tagged version
-    ‚îú‚îÄ‚îÄ package.php
-    ‚îî‚îÄ‚îÄ controller/
+?ú‚??Ä module.php           // Module-level metadata
+?ú‚??Ä default/             // Default version
+??  ?ú‚??Ä package.php
+??  ?ú‚??Ä controller/
+??  ?î‚??Ä view/
+?î‚??Ä 1.0.0/               // Tagged version
+    ?ú‚??Ä package.php
+    ?î‚??Ä controller/
 ```
 
 Each version folder is self-contained with its own `package.php`, controllers, views, and assets. The framework selects the correct version based on the distributor's tag configuration.
@@ -88,11 +88,11 @@ The `modules` table in `dist.php` maps tags to version sets. This determines whi
 ```php
 'modules' => [
     '*' => [
-        'vendor/module-a' => '*',       // '*' version ‚Üí loads latest available
-        'vendor/module-b' => 'default', // 'default' ‚Üí loads default/ folder
+        'vendor/module-a' => '*',       // '*' version ??loads latest available
+        'vendor/module-b' => 'default', // 'default' ??loads default/ folder
     ],
     'v2' => [
-        'vendor/module-a' => '2.0.0',   // Specific version ‚Üí loads 2.0.0/ folder
+        'vendor/module-a' => '2.0.0',   // Specific version ??loads 2.0.0/ folder
     ],
 ],
 ```
@@ -130,7 +130,7 @@ The resulting `.phar` file can be published to a repository or manually copied t
 
 ## PackageManager & Transports
 
-The `PackageManager` class handles downloading, extracting, and version-locking Composer-compatible packages from any repository that follows the standard Packagist metadata structure. It is **transport-agnostic** ‚Äî the same repository layout works over HTTP, FTP, SFTP, SMB, or a local filesystem.
+The `PackageManager` class handles downloading, extracting, and version-locking Composer-compatible packages from any repository that follows the standard Packagist metadata structure. It is **transport-agnostic** ??the same repository layout works over HTTP, FTP, SFTP, SMB, or a local filesystem.
 
 ### Supported Transports
 
@@ -140,7 +140,7 @@ The `PackageManager` class handles downloading, extracting, and version-locking 
 | **FTP/FTPS** | `FtpTransport` | FTP mirror with TLS support | `ext-ftp` |
 | **SFTP** | `SftpTransport` | SSH-based secure file transfer | `ext-ssh2` |
 | **SMB/CIFS** | `SmbTransport` | Windows network shares, Samba | UNC paths or `smb://` stream |
-| **Local** | `LocalTransport` | Local directory or mounted drive | ‚Äî |
+| **Local** | `LocalTransport` | Local directory or mounted drive | ??|
 
 All transports implement `PackageTransportInterface`. You can create a custom transport by implementing this interface.
 
@@ -150,13 +150,13 @@ Any mirror (regardless of protocol) must expose the standard Composer repository
 
 ```
 {repository-root}/
-‚îú‚îÄ‚îÄ p2/
-‚îÇ   ‚îî‚îÄ‚îÄ vendor/
-‚îÇ       ‚îî‚îÄ‚îÄ package.json     // Package metadata (same as Packagist)
-‚îî‚îÄ‚îÄ dist/
-    ‚îî‚îÄ‚îÄ vendor/
-        ‚îî‚îÄ‚îÄ package/
-            ‚îî‚îÄ‚îÄ x.y.z.zip      // Distribution archive
+?ú‚??Ä p2/
+??  ?î‚??Ä vendor/
+??      ?î‚??Ä package.json     // Package metadata (same as Packagist)
+?î‚??Ä dist/
+    ?î‚??Ä vendor/
+        ?î‚??Ä package/
+            ?î‚??Ä x.y.z.zip      // Distribution archive
 ```
 
 ### Usage Examples
@@ -166,7 +166,7 @@ Any mirror (regardless of protocol) must expose the standard Composer repository
 ```php
 use Razy\PackageManager;
 
-// Uses Packagist by default ‚Äî no transport argument needed
+// Uses Packagist by default ??no transport argument needed
 $pm = new PackageManager($distributor, 'vendor/package', '^1.0');
 $pm->fetch();
 $pm->validate();
@@ -280,11 +280,11 @@ The `compose` command installs Composer-compatible packages declared in module `
 
 ### How It Works
 
-1. **Collect** ‚Äî The `PrerequisiteResolver` scans every loaded module's `package.php` and gathers all `prerequisite` entries for the target distributor.
-2. **Resolve** ‚Äî Version constraints from multiple modules are merged. If two modules require the same package with incompatible constraints, a conflict error is raised.
-3. **Download** ‚Äî The `PackageManager` fetches package metadata (from Packagist by default or a custom transport) and downloads the matching distribution archive.
-4. **Extract** ‚Äî Packages are extracted into `autoload/{distributor_code}/` with their original PSR-4/PSR-0 namespace directory structure.
-5. **Lock** ‚Äî Installed versions are recorded in `autoload/lock.json`, scoped by distributor code.
+1. **Collect** ??The `PrerequisiteResolver` scans every loaded module's `package.php` and gathers all `prerequisite` entries for the target distributor.
+2. **Resolve** ??Version constraints from multiple modules are merged. If two modules require the same package with incompatible constraints, a conflict error is raised.
+3. **Download** ??The `PackageManager` fetches package metadata (from Packagist by default or a custom transport) and downloads the matching distribution archive.
+4. **Extract** ??Packages are extracted into `autoload/{distributor_code}/` with their original PSR-4/PSR-0 namespace directory structure.
+5. **Lock** ??Installed versions are recorded in `autoload/lock.json`, scoped by distributor code.
 
 ### Running Compose
 
@@ -296,10 +296,10 @@ Example:
 
 ```bash
 php Razy.phar compose mysite
-# ‚Üí Collects prerequisites from all mysite modules
-# ‚Üí Downloads & extracts monolog/monolog ^3.0
-# ‚Üí Downloads & extracts guzzlehttp/guzzle ^7.0
-# ‚Üí Writes autoload/lock.json
+# ??Collects prerequisites from all mysite modules
+# ??Downloads & extracts monolog/monolog ^3.0
+# ??Downloads & extracts guzzlehttp/guzzle ^7.0
+# ??Writes autoload/lock.json
 ```
 
 ### Autoload Directory Structure
@@ -308,12 +308,12 @@ Packages are extracted per distributor, keeping each site's dependencies complet
 
 ```
 autoload/
-‚îú‚îÄ‚îÄ lock.json                          # Version lock (all distributors)
-‚îú‚îÄ‚îÄ mysite/                            # Packages for "mysite" distributor
-‚îÇ   ‚îú‚îÄ‚îÄ Monolog/
-‚îÇ   ‚îî‚îÄ‚îÄ GuzzleHttp/
-‚îî‚îÄ‚îÄ admin/                             # Packages for "admin" distributor
-    ‚îî‚îÄ‚îÄ Monolog/
+?ú‚??Ä lock.json                          # Version lock (all distributors)
+?ú‚??Ä mysite/                            # Packages for "mysite" distributor
+??  ?ú‚??Ä Monolog/
+??  ?î‚??Ä GuzzleHttp/
+?î‚??Ä admin/                             # Packages for "admin" distributor
+    ?î‚??Ä Monolog/
 ```
 
 ### lock.json
@@ -339,8 +339,8 @@ The `autoload/lock.json` file records the exact installed version for each packa
 
 | Key | Purpose | Resolved By |
 | --- | --- | --- |
-| `require` | Declares dependencies on **other Razy modules** | Module loader ‚Äî checks that required modules are loaded before dispatch |
-| `prerequisite` | Declares dependencies on **Composer packages** | `PrerequisiteResolver` + `PackageManager` ‚Äî downloads from Packagist/mirror |
+| `require` | Declares dependencies on **other Razy modules** | Module loader ??checks that required modules are loaded before dispatch |
+| `prerequisite` | Declares dependencies on **Composer packages** | `PrerequisiteResolver` + `PackageManager` ??downloads from Packagist/mirror |
 
 ## Complete Packaging Example
 
@@ -362,7 +362,7 @@ return [
 return [
     'module_code'  => 'vendor/blog',
     'author'       => 'My Team',
-    'description'  => 'Blog module ‚Äî default version',
+    'description'  => 'Blog module ??default version',
     'version'      => '1.2.0',
     'api_name'     => 'blog',
     'alias'        => 'blog',
@@ -393,11 +393,11 @@ return new class extends Controller {
 ```bash
 # Step 4: Pack the module
 php Razy.phar pack vendor/blog 1.2.0
-# ‚Üí packages/vendor/blog/1.2.0.phar
+# ??packages/vendor/blog/1.2.0.phar
 
 # Step 5: Publish to repository
 php Razy.phar publish --scan --push
 ```
 
-[[Sites-Configuration|‚Üê PreviousSites Configuration]]
-[[Repository-Publishing|Next ‚ÜíRepository & Publishing]]
+[[??PreviousSites Configuration|Sites-Configuration]]
+[[Next ?íRepository & Publishing|Repository-Publishing]]

@@ -78,8 +78,8 @@ All configuration methods return `$this` for fluent chaining.
 $client->baseUrl('https://api.example.com/v2');
 
 // Requests use relative paths
-$client->get('/users');     // → https://api.example.com/v2/users
-$client->get('/users/42');  // → https://api.example.com/v2/users/42
+$client->get('/users');     // ??https://api.example.com/v2/users
+$client->get('/users/42');  // ??https://api.example.com/v2/users/42
 ```
 
 ### Headers
@@ -100,11 +100,11 @@ $client->withHeader('X-Custom', 'value');
 ```php
 // Bearer token
 $client->withToken('eyJhbGciOiJIUzI1NiIs...');
-// → Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
+// ??Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
 
 // Basic auth
 $client->withBasicAuth('username', 'password');
-// → Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=
+// ??Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=
 ```
 
 ### Timeouts
@@ -466,5 +466,5 @@ $repos = $github->listRepos('octocat');
 
 Extends `\RuntimeException`.
 
-[[Queue|← Previous: Queue]]
-[[Database|Next: Database →]]
+[[??Previous: Queue|Queue]]
+[[Database|Next: Database ?�]]

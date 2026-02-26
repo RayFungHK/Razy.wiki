@@ -6,37 +6,37 @@ Understanding how Razy modules are organized on disk.
 
 Every Razy module follows a strict directory convention. The framework uses this structure to auto-discover controllers, views, API handlers, web assets, and plugins. Modules live directly under the distributor's own folder (e.g., `sites/{dist}/`) or the global `shared/module/` folder.
 
-> **New to Razy?** See the [Hello World demo module](../demo_modules/demo/hello_world/) â€” a 4-file minimal module with only one route and plain text output. Every file is commented explaining why each line exists.
+> **New to Razy?** See the [Hello World demo module](../demo_modules/demo/hello_world/) ??a 4-file minimal module with only one route and plain text output. Every file is commented explaining why each line exists.
 
 ## Canonical Layout
 
 ```
 {vendor}/my-module/
-â”œâ”€â”€ module.php                 # Module metadata (required)
-â”œâ”€â”€ default/                   # Default version folder (required)
-â”‚   â”œâ”€â”€ package.php            # Package configuration (required)
-â”‚   â”œâ”€â”€ controller/            # Controller closures
-â”‚   â”‚   â”œâ”€â”€ my_module.php      # Main controller (class name match)
-â”‚   â”‚   â”œâ”€â”€ my_module.index.php   # Route handler "index"
-â”‚   â”‚   â”œâ”€â”€ my_module.detail.php  # Route handler "detail"
-â”‚   â”‚   â””â”€â”€ api/               # API command handlers
-â”‚   â”‚       â”œâ”€â”€ getData.php    # API command "getData"
-â”‚   â”‚       â””â”€â”€ submit.php     # API command "submit"
-â”‚   â”œâ”€â”€ view/                  # Template files
-â”‚   â”‚   â”œâ”€â”€ main.tpl           # Main template
-â”‚   â”‚   â”œâ”€â”€ list.tpl           # List template
-â”‚   â”‚   â””â”€â”€ include/           # Included partials
-â”‚   â”‚       â””â”€â”€ alert.tpl
-â”‚   â”œâ”€â”€ webassets/             # Web-accessible static files
-â”‚   â”‚   â”œâ”€â”€ css/
-â”‚   â”‚   â”œâ”€â”€ js/
-â”‚   â”‚   â””â”€â”€ img/
-â”‚   â””â”€â”€ plugins/               # Plugin closures
-â”‚       â””â”€â”€ my_plugin.php
-â””â”€â”€ 1.0.0/                     # Tagged version (optional)
-    â”œâ”€â”€ package.php
-    â”œâ”€â”€ controller/
-    â””â”€â”€ view/
+?œâ??€ module.php                 # Module metadata (required)
+?œâ??€ default/                   # Default version folder (required)
+??  ?œâ??€ package.php            # Package configuration (required)
+??  ?œâ??€ controller/            # Controller closures
+??  ??  ?œâ??€ my_module.php      # Main controller (class name match)
+??  ??  ?œâ??€ my_module.index.php   # Route handler "index"
+??  ??  ?œâ??€ my_module.detail.php  # Route handler "detail"
+??  ??  ?”â??€ api/               # API command handlers
+??  ??      ?œâ??€ getData.php    # API command "getData"
+??  ??      ?”â??€ submit.php     # API command "submit"
+??  ?œâ??€ view/                  # Template files
+??  ??  ?œâ??€ main.tpl           # Main template
+??  ??  ?œâ??€ list.tpl           # List template
+??  ??  ?”â??€ include/           # Included partials
+??  ??      ?”â??€ alert.tpl
+??  ?œâ??€ webassets/             # Web-accessible static files
+??  ??  ?œâ??€ css/
+??  ??  ?œâ??€ js/
+??  ??  ?”â??€ img/
+??  ?”â??€ plugins/               # Plugin closures
+??      ?”â??€ my_plugin.php
+?”â??€ 1.0.0/                     # Tagged version (optional)
+    ?œâ??€ package.php
+    ?œâ??€ controller/
+    ?”â??€ view/
 ```
 
 ## module.php
@@ -91,9 +91,9 @@ The `controller/` directory contains PHP closure files that the framework auto-l
 
 | File Pattern | Purpose | Example |
 | --- | --- | --- |
-| `{class}.php` | Main controller â€” extends `Controller`, defines lifecycle hooks | `my_module.php` |
-| `{class}.{name}.php` | Route handler closure â€” registered via `addRoute()` / `addLazyRoute()` | `my_module.index.php` |
-| `api/{command}.php` | API command handler â€” registered via `addAPICommand()` | `api/getData.php` |
+| `{class}.php` | Main controller ??extends `Controller`, defines lifecycle hooks | `my_module.php` |
+| `{class}.{name}.php` | Route handler closure ??registered via `addRoute()` / `addLazyRoute()` | `my_module.index.php` |
+| `api/{command}.php` | API command handler ??registered via `addAPICommand()` | `api/getData.php` |
 | `demo/{name}.php` | Custom sub-folders for logical grouping | `demo/overview.php` |
 
 ### Main Controller File
@@ -140,12 +140,12 @@ Use `$this->getAssetPath()` in your controller to get the base URL, then append 
 ```php
 // In a route handler closure
 $cssUrl = $this->getAssetPath() . 'css/style.css';
-// â†’ https://example.com/webassets/my_module/default/css/style.css
+// ??https://example.com/webassets/my_module/default/css/style.css
 ```
 
 ## Plugin Directory
 
-The `plugins/` directory contains plugin closure files that extend the Template Engine or Collection system. Plugins are loaded via `$this->registerPluginLoader()` in the controller. See the [[Plugin-System|Plugin System]] page for details.
+The `plugins/` directory contains plugin closure files that extend the Template Engine or Collection system. Plugins are loaded via `$this->registerPluginLoader()` in the controller. See the [[Plugin System|Plugin-System]] page for details.
 
 ## Version Folders
 
@@ -153,16 +153,16 @@ Modules support multiple versions via named version folders:
 
 ```
 {vendor}/my-module/
-â”œâ”€â”€ module.php
-â”œâ”€â”€ default/       â† default version
-â”‚   â”œâ”€â”€ package.php
-â”‚   â””â”€â”€ ...
-â”œâ”€â”€ 1.0.0/         â† tagged version
-â”‚   â”œâ”€â”€ package.php
-â”‚   â””â”€â”€ ...
-â””â”€â”€ 2.0.0/         â† another tagged version
-    â”œâ”€â”€ package.php
-    â””â”€â”€ ...
+?œâ??€ module.php
+?œâ??€ default/       ??default version
+??  ?œâ??€ package.php
+??  ?”â??€ ...
+?œâ??€ 1.0.0/         ??tagged version
+??  ?œâ??€ package.php
+??  ?”â??€ ...
+?”â??€ 2.0.0/         ??another tagged version
+    ?œâ??€ package.php
+    ?”â??€ ...
 ```
 
 The `dist.php` configuration selects which version to load:
@@ -177,7 +177,7 @@ The `dist.php` configuration selects which version to load:
 ],
 ```
 
-See [[Packaging-Distribution|Packaging & Distribution]] for full version management details.
+See [[Packaging & Distribution|Packaging-Distribution]] for full version management details.
 
 ## Shared vs. Distributor Modules
 
@@ -191,20 +191,20 @@ See [[Packaging-Distribution|Packaging & Distribution]] for full version managem
 
 ```
 demo_modules/core/route_demo/
-â”œâ”€â”€ module.php
-â””â”€â”€ default/
-    â”œâ”€â”€ package.php
-    â”œâ”€â”€ controller/
-    â”‚   â”œâ”€â”€ route_demo.php              # Main controller
-    â”‚   â”œâ”€â”€ route_demo.main.php         # /route handler
-    â”‚   â”œâ”€â”€ route_demo.article.php      # /article/:id handler
-    â”‚   â”œâ”€â”€ route_demo.product.php      # /product/:slug handler
-    â”‚   â”œâ”€â”€ route_demo.search.php       # /search handler
-    â”‚   â”œâ”€â”€ route_demo.user.php         # /user/:id handler
-    â”‚   â”œâ”€â”€ route_demo.tag.php          # /tag/:name handler
-    â”‚   â””â”€â”€ route_demo.code.php         # /code/:lang handler
-    â””â”€â”€ view/
-        â””â”€â”€ main.tpl
+?œâ??€ module.php
+?”â??€ default/
+    ?œâ??€ package.php
+    ?œâ??€ controller/
+    ??  ?œâ??€ route_demo.php              # Main controller
+    ??  ?œâ??€ route_demo.main.php         # /route handler
+    ??  ?œâ??€ route_demo.article.php      # /article/:id handler
+    ??  ?œâ??€ route_demo.product.php      # /product/:slug handler
+    ??  ?œâ??€ route_demo.search.php       # /search handler
+    ??  ?œâ??€ route_demo.user.php         # /user/:id handler
+    ??  ?œâ??€ route_demo.tag.php          # /tag/:name handler
+    ??  ?”â??€ route_demo.code.php         # /code/:lang handler
+    ?”â??€ view/
+        ?”â??€ main.tpl
 ```
 
 Each `.{name}.php` file corresponds to a route action registered in the main controller's `__onInit` via `$agent->addRoute()`.
@@ -229,7 +229,7 @@ return [
 return [
     'module_code' => 'myteam/blog',
     'author'      => 'My Team',
-    'description' => 'Blog module â€” default version',
+    'description' => 'Blog module ??default version',
     'version'     => '1.0.0',
     'api_name'    => 'blog',
     'alias'       => 'blog',
@@ -238,7 +238,7 @@ return [
 ```
 
 ```php
-// myteam/blog/default/controller/blog.php â€” Main controller
+// myteam/blog/default/controller/blog.php ??Main controller
 use Razy\Controller;
 use Razy\Agent;
 
@@ -261,13 +261,13 @@ return new class extends Controller {
 
     protected function __onReady(): void
     {
-        // All modules loaded â€” perform late initialization
+        // All modules loaded ??perform late initialization
     }
 };
 ```
 
 ```php
-// myteam/blog/default/controller/blog.index.php â€” List route
+// myteam/blog/default/controller/blog.index.php ??List route
 return function () {
     $template = $this->loadTemplate('list');
     $template->assign('title', 'Blog Posts');
@@ -276,7 +276,7 @@ return function () {
 ```
 
 ```php
-// myteam/blog/default/controller/blog.post.php â€” Detail route
+// myteam/blog/default/controller/blog.post.php ??Detail route
 return function (string $postId) {
     $db = $this->resolve(\Razy\Database::class);
     $post = $db->prepare()
@@ -296,7 +296,7 @@ return function (string $postId) {
 ```
 
 ```php
-// myteam/blog/default/controller/api/getPost.php â€” API handler
+// myteam/blog/default/controller/api/getPost.php ??API handler
 return function () {
     $params = func_get_args();
     $id = $params[0]['id'] ?? null;

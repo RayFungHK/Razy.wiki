@@ -68,7 +68,7 @@ $stmt = $db->update('users', [
 
 ## INSERT Syntax
 
-The `insert()` method takes a column→parameter map:
+The `insert()` method takes a column?�parameter map:
 
 ```php
 $stmt = $db->insert('users', [
@@ -128,7 +128,7 @@ Columns can be defined using a compact config string in `Table::addColumn()`:
 
 ## SimpleSyntax Class
 
-The underlying parser for all the above syntax forms. `SimpleSyntax` is a utility class with static methods only — no constructor needed.
+The underlying parser for all the above syntax forms. `SimpleSyntax` is a utility class with static methods only ??no constructor needed.
 
 ### ParseSyntax
 
@@ -181,7 +181,7 @@ $result = SimpleSyntax::ParseSyntax(
 
 // Quoted strings are preserved as atomic units
 $result = SimpleSyntax::ParseSyntax("'hello, world', foo", ',', '', null, true);
-// Result: ["'hello, world'", 'foo'] — comma inside quotes is NOT a split point
+// Result: ["'hello, world'", 'foo'] ??comma inside quotes is NOT a split point
 ```
 
 ### ParseParens
@@ -225,7 +225,7 @@ $result = SimpleSyntax::ParseParens('decimal(10,2)|default(0.00)');
 | `ParseSyntax(string $syntax, string $delim, string $neg, ?callable $parser, bool $noCap)` | `array` | Parse by delimiters, respecting quotes and parens |
 | `ParseParens(string $text)` | `array` | Extract parenthesized groups into nested arrays |
 
-> **ℹ️ Note:** `SimpleSyntax` is a utility class with static methods only — no constructor needed.
+> **?��? Note:** `SimpleSyntax` is a utility class with static methods only ??no constructor needed.
 
-[[Thread-ThreadManager|← PreviousThread & ThreadManager]]
-[[Sites-Configuration|Next →Sites Configuration]]
+[[??PreviousThread & ThreadManager|Thread-ThreadManager]]
+[[Next ?�Sites Configuration|Sites-Configuration]]

@@ -6,9 +6,9 @@ Razy maps incoming HTTP requests to distributors through a layered configuration
 
 When a request arrives, Razy resolves the target distributor using a three-step process:
 
-1. **Domain matching** — The request domain is looked up in `sites.inc.php` (with alias support).
-2. **Path matching** — The URL path is matched against registered path prefixes for that domain.
-3. **Distributor loading** — The matched distributor code is used to locate and load the corresponding `dist.php`, which declares which modules to boot.
+1. **Domain matching** ??The request domain is looked up in `sites.inc.php` (with alias support).
+2. **Path matching** ??The URL path is matched against registered path prefixes for that domain.
+3. **Distributor loading** ??The matched distributor code is used to locate and load the corresponding `dist.php`, which declares which modules to boot.
 
 ## sites.inc.php
 
@@ -18,8 +18,8 @@ The main domain-to-distributor mapping file, located at the project root. It ret
 return [
     'domains' => [
         'localhost' => [
-            '/' => 'testsite',          // Root path → testsite distributor
-            '/appdemo' => 'appdemo',    // Sub-path → appdemo distributor
+            '/' => 'testsite',          // Root path ??testsite distributor
+            '/appdemo' => 'appdemo',    // Sub-path ??appdemo distributor
         ],
         'example.com' => [
             '/' => 'production',
@@ -54,7 +54,7 @@ return [
 
 ## dist.php
 
-The distributor configuration file — the most important config in any Razy project. Located inside the distributor's directory (e.g., `sites/testsite/dist.php`), it defines which modules to load and how:
+The distributor configuration file ??the most important config in any Razy project. Located inside the distributor's directory (e.g., `sites/testsite/dist.php`), it defines which modules to load and how:
 
 ```php
 return [
@@ -93,7 +93,7 @@ return [
 | `global_module` | `bool` | Whether to allow loading modules from the global shared folder |
 | `autoload_shared` | `bool` | Automatically load all shared modules |
 | `greedy` | `bool` | Load all modules found in the modules folder |
-| `strict` | `bool` | Strict mode — fail on missing modules |
+| `strict` | `bool` | Strict mode ??fail on missing modules |
 | `fallback` | `bool` | When `true` (default), unmatched requests are forwarded to `index.php` for PHP route matching. When `false`, unmatched requests return 404 at the server level. |
 | `data_mapping` | `array` | Cross-site data folder redirection. Maps URL path prefixes to another distributor's data folder. Format: `'/path' => 'domain.com:dist_code'`. Without this, data URLs resolve to the current distributor's own `data/{domain}-{code}/` folder. |
 | `internal_bridge` | `array` | Cross-distributor communication bridge settings |
@@ -109,7 +109,7 @@ Tags allow switching module version sets per-environment. In `sites.inc.php`, a 
 ],
 ```
 
-The `modules` table in `dist.php` maps tags to version sets. The `*` tag is the default/wildcard — it is used when no tag is specified or as a fallback. When a tag is specified:
+The `modules` table in `dist.php` maps tags to version sets. The `*` tag is the default/wildcard ??it is used when no tag is specified or as a fallback. When a tag is specified:
 
 1. Razy loads the `*` (default) tag first as the base set.
 2. The specified tag's entries override or supplement the defaults.
@@ -146,10 +146,10 @@ php Razy.phar rewrite
 
 This command reads the current `sites.inc.php` and rebuilds `.htaccess` with domain-aware rewrite rules. The generated file has two phases:
 
-1. **Domain Detection** — Sets the `RAZY_DOMAIN` environment variable based on `HTTP_HOST`, including aliases and wildcard domains.
-2. **Per-Distributor Rules** — Generates webassets, data, and fallback rewrite rules scoped to each domain via `RAZY_DOMAIN`.
+1. **Domain Detection** ??Sets the `RAZY_DOMAIN` environment variable based on `HTTP_HOST`, including aliases and wildcard domains.
+2. **Per-Distributor Rules** ??Generates webassets, data, and fallback rewrite rules scoped to each domain via `RAZY_DOMAIN`.
 
-When `fallback` is enabled in `dist.php` (the default), any request under that distributor's path prefix that doesn't match an existing file or directory is forwarded to `index.php` for PHP route matching. When disabled, those requests receive a 404 from the web server without invoking PHP — useful for API-only distributors or static sites that should not accept arbitrary paths.
+When `fallback` is enabled in `dist.php` (the default), any request under that distributor's path prefix that doesn't match an existing file or directory is forwarded to `index.php` for PHP route matching. When disabled, those requests receive a 404 from the web server without invoking PHP ??useful for API-only distributors or static sites that should not accept arbitrary paths.
 
-[[Simple-Syntax|← PreviousSimple Syntax]]
-[[Packaging-Distribution|Next →Packaging & Distribution]]
+[[??PreviousSimple Syntax|Simple-Syntax]]
+[[Next ?�Packaging & Distribution|Packaging-Distribution]]

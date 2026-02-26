@@ -105,7 +105,7 @@ class User extends Model
 }
 ```
 
-Foreign keys are inferred as `{snake_case_class}_id` (e.g., `User` → `user_id`).
+Foreign keys are inferred as `{snake_case_class}_id` (e.g., `User` ??`user_id`).
 
 ### Mass Assignment
 
@@ -145,9 +145,9 @@ class Settings extends Model
         'count'      => 'int',
         'rate'       => 'float',
         'name'       => 'string',
-        'metadata'   => 'array',     // JSON ↔ array
+        'metadata'   => 'array',     // JSON ??array
         'config'     => 'json',      // alias for 'array'
-        'created_at' => 'datetime',  // string ↔ DateTime
+        'created_at' => 'datetime',  // string ??DateTime
     ];
 }
 
@@ -510,7 +510,7 @@ class Post extends Model
     }
 }
 
-// Use scopes — called without the "scope" prefix
+// Use scopes ??called without the "scope" prefix
 $posts = Post::query()
     ->published()
     ->byAuthor(42)
@@ -518,7 +518,7 @@ $posts = Post::query()
     ->get();
 ```
 
-Scopes are resolved via `__call()` on the query builder — `published()` dispatches to `scopePublished()`.
+Scopes are resolved via `__call()` on the query builder ??`published()` dispatches to `scopePublished()`.
 
 ### Eager Loading
 
@@ -677,7 +677,7 @@ $page = User::query()
     ->orderBy('name')
     ->paginate(2, 15);
 
-// Simple pagination (no total count — faster)
+// Simple pagination (no total count ??faster)
 $page = User::query()
     ->orderBy('created_at', 'DESC')
     ->simplePaginate(1, 25);
@@ -691,7 +691,7 @@ $page->total();        // Total records (null for simplePaginate)
 $page->currentPage();  // 2
 $page->perPage();      // 15
 $page->lastPage();     // 7 (null for simplePaginate)
-$page->count();        // Items on this page (≤ perPage)
+$page->count();        // Items on this page (??perPage)
 
 // Boolean helpers
 $page->hasPages();      // total > perPage?
@@ -874,7 +874,7 @@ $user->roles()->attach([2, 3, 4]);
 $user->roles()->detach(1);
 $user->roles()->detach([2, 3]);
 
-// Sync (set to exactly these IDs — removes extras, adds missing)
+// Sync (set to exactly these IDs ??removes extras, adds missing)
 $user->roles()->sync([1, 3, 5]);
 
 // Read
@@ -882,8 +882,8 @@ $roles = $user->roles;  // ModelCollection of Role
 ```
 
 **Resolve mechanism:** `BelongsToMany::resolve()` executes two queries:
-1. `SELECT role_id FROM role_user WHERE user_id = ?` — get related IDs from pivot
-2. `SELECT * FROM roles WHERE id IN (?, ?, ?)` — fetch related models
+1. `SELECT role_id FROM role_user WHERE user_id = ?` ??get related IDs from pivot
+2. `SELECT * FROM roles WHERE id IN (?, ?, ?)` ??fetch related models
 
 ---
 
@@ -1122,9 +1122,9 @@ These are implemented as local scopes (`scopeWithTrashed`, `scopeOnlyTrashed`) t
 | Find or insert in one step | `firstOrCreate()` | Writes immediately if not found |
 | Find or prepare (no auto-save) | `firstOrNew()` | Returns unsaved instance for further edits |
 | Paginated HTML pages | `paginate()` | Generates full page count + links |
-| Infinite scroll / API | `simplePaginate()` | Cheaper — only checks `hasMorePages()` |
+| Infinite scroll / API | `simplePaginate()` | Cheaper ??only checks `hasMorePages()` |
 | Fetch by primary key | `Model::find($db, $id)` | Returns single Model or `null` |
 | Complex WHERE filters | `Model::query($db)->where(...)` | Builds full SQL via `ModelQuery` |
 
-[[CSRF|← Previous: CSRF]]
-[[Queue|Next: Queue →]]
+[[??Previous: CSRF|CSRF]]
+[[Queue|Next: Queue ?�]]

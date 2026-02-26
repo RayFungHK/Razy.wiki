@@ -1,6 +1,6 @@
 # YAML
 
-The `YAML` class provides a pure-PHP YAML parser and emitter with no external dependencies — no `ext-yaml` or Symfony YAML component required. It exposes 4 static methods for parsing and dumping YAML data.
+The `YAML` class provides a pure-PHP YAML parser and emitter with no external dependencies ??no `ext-yaml` or Symfony YAML component required. It exposes 4 static methods for parsing and dumping YAML data.
 
 ## Methods
 
@@ -30,9 +30,9 @@ tags:
 ';
 
 $data = YAML::parse($yaml);
-// $data['name']           → "MyApp"
-// $data['database']['host'] → "127.0.0.1"
-// $data['tags'][0]         → "php"
+// $data['name']           ??"MyApp"
+// $data['database']['host'] ??"127.0.0.1"
+// $data['tags'][0]         ??"php"
 ```
 
 ## Parsing YAML Files
@@ -136,5 +136,5 @@ YAML::dumpFile('/snapshots/state.yaml', $state);
 $restored = YAML::parseFile('/snapshots/state.yaml');
 ```
 
-[[HashMap|← PreviousHashMap]]
-[[Template-Engine|Next →Template Engine]]
+[[??PreviousHashMap|HashMap]]
+[[Next ?�Template Engine|Template-Engine]]

@@ -297,7 +297,7 @@ $sso = new Office365SSO(
     tenantId:     getenv('AZURE_TENANT_ID'),
 );
 
-// login.php — Initiate login
+// login.php ??Initiate login
 session_start();
 $_SESSION['oauth_state'] = bin2hex(random_bytes(16));
 
@@ -307,7 +307,7 @@ $sso->setGraphScope('openid profile email User.Read');
 header('Location: ' . $sso->getAuthorizeUrl(state: $_SESSION['oauth_state']));
 exit;
 
-// callback.php — Handle Microsoft response
+// callback.php ??Handle Microsoft response
 session_start();
 
 if ($_GET['state'] !== $_SESSION['oauth_state']) {
@@ -338,7 +338,7 @@ try {
     header('Location: /login?error=sso_failed');
 }
 
-// logout.php — Sign out
+// logout.php ??Sign out
 session_start();
 session_destroy();
 
@@ -348,7 +348,7 @@ header('Location: ' . Office365SSO::getSignOutUrl(
 ));
 exit;
 
-// middleware — Check session on protected routes
+// middleware ??Check session on protected routes
 if (Office365SSO::isSessionExpired()) {
     header('Location: /login');
     exit;
@@ -400,4 +400,4 @@ if (Office365SSO::isSessionExpired()) {
 | `getTokenExpiresAt` | `(): ?DateTime` | Token expiry |
 | `refreshAccessToken` | `(): void` | Refresh flow |
 
-[[OAuth2|← Previous: OAuth2]]
+[[??Previous: OAuth2|OAuth2]]

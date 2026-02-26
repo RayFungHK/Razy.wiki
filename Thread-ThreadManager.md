@@ -25,7 +25,7 @@ $tm->setMaxConcurrency(8);
 Execute a callable. In **inline mode** (no `command` option), the callable runs synchronously and returns immediately with the result. If `options['command']` is provided, it delegates to `spawnProcessCommand()` for async execution.
 
 ```php
-// Inline mode — synchronous
+// Inline mode ??synchronous
 $thread = $tm->spawn(function() {
     return array_sum(range(1, 100));
 });
@@ -207,7 +207,7 @@ The `ThreadManager` uses a queue system to limit the number of simultaneously ru
 $tm = new ThreadManager();
 $tm->setMaxConcurrency(2); // Only 2 processes at a time
 
-// Spawn 5 tasks — first 2 start immediately, rest are queued
+// Spawn 5 tasks ??first 2 start immediately, rest are queued
 $threads = [];
 for ($i = 0; $i < 5; $i++) {
     $threads[] = $tm->spawnPHPCode('sleep(1); echo "Task ' . $i . ' done";');
@@ -217,5 +217,5 @@ for ($i = 0; $i < 5; $i++) {
 $results = $tm->joinAll($threads);
 ```
 
-[[Plugin-System|← PreviousPlugin System]]
-[[Simple-Syntax|Next →Simple Syntax]]
+[[??PreviousPlugin System|Plugin-System]]
+[[Next ?�Simple Syntax|Simple-Syntax]]

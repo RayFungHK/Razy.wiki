@@ -6,7 +6,7 @@ Every module's main class extends `Razy\Controller`. It provides lifecycle hooks
 
 When the framework boots, each module goes through a well-defined lifecycle. Override the hooks below to plug into each stage.
 
-\_\_onInit‚Üí\_\_onLoad‚Üí\_\_onDispatch‚Üí\_\_onRequire‚Üí\_\_onReady‚Üí\_\_onRouted/\_\_onScriptReady‚Üí\_\_onEntry‚Üí\_\_onDispose
+\_\_onInit?í\_\_onLoad?í\_\_onDispatch?í\_\_onRequire?í\_\_onReady?í\_\_onRouted/\_\_onScriptReady?í\_\_onEntry?í\_\_onDispose
 
 ## Lifecycle Hooks
 
@@ -16,7 +16,7 @@ All hooks are optional. Override only the ones you need.
 
 Called when the module is first scanned. This is where you register routes, listen for events, add API commands, and configure plugins. Return `false` to abort loading.
 
-> **‚ÑπÔ∏è Note:** **This is the most important hook.** Every module uses it to set up its routes, event listeners, and API commands during bootstrap.
+> **?πÔ? Note:** **This is the most important hook.** Every module uses it to set up its routes, event listeners, and API commands during bootstrap.
 
 ```php
 public function __onInit(Agent $agent): bool
@@ -42,7 +42,7 @@ public function __onInit(Agent $agent): bool
 
 Called after all modules have been queued. Use for setup that depends on other modules being registered. Return `false` to abort.
 
-> **üí° Tip:** **Typical use:** Check if required modules exist via `handshake()`, perform database migrations, or verify prerequisites.
+> **?í° Tip:** **Typical use:** Check if required modules exist via `handshake()`, perform database migrations, or verify prerequisites.
 
 ```php
 public function __onLoad(Agent $agent): bool
@@ -72,7 +72,7 @@ public function __onReady(): void
 
 Called before route dispatch verification. Return `false` to remove this module from the dispatch queue.
 
-> **üí° Tip:** **Scenario:** Conditionally disable a module based on feature flags, license validation, or maintenance mode.
+> **?í° Tip:** **Scenario:** Conditionally disable a module based on feature flags, license validation, or maintenance mode.
 
 ### `__onEntry(array $routedInfo): void`
 
@@ -144,7 +144,7 @@ Bitflags passed to `registerPluginLoader()` to tell the framework which plugin t
 
 ## Utility Methods
 
-All `final public` ‚Äî available in every controller.
+All `final public` ??available in every controller.
 
 ### `loadTemplate(string $path): Source`
 
@@ -231,5 +231,5 @@ Register this module as a plugin provider using `PLUGIN_*` bitflags. The framewo
 | `getRoutedInfo()` | `array` | Current matched route metadata |
 | `getTemplateFilePath(string $path)` | `string` | Absolute path to a template file |
 
-[[Module-Structure|‚Üê PreviousModule Structure]]
-[[Agent|Next ‚ÜíAgent]]
+[[??PreviousModule Structure|Module-Structure]]
+[[Next ?íAgent|Agent]]

@@ -26,25 +26,25 @@ Razy's middleware system uses an **onion-layer** pipeline to wrap request handli
 
 ```
 Request
-  â”‚
-  â–¼
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚  Middleware A â”‚â”€â”€â–º before logic
-â”‚  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”â”‚
-â”‚  â”‚ Middle B â”‚â”‚â”€â”€â–º before logic
-â”‚  â”‚ â”Œâ”€â”€â”€â”€â”€â”€â” â”‚â”‚
-â”‚  â”‚ â”‚ Core â”‚ â”‚â”‚â”€â”€â–º core handler
-â”‚  â”‚ â””â”€â”€â”€â”€â”€â”€â”˜ â”‚â”‚
-â”‚  â”‚          â”‚â”‚â”€â”€â–º after logic
-â”‚  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜â”‚
-â”‚              â”‚â”€â”€â–º after logic
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-  â”‚
-  â–¼
+  ??
+  ??
+?Œâ??€?€?€?€?€?€?€?€?€?€?€?€?€??
+?? Middleware A ?‚â??€??before logic
+?? ?Œâ??€?€?€?€?€?€?€?€?€?â?
+?? ??Middle B ?‚â??€?€??before logic
+?? ???Œâ??€?€?€?€?€???‚â?
+?? ????Core ???‚â??€?€??core handler
+?? ???”â??€?€?€?€?€???‚â?
+?? ??         ?‚â??€?€??after logic
+?? ?”â??€?€?€?€?€?€?€?€?€?˜â?
+??             ?‚â??€??after logic
+?”â??€?€?€?€?€?€?€?€?€?€?€?€?€??
+  ??
+  ??
 Response
 ```
 
-The pipeline builds from inside out â€” the **last** middleware added wraps the outermost layer. Each middleware calls `$next($context)` to continue, or returns early to short-circuit.
+The pipeline builds from inside out ??the **last** middleware added wraps the outermost layer. Each middleware calls `$next($context)` to continue, or returns early to short-circuit.
 
 ### Context Array
 
@@ -138,7 +138,7 @@ use Razy\Distributor\MiddlewarePipeline;
 
 $pipeline = new MiddlewarePipeline();
 
-// Add middleware (FIFO â€” first added runs outermost)
+// Add middleware (FIFO ??first added runs outermost)
 $pipeline->pipe(new LoggingMiddleware($logger));
 $pipeline->pipe(new AuthMiddleware($auth));
 
@@ -150,7 +150,7 @@ $pipeline->pipeMany([
 
 // Execute through the core handler
 $result = $pipeline->process($context, function (array $ctx) {
-    // Core handler â€” the innermost layer
+    // Core handler ??the innermost layer
     return $controller->handle($ctx);
 });
 ```
@@ -158,9 +158,9 @@ $result = $pipeline->process($context, function (array $ctx) {
 ### Pipeline Inspection
 
 ```php
-$pipeline->isEmpty();           // bool â€” no middleware registered?
-$pipeline->count();             // int â€” number of middleware
-$pipeline->getMiddleware();     // array â€” raw middleware stack
+$pipeline->isEmpty();           // bool ??no middleware registered?
+$pipeline->count();             // int ??number of middleware
+$pipeline->getMiddleware();     // array ??raw middleware stack
 ```
 
 ### How It Works
@@ -169,7 +169,7 @@ The pipeline builds the onion by iterating `array_reverse($middleware)`, wrappin
 
 ```php
 // Given: [A, B, C] with core handler H
-// Execution order: A â†’ B â†’ C â†’ H â†’ C â†’ B â†’ A
+// Execution order: A ??B ??C ??H ??C ??B ??A
 //
 // Internally built as:
 // A(B(C(H)))
@@ -205,7 +205,7 @@ $registry->prependTo('api', [new CorsMiddleware()]);
 $middlewareList = $registry->resolve('web');
 // [SessionMiddleware, CsrfMiddleware, LoggingMiddleware]
 
-// Resolve mixed â€” group names + inline middleware
+// Resolve mixed ??group names + inline middleware
 $all = $registry->resolveMany([
     'web',                              // group name (string without \)
     new CustomMiddleware(),             // inline object
@@ -225,10 +225,10 @@ $registry->remove('api');        // remove a group
 ### Resolving Rules
 
 `resolveMany()` distinguishes by type:
-- **Strings without `\`** â†’ treated as group names, resolved recursively
-- **Strings with `\`** â†’ treated as class names (instantiated or passed through)
-- **`MiddlewareInterface`** objects â†’ used directly
-- **`Closure`** â†’ used directly
+- **Strings without `\`** ??treated as group names, resolved recursively
+- **Strings with `\`** ??treated as class names (instantiated or passed through)
+- **`MiddlewareInterface`** objects ??used directly
+- **`Closure`** ??used directly
 
 ---
 
@@ -397,8 +397,8 @@ $middleware = new RateLimitMiddleware(
 
 **Behavior:**
 1. Resolves the named limiter via `$limiter->resolve($name, $context)`
-2. If unlimited or unresolvable â†’ pass through
-3. Key resolution: custom `$keyResolver` â†’ `$limit->getKey()` â†’ `$context['route']`
+2. If unlimited or unresolvable ??pass through
+3. Key resolution: custom `$keyResolver` ??`$limit->getKey()` ??`$context['route']`
 4. If rate exceeded: HTTP **429** with `Retry-After` header
 5. On allowed: increments counter, sends headers, proceeds
 
@@ -544,5 +544,5 @@ if (str_starts_with($context['route'], '/admin')) {
 | `getRateLimiter` | `(): RateLimiter` | Access rate limiter |
 | `getName` | `(): string` | Limiter name |
 
-[[Routing|â† Previous: Routing]]
-[[Session|Next: Session â†’]]
+[[??Previous: Routing|Routing]]
+[[Session|Next: Session ?’]]

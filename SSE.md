@@ -35,7 +35,7 @@ $sse->send(json_encode(['count' => 42]), 'update', 'msg-001');
 
 ### comment(string $comment = '')
 
-Sends a comment line (prefixed with `:`). Comments are ignored by the browser but keep the connection alive — useful as a heartbeat.
+Sends a comment line (prefixed with `:`). Comments are ignored by the browser but keep the connection alive ??useful as a heartbeat.
 
 ```php
 $sse->comment('keepalive');
@@ -163,5 +163,5 @@ while (true) {
 }
 ```
 
-[[XHR|← PreviousXHR]]
-[[Mailer|Next →Mailer]]
+[[??PreviousXHR|XHR]]
+[[Next ?�Mailer|Mailer]]

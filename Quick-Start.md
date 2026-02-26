@@ -120,8 +120,8 @@ Hello, Razy!
 ## What's Next?
 
 - **[[Installation]]** — Full installation guide with requirements
-- **[[Tutorial]]** — Build a multi-page site with templates, JSON API, and routing (10 min)
-- **[[Learning-Roadmap]]** — Structured path through all framework features
+- **[[Tutorial|Getting-Started-Tutorial]]** — Build a multi-page site with templates, JSON API, and routing (10 min)
+- **[[Learning Roadmap|Roadmap]]** — Structured path through all framework features
 - **[[Module-System]]** — Lifecycle hooks, versioning, dependencies
 - **[[Routing]]** — Lazy routes, regex routes, URL parameters
 

@@ -125,7 +125,7 @@ $log->stack(['app', 'audit'])->warning('Suspicious login attempt');
 
 ### Channel Override Behavior
 
-The `channel()` and `stack()` methods set a **one-time override** — it resets after each `log()` call:
+The `channel()` and `stack()` methods set a **one-time override** ??it resets after each `log()` call:
 
 ```php
 $log->channel('audit')->info('Audit event 1');  // goes to 'audit'
@@ -172,7 +172,7 @@ $handler->setMinLevel(LogLevel::DEBUG);
 
 ### StderrHandler
 
-Writes to `php://stderr` — useful for containerized environments (Docker, Kubernetes):
+Writes to `php://stderr` ??useful for containerized environments (Docker, Kubernetes):
 
 ```php
 use Razy\Log\StderrHandler;
@@ -183,7 +183,7 @@ $handler = new StderrHandler(minLevel: LogLevel::ERROR);
 
 ### NullHandler
 
-No-op handler — absorbs all logs. Useful for testing:
+No-op handler ??absorbs all logs. Useful for testing:
 
 ```php
 use Razy\Log\NullHandler;
@@ -342,5 +342,5 @@ $entries = $log->getBuffer();
 | `handle` | `(string $level, string $message, array $context, string $timestamp, string $channel): void` | Process a log entry |
 | `isHandling` | `(string $level): bool` | Can handle this level? |
 
-[[Validation|← Previous: Validation]]
-[[Notification|Next: Notification →]]
+[[??Previous: Validation|Validation]]
+[[Notification|Next: Notification ?�]]

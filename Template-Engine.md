@@ -13,7 +13,7 @@ use Razy\Exception\TemplateException;
 // Create a Template manager with a base directory
 $tpl = new Template('/path/to/templates');
 
-// Load a template file — returns a Source object
+// Load a template file ??returns a Source object
 $source = $tpl->load('page.tpl');
 
 // Get the root Entity for assigning parameters and creating blocks
@@ -22,7 +22,7 @@ $root = $source->getRoot();
 // Quick-load a standalone file without plugins or manager context
 $source = Template::LoadFile('/absolute/path/to/file.tpl');
 
-// Error handling — template errors throw TemplateException
+// Error handling ??template errors throw TemplateException
 try {
     $source = $tpl->load('missing.tpl');
 } catch (TemplateException $e) {
@@ -90,7 +90,7 @@ Use the pipe `|` operator to provide fallback values. The first non-empty value 
 Comments are stripped during rendering and never appear in the output:
 
 ```php
-<!-- Template comment — not rendered -->
+<!-- Template comment ??not rendered -->
 {# This is a comment and will not appear in the output}
 ```
 
@@ -101,7 +101,7 @@ Modifiers transform parameter values during rendering. Apply them with the `->` 
 | Modifier | Description | Example |
 | --- | --- | --- |
 | `addslashes` | Escape single quotes, double quotes, and backslashes | `{$text->addslashes}` |
-| `alphabet` | Convert number to letter (1→A, 2→B, 27→AA, etc.) | `{$index->alphabet}` |
+| `alphabet` | Convert number to letter (1?�A, 2?�B, 27?�AA, etc.) | `{$index->alphabet}` |
 | `capitalize` | Capitalize the first letter of the string | `{$name->capitalize}` |
 | `gettype` | Return the PHP type name of the value | `{$value->gettype}` |
 | `join` | Join array values with a separator (arg: separator string) | `{$tags->join:, }` |
@@ -110,13 +110,13 @@ Modifiers transform parameter values during rendering. Apply them with the `->` 
 | `trim` | Trim leading and trailing whitespace | `{$input->trim}` |
 | `upper` | Convert string to uppercase | `{$code->upper}` |
 
-**Note:** These are the built-in modifiers. Custom modifiers can be added via the [[Plugin-System|Plugin System]] by placing modifier files in your module's plugin directory.
+**Note:** These are the built-in modifiers. Custom modifiers can be added via the [[Plugin System|Plugin-System]] by placing modifier files in your module's plugin directory.
 
 ## Block Types
 
 Blocks define structural regions within templates. Each block type has a specific purpose and rendering behaviour.
 
-### START / END — Repeatable Block
+### START / END ??Repeatable Block
 
 The standard block type. Each call to `newBlock()` creates a new instance that is rendered in sequence. Use for lists, table rows, or any repeated content.
 
@@ -124,7 +124,7 @@ The standard block type. Each call to `newBlock()` creates a new instance that i
 <!-- Template: list.tpl -->
 <ul>
 <!-- START item -->
-  <li>{$name} — {$role}</li>
+  <li>{$name} ??{$role}</li>
 <!-- END item -->
 </ul>
 ```
@@ -145,7 +145,7 @@ foreach ($users as $user) {
 echo $root->process();
 ```
 
-### TEMPLATE — Reusable Block
+### TEMPLATE ??Reusable Block
 
 A read-only block definition that is **not rendered** directly in the output. It serves as a reusable component that can be referenced via the `{@template:name}` function tag or instantiated with `newBlock()`. Useful for defining reusable partials like cards, badges, or rows.
 
@@ -166,7 +166,7 @@ $badge = $root->newBlock('badge');
 $badge->assign(['color' => 'blue', 'label' => 'Pending']);
 ```
 
-### WRAPPER — Conditional Wrapper
+### WRAPPER ??Conditional Wrapper
 
 A wrapper block only renders if it contains child entities. This is perfect for container elements like `<ul>` or `<table>` that should not appear when their list is empty.
 
@@ -192,10 +192,10 @@ if (count($notifications) > 0) {
     }
 }
 // If $notifications is empty, the <div class="notifications"> block
-// is completely omitted from output — no empty container rendered.
+// is completely omitted from output ??no empty container rendered.
 ```
 
-### INCLUDE — External File
+### INCLUDE ??External File
 
 Include the contents of another template file at the position of the tag. The included file is parsed and merged into the current template's block structure.
 
@@ -210,7 +210,7 @@ Include the contents of another template file at the position of the tag. The in
 <!-- INCLUDE partials/footer.tpl -->
 ```
 
-### RECURSION — Self-Referencing Block
+### RECURSION ??Self-Referencing Block
 
 A recursion block references its parent block definition, enabling tree and nested data structures like menus, file trees, or threaded comment systems.
 
@@ -241,7 +241,7 @@ function buildTree($entity, $items) {
 buildTree($root, $menuItems);
 ```
 
-### USE — Reference Parent Block
+### USE ??Reference Parent Block
 
 The `USE` block references a block definition from the parent template scope. This allows child templates to access and reuse blocks defined at a higher level.
 
@@ -261,7 +261,7 @@ The `USE` block references a block definition from the parent template scope. Th
 
 Function tags provide control-flow and dynamic rendering logic directly inside templates. They use the `{@ }` syntax.
 
-### def — Define a Variable
+### def ??Define a Variable
 
 Define a local variable within the current template scope:
 
@@ -272,7 +272,7 @@ Define a local variable within the current template scope:
 <title>{$siteName}</title>
 ```
 
-### each — Iterate Arrays
+### each ??Iterate Arrays
 
 Loop over an array parameter. Inside the loop, special variables are available:
 
@@ -290,7 +290,7 @@ Loop over an array parameter. Inside the loop, special variables are available:
 {/each}
 ```
 
-### if / else — Conditional Rendering
+### if / else ??Conditional Rendering
 
 Conditionally render content based on parameter values. Supports multiple operators and compound conditions.
 
@@ -337,17 +337,17 @@ Combine multiple conditions with `,` (AND) or `|` (OR). Use parentheses for grou
 {/if}
 ```
 
-### repeat — Repeat Content
+### repeat ??Repeat Content
 
 Repeat a block of content a fixed number of times. The `{$_index}` variable (zero-based) is available inside:
 
 ```json
 {@repeat length=5}
-  <div class="star" data-index="{$_index}">★</div>
+  <div class="star" data-index="{$_index}">??/div>
 {/repeat}
 ```
 
-### template — Render a Template Block
+### template ??Render a Template Block
 
 Render a `TEMPLATE` block inline, passing parameters as attributes. This is the function-tag counterpart to the `TEMPLATE` block type:
 
@@ -371,7 +371,7 @@ The `Entity` class represents a single instance of a block. It provides methods 
 The template engine resolves parameters through a 4-level scope chain (narrowest to widest):
 
 ```
-Entity (narrowest) → Block → Source → Template (widest)
+Entity (narrowest) ??Block ??Source ??Template (widest)
 ```
 
 If a parameter is not found at the Entity scope, resolution walks upward through Block, then Source, then Template. Narrower scope always wins.
@@ -379,7 +379,7 @@ If a parameter is not found at the Entity scope, resolution walks upward through
 | Method | Return | Description |
 | --- | --- | --- |
 | `assign($param, $value)` | `Entity` | Set parameter at entity (instance) scope. Value is copied immediately. |
-| `bind($param, &$value)` | `Entity` | Bind a parameter by reference. Value is **deferred** — not resolved until `process()` is called. |
+| `bind($param, &$value)` | `Entity` | Bind a parameter by reference. Value is **deferred** ??not resolved until `process()` is called. |
 | `newBlock($name, $id)` | `Entity` | Create a child entity in the named sub-block |
 | `process()` | `string` | Render this entity and its children to HTML |
 | `hasBlock($name)` | `bool` | Check if a sub-block exists |
@@ -387,7 +387,7 @@ If a parameter is not found at the Entity scope, resolution walks upward through
 | `getEntities($block)` | `array` | Get all entities in a sub-block |
 | `find($path)` | `array` | Find entities by dot-path |
 | `detach()` | `Entity` | Remove this entity from its parent |
-| `getValue($param)` | `mixed` | Get parameter value (resolves upward: Entity → Block → Source → Template) |
+| `getValue($param)` | `mixed` | Get parameter value (resolves upward: Entity ??Block ??Source ??Template) |
 
 ```php
 // Complete Entity usage example
@@ -438,7 +438,7 @@ echo $source->output();
 | --- | --- |
 | `load(string $path)` | Load a template file relative to the base directory, returns `Source` |
 | `assign($param, $value)` | Set manager-scope (global) parameters. Value is copied immediately. |
-| `bind($param, &$value)` | Bind a reference variable at manager scope. Value is **deferred** — not resolved until render time. |
+| `bind($param, &$value)` | Bind a reference variable at manager scope. Value is **deferred** ??not resolved until render time. |
 | `addQueue(Source $src, string $name)` | Queue a source for named output section |
 | `outputQueued(array $sections)` | Render all queued sections in order |
 | `getTemplate(string $name)` | Get a globally registered template block |
@@ -461,10 +461,10 @@ echo $source->output();
 | Problem | Cause | Fix |
 | --- | --- | --- |
 | Block not rendered | Missing `<!-- END blockName -->` | Ensure every `<!-- BEGIN -->` has a matching `<!-- END -->` |
-| Modifier ignored | Writing `{variable\|modifier}` | Use `{$variable\|modifier}` — the `$` prefix is required |
+| Modifier ignored | Writing `{variable\|modifier}` | Use `{$variable\|modifier}` ??the `$` prefix is required |
 | Assigned value shows old data | Using `assign()` instead of `bind()` | Use `bind()` to pass a reference; value updates at render time |
 | Plugin not loaded | Plugin file not in the search path | Register with `loadPlugin()` or place in the configured directory |
 | Nested include shows blank | Inner template has unresolved tags | Assign parameters to the correct `Source` scope |
 
-[[Collection|← PreviousCollection]]
-[[DOM-Builder|Next →DOM Builder]]
+[[??PreviousCollection|Collection]]
+[[Next ?�DOM Builder|DOM-Builder]]

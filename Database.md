@@ -19,8 +19,8 @@ The database subsystem is split into focused components:
 
 ```
 Statement (builds SQL)
-    ‚îî‚îÄ‚îÄ execute() ‚Üí delegates to StatementExecutor
-                        ‚îî‚îÄ‚îÄ lazy() ‚Üí returns LazyResultSet
+    ?î‚??Ä execute() ??delegates to StatementExecutor
+                        ?î‚??Ä lazy() ??returns LazyResultSet
 ```
 
 ## Error Handling
@@ -82,7 +82,7 @@ $db->connectWithDriver(Database::DRIVER_SQLITE, [
 ]);
 ```
 
-> **‚ÑπÔ∏è Note:** **Driver Constants:** `Database::DRIVER_MYSQL`, `Database::DRIVER_PGSQL`, `Database::DRIVER_SQLITE`
+> **?πÔ? Note:** **Driver Constants:** `Database::DRIVER_MYSQL`, `Database::DRIVER_PGSQL`, `Database::DRIVER_SQLITE`
 
 ## SELECT Queries
 
@@ -101,7 +101,7 @@ foreach ($query as $row) {
 }
 ```
 
-> **‚ö†Ô∏è Warning:** **Common Mistakes:**
+> **?†Ô? Warning:** **Common Mistakes:**
 > 
 > - Use `query()` not `fetch()`
 > - Use `order()` not `orderBy()`
@@ -168,9 +168,9 @@ The `WhereSyntax` class provides a rich set of comparison and logical operators 
 | Operator | SQL Equivalent | Description |
 | --- | --- | --- |
 | `|=` | `IN(...)` | Value is in a set of values |
-| `*=` | `LIKE %x%` | Contains ‚Äî matches anywhere in the string |
-| `^=` | `LIKE %x` | Ends with ‚Äî matches suffix |
-| `$=` | `LIKE x%` | Starts with ‚Äî matches prefix |
+| `*=` | `LIKE %x%` | Contains ??matches anywhere in the string |
+| `^=` | `LIKE %x` | Ends with ??matches suffix |
+| `$=` | `LIKE x%` | Starts with ??matches prefix |
 | `#=` | `REGEXP` | Regular expression match |
 
 ### JSON Operators
@@ -247,7 +247,7 @@ $stmt->where('category|=:cats');
 $stmt->where('!status=:excluded');
 ```
 
-> **‚ÑπÔ∏è Note:** String shorthand is ideal for straightforward filters. Use closures when you need nested groups, dynamic conditions, or complex logic trees.
+> **?πÔ? Note:** String shorthand is ideal for straightforward filters. Use closures when you need nested groups, dynamic conditions, or complex logic trees.
 
 ## TableJoinSyntax
 
@@ -269,9 +269,9 @@ The `TableJoinSyntax` provides shorthand operators for specifying join types and
 
 | Format | Description | Example |
 | --- | --- | --- |
-| `[col1,col2]` | ON condition ‚Äî join on matching columns | `[u.id,o.user_id]` |
+| `[col1,col2]` | ON condition ??join on matching columns | `[u.id,o.user_id]` |
 | `[?whereSyntax]` | ON with WhereSyntax expression | `[?u.id=o.user_id,o.active=:active]` |
-| `[:col1]` | USING ‚Äî join using a shared column name | `[:user_id]` |
+| `[:col1]` | USING ??join using a shared column name | `[:user_id]` |
 | `[alias:col1]` | Aliased USING condition | `[orders:user_id]` |
 
 ### Closure-Based Join
@@ -321,7 +321,7 @@ $stmt->from('products(p)*categories(c)');
 $stmt->from('users(u)-orders(o)[u.id,o.user_id]<addresses(a)[u.id,a.user_id]');
 ```
 
-> **‚ö†Ô∏è Warning:** When using the string shorthand, the first table is always the primary (FROM) table. Each subsequent `<operator>` adds a join.
+> **?†Ô? Warning:** When using the string shorthand, the first table is always the primary (FROM) table. Each subsequent `<operator>` adds a join.
 
 ## Update Syntax Shorthand
 
@@ -379,7 +379,7 @@ $db->update('permissions', [
   ->query(['mask' => 0xFF00, 'uid' => 3]);
 ```
 
-> **‚ÑπÔ∏è Note:** The shorthand `column` (without any operator) auto-binds to `:column` as a named parameter. This is the most common usage for simple SET clauses.
+> **?πÔ? Note:** The shorthand `column` (without any operator) auto-binds to `:column` as a named parameter. This is the most common usage for simple SET clauses.
 
 ## Lazy Fetch Methods
 
@@ -389,7 +389,7 @@ These methods are provided by `LazyResultSet`, accessed through the `Statement` 
 | --- | --- | --- |
 | `lazy()` | `mixed` | Execute & return first row |
 | `lazyGroup($params, $col, $stackable, $stackCol)` | `array` | Group results by column |
-| `lazyKeyValuePair($keyCol, $valueCol)` | `array` | Return key‚Üívalue map |
+| `lazyKeyValuePair($keyCol, $valueCol)` | `array` | Return key?ívalue map |
 | `query()` | `Query` | Full result set (iterable) |
 | `collect(string\|array $cols)` | `array` | Collect column values across results |
 | `setParser(callable $fn)` | `Statement` | Set row-transform callback |
@@ -571,8 +571,8 @@ $db->commit();  // COMMIT
 ### Transaction State
 
 ```php
-$db->active();  // bool ‚Äî is a transaction active?
-$db->level();   // int  ‚Äî current nesting level (0 = no transaction)
+$db->active();  // bool ??is a transaction active?
+$db->level();   // int  ??current nesting level (0 = no transaction)
 ```
 
 ---
@@ -849,7 +849,7 @@ $rows = $db->query('SELECT * FROM users', fetchMode: FetchMode::CLASS, className
 | Transaction not committed | Exception thrown inside transaction block | Wrap in try/catch; call `commit()` or `rollBack()` explicitly |
 | Placeholder mismatch | Named and positional placeholders mixed | Use only named (`:name`) OR only positional (`?`), never both |
 
-## Decision Guide ‚Äî Statement vs ORM
+## Decision Guide ??Statement vs ORM
 
 | Scenario | Use | Why |
 | --- | --- | --- |
@@ -860,5 +860,5 @@ $rows = $db->query('SELECT * FROM users', fetchMode: FetchMode::CLASS, className
 | Reporting / aggregates | `Statement` | `GROUP BY`, `HAVING`, window functions |
 | Need soft-deletes & timestamps | ORM `Model` | Built-in trait support |
 
-[[Cross-Module-API|‚Üê Previous: Cross-Module API]]
-[[Collection|Next: Collection ‚Üí]]
+[[??Previous: Cross-Module API|Cross-Module-API]]
+[[Collection|Next: Collection ?í]]

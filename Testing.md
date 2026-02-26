@@ -69,7 +69,7 @@ The project's `phpunit.xml` is in the root directory:
 
 ## Writing Tests
 
-### Basic Test — Collection
+### Basic Test ??Collection
 
 ```php
 namespace Tests;
@@ -228,5 +228,5 @@ php Razy.phar validate
 # - Route configurations are valid
 ```
 
-[[CLI-Commands|← PreviousCLI & Terminal]]
-[[API-Reference|Next →API Reference]]
+[[??PreviousCLI & Terminal|CLI-Commands]]
+[[Next ?�API Reference|API-Reference]]

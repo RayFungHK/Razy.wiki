@@ -2,12 +2,12 @@
 
 Razy provides two distinct event systems for different use cases:
 
-1. **Module Event System** — Decoupled inter-module communication within a Distributor, using `Agent::listen()` and `Controller::trigger()`.
-2. **PSR-14 Event Dispatcher** — A standalone, standards-compliant event dispatcher with priority and stoppable events.
+1. **Module Event System** ??Decoupled inter-module communication within a Distributor, using `Agent::listen()` and `Controller::trigger()`.
+2. **PSR-14 Event Dispatcher** ??A standalone, standards-compliant event dispatcher with priority and stoppable events.
 
 ## Module Event System
 
-The module event system enables modules to fire events that other modules can listen and respond to, without direct dependencies between them. Events are scoped to a single Distributor — modules in different Distributors cannot listen to each other's events.
+The module event system enables modules to fire events that other modules can listen and respond to, without direct dependencies between them. Events are scoped to a single Distributor ??modules in different Distributors cannot listen to each other's events.
 
 ### Event Name Format
 
@@ -34,11 +34,11 @@ Agent::listen(mixed $event, null|string|callable $path = null): bool|array
 | `$event` | `string\|array` | Event name or array of event names to listen to |
 | `$path` | `null\|string\|callable` | Inline closure, file path to handler, or `null` for batch registration |
 
-**Return value:** `bool` — `true` if the target module is loaded (available for events), `false` otherwise. When an array is passed, returns an associative array of results.
+**Return value:** `bool` ??`true` if the target module is loaded (available for events), `false` otherwise. When an array is passed, returns an associative array of results.
 
 #### Inline Closure Handler
 
-The simplest approach — pass a closure directly:
+The simplest approach ??pass a closure directly:
 
 ```php
 public function __onInit(Agent $agent): bool
@@ -111,7 +111,7 @@ Controller::trigger(string $event, ?callable $callback = null): EventEmitter
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `$event` | `string` | Event name (without vendor prefix — automatically prepended) |
+| `$event` | `string` | Event name (without vendor prefix ??automatically prepended) |
 | `$callback` | `?callable` | Optional callback invoked with each listener's response |
 
 ```php
@@ -130,7 +130,7 @@ The `EventEmitter` object returned by `trigger()` provides two methods:
 | `resolve(...$args): self` | `EventEmitter` | Broadcasts args to all registered listeners, collecting their return values |
 | `getAllResponse(): array` | `array` | Returns an array of all listener return values (raw values, no envelope) |
 
-> **⚠️ Important:** `resolve()` returns `$this` for chaining. Each listener receives the same arguments and their return value is collected. There is no standard response envelope — `getAllResponse()` returns the raw return values from each handler.
+> **?��? Important:** `resolve()` returns `$this` for chaining. Each listener receives the same arguments and their return value is collected. There is no standard response envelope ??`getAllResponse()` returns the raw return values from each handler.
 
 ### Event Flow
 
@@ -138,21 +138,21 @@ The complete event lifecycle follows four stages:
 
 ```
 1. Registration     Module B calls $agent->listen('vendor/A:some_event', handler)
-       ↓               during __onInit()
+       ??              during __onInit()
 2. Creation         Module A calls $this->trigger('some_event')
-       ↓               returns EventEmitter with registered listeners
+       ??              returns EventEmitter with registered listeners
 3. Resolution       $emitter->resolve($arg1, $arg2, ...)
-       ↓               each listener is invoked, return values collected
+       ??              each listener is invoked, return values collected
 4. Collection       $emitter->getAllResponse()
                        returns array of all listener return values
 ```
 
 ### Complete Dual-Module Example
 
-**Module A — Event Emitter** (`demo/event_demo`):
+**Module A ??Event Emitter** (`demo/event_demo`):
 
 ```php
-// controller/main.php — route handler
+// controller/main.php ??route handler
 return function () {
     $userData = [
         'name'  => 'Alice',
@@ -167,7 +167,7 @@ return function () {
 };
 ```
 
-**Module B — Event Listener** (`demo/event_receiver`):
+**Module B ??Event Listener** (`demo/event_receiver`):
 
 ```php
 // Controller class
@@ -199,9 +199,9 @@ public function __onError(string $path, Throwable $exception): void
 
 ### Scoping Rules
 
-- Events are scoped to a **single Distributor** — modules loaded in different distributors cannot communicate via events.
-- There is **no priority mechanism** — listeners execute in registration order.
-- There is **no propagation stopping** — all listeners always execute (errors are caught, not propagated).
+- Events are scoped to a **single Distributor** ??modules loaded in different distributors cannot communicate via events.
+- There is **no priority mechanism** ??listeners execute in registration order.
+- There is **no propagation stopping** ??all listeners always execute (errors are caught, not propagated).
 - Event names do **not** support wildcards or pattern matching.
 
 ---
@@ -286,7 +286,7 @@ $provider->addListener(UserRegistered::class, function (UserRegistered $event) {
 
 ---
 
-## Decision Guide — Events vs Cross-Module API
+## Decision Guide ??Events vs Cross-Module API
 
 | Scenario | Use | Why |
 | --- | --- | --- |
@@ -297,5 +297,5 @@ $provider->addListener(UserRegistered::class, function (UserRegistered $event) {
 | Need priority ordering | PSR-14 Events | Supports numeric priority on listeners |
 | Decoupled plugin architecture | Module Events | Listeners don't need to know emitter identity |
 
-[[Routing|← PreviousRouting]]
-[[Cross-Module-API|Next →Cross-Module API]]
+[[??PreviousRouting|Routing]]
+[[Next ?�Cross-Module API|Cross-Module-API]]

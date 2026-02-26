@@ -4,65 +4,65 @@ Razy is a **multi-site, distributor-based modular PHP framework** designed for m
 
 ## Execution Flow
 
-main.php→Bootstrap→Application→Domain→Distributor→Modules→Controller
+main.php?�Bootstrap?�Application?�Domain?�Distributor?�Modules?�Controller
 
 ## Request Lifecycle Diagram
 
 The following diagram shows the full path of an HTTP request through the framework:
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                      HTTP Request                           │
-└──────────────────────────┬──────────────────────────────────┘
-                           ▼
-┌──────────────────────────────────────────────────────────────┐
-│  main.php / index.php                                        │
-│  • Detect execution mode (WEB_MODE / CLI_MODE / WORKER_MODE) │
-│  • Include bootstrap, autoloader                             │
-└──────────────────────────┬───────────────────────────────────┘
-                           ▼
-┌──────────────────────────────────────────────────────────────┐
-│  Application                                                 │
-│  • Parse sites.inc.php                                       │
-│  • Match host/domain → create Domain                         │
-│  • Initialize DI Container                                   │
-└──────────────────────────┬───────────────────────────────────┘
-                           ▼
-┌──────────────────────────────────────────────────────────────┐
-│  Domain                                                      │
-│  • Match URL path → select Distributor config                │
-└──────────────────────────┬───────────────────────────────────┘
-                           ▼
-┌──────────────────────────────────────────────────────────────┐
-│  Distributor                                                 │
-│  • ModuleScanner scans shared/ and sites/ module folders     │
-│  • PrerequisiteResolver checks dependencies & conflicts      │
-│  • Load modules in dependency order                          │
-└──────────────────────────┬───────────────────────────────────┘
-                           ▼
-┌──────────────────────────────────────────────────────────────┐
-│  Module Lifecycle                                            │
-│  1. __onInit(Agent)    → Register routes, APIs, events       │
-│  2. __onLoad(Agent)    → Cross-module preloading             │
-│  3. __onDispatch()     → Pre-requirement hook                │
-│  4. __onRequire()      → Validation gate                     │
-│  5. $agent->await()    → Async callbacks                     │
-│  6. __onReady()        → Post-setup, safe API access         │
-└──────────────────────────┬───────────────────────────────────┘
-                           ▼
-┌──────────────────────────────────────────────────────────────┐
-│  RouteDispatcher                                             │
-│  • Match URL against registered routes (lazy/regex/shadow)   │
-│  • Select matching module → call __onRouted()                │
-│  • Load route handler → call __onEntry()                     │
-│  • Execute controller closure                                │
-└──────────────────────────┬───────────────────────────────────┘
-                           ▼
-┌──────────────────────────────────────────────────────────────┐
-│  Response / Cleanup                                          │
-│  • Output rendered (Template, JSON, etc.)                    │
-│  • __onDispose() called on all loaded modules                │
-└──────────────────────────────────────────────────────────────┘
+?��??�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�??
+??                     HTTP Request                           ??
+?��??�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?��??�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�??
+                           ??
+?��??�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�??
+?? main.php / index.php                                        ??
+?? ??Detect execution mode (WEB_MODE / CLI_MODE / WORKER_MODE) ??
+?? ??Include bootstrap, autoloader                             ??
+?��??�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?��??�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�??
+                           ??
+?��??�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�??
+?? Application                                                 ??
+?? ??Parse sites.inc.php                                       ??
+?? ??Match host/domain ??create Domain                         ??
+?? ??Initialize DI Container                                   ??
+?��??�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?��??�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�??
+                           ??
+?��??�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�??
+?? Domain                                                      ??
+?? ??Match URL path ??select Distributor config                ??
+?��??�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?��??�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�??
+                           ??
+?��??�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�??
+?? Distributor                                                 ??
+?? ??ModuleScanner scans shared/ and sites/ module folders     ??
+?? ??PrerequisiteResolver checks dependencies & conflicts      ??
+?? ??Load modules in dependency order                          ??
+?��??�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?��??�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�??
+                           ??
+?��??�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�??
+?? Module Lifecycle                                            ??
+?? 1. __onInit(Agent)    ??Register routes, APIs, events       ??
+?? 2. __onLoad(Agent)    ??Cross-module preloading             ??
+?? 3. __onDispatch()     ??Pre-requirement hook                ??
+?? 4. __onRequire()      ??Validation gate                     ??
+?? 5. $agent->await()    ??Async callbacks                     ??
+?? 6. __onReady()        ??Post-setup, safe API access         ??
+?��??�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?��??�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�??
+                           ??
+?��??�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�??
+?? RouteDispatcher                                             ??
+?? ??Match URL against registered routes (lazy/regex/shadow)   ??
+?? ??Select matching module ??call __onRouted()                ??
+?? ??Load route handler ??call __onEntry()                     ??
+?? ??Execute controller closure                                ??
+?��??�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?��??�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�??
+                           ??
+?��??�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�??
+?? Response / Cleanup                                          ??
+?? ??Output rendered (Template, JSON, etc.)                    ??
+?? ??__onDispose() called on all loaded modules                ??
+?��??�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�??
 ```
 
 ## Execution Modes
@@ -77,7 +77,7 @@ The following diagram shows the full path of an HTTP request through the framewo
 
 ### Application
 
-Manages multi-site configuration and domain-to-distributor routing. Parses `sites.inc.php`, matches domains/paths, creates Distributors. Uses lazy initialization — no I/O in the constructor.
+Manages multi-site configuration and domain-to-distributor routing. Parses `sites.inc.php`, matches domains/paths, creates Distributors. Uses lazy initialization ??no I/O in the constructor.
 
 ```php
 // Web mode entry
@@ -124,14 +124,14 @@ Intermediary connecting Application to Distributor. Matches URL path to the corr
 
 Central orchestrator for module lifecycle, routing, and API management. Each distributor is an isolated environment with its own modules, routes, and data. Delegates responsibilities to dedicated sub-objects:
 
-- **ModuleRegistry** — tracks loaded modules, API registrations, lifecycle queue
-- **ModuleScanner** — filesystem scanning for module discovery and autoloading
-- **PrerequisiteResolver** — package version constraints and conflict resolution
-- **RouteDispatcher** — route registration and URL matching/dispatching
+- **ModuleRegistry** ??tracks loaded modules, API registrations, lifecycle queue
+- **ModuleScanner** ??filesystem scanning for module discovery and autoloading
+- **PrerequisiteResolver** ??package version constraints and conflict resolution
+- **RouteDispatcher** ??route registration and URL matching/dispatching
 
 Key responsibilities:
 - Scans and loads modules in dependency order
-- Manages module lifecycle (init → load → require → ready)
+- Manages module lifecycle (init ??load ??require ??ready)
 - Registers and matches routes (lazy, regex, shadow)
 - Handles cross-module API calls and event dispatching
 - Supports tagging: `distCode@tag` for version switching
@@ -155,24 +155,24 @@ Key responsibilities:
 
 ```
 sites/
-├── mysite/                         # Distributor
-│   ├── dist.php                    # Config: modules, tags, greedy mode
-│   ├── vendor/
-│   │   └── my_module/
-│   │       ├── module.php          # Module metadata
-│   │       └── default/            # Version folder
-│   │           ├── package.php     # Package config & deps
-│   │           ├── controller/     # Route handlers
-│   │           ├── view/           # Templates (.tpl)
-│   │           ├── plugins/        # Custom plugins
-│   │           ├── api/            # API command handlers
-│   │           ├── webassets/      # JS, CSS, images
-│   │           └── src/            # Library source code
-│   └── data/                       # Distributor data storage
+?��??� mysite/                         # Distributor
+??  ?��??� dist.php                    # Config: modules, tags, greedy mode
+??  ?��??� vendor/
+??  ??  ?��??� my_module/
+??  ??      ?��??� module.php          # Module metadata
+??  ??      ?��??� default/            # Version folder
+??  ??          ?��??� package.php     # Package config & deps
+??  ??          ?��??� controller/     # Route handlers
+??  ??          ?��??� view/           # Templates (.tpl)
+??  ??          ?��??� plugins/        # Custom plugins
+??  ??          ?��??� api/            # API command handlers
+??  ??          ?��??� webassets/      # JS, CSS, images
+??  ??          ?��??� src/            # Library source code
+??  ?��??� data/                       # Distributor data storage
 shared/
-└── module/                         # Cross-distributor modules
-    └── vendor/
-        └── shared_module/
+?��??� module/                         # Cross-distributor modules
+    ?��??� vendor/
+        ?��??� shared_module/
 ```
 
 ## PHAR Packaging
@@ -182,7 +182,7 @@ The entire framework is distributed as a single `Razy.phar` file. The autoloader
 ## Autoloading Strategy
 
 1. **PSR-4**: Classes in `src/library/Razy/` map to `Razy\` namespace
-2. **Two-layer resolution**: Project root → PHAR fallback
+2. **Two-layer resolution**: Project root ??PHAR fallback
 3. **Module libraries**: Each module can have its own `src/` folder for classes
 4. **Composer isolation**: Per-distributor Composer packages in `autoload/` folder
 
@@ -209,39 +209,32 @@ Razy uses a semantic exception system for precise error handling:
 
 ```
 RuntimeException
-├── HttpException
-│   ├── RedirectException         # HTTP redirect (replaces exit())
-│   └── NotFoundException         # 404 Not Found
-├── ConfigurationException        # Site/module config errors
-├── DatabaseException
-│   ├── ConnectionException       # DB connection failures
-│   └── QueryException            # SQL execution errors
-├── TemplateException             # Template parsing/rendering
-├── ModuleException
-│   ├── ModuleLoadException       # Module load failures
-│   └── ModuleConfigException     # Invalid module config
-├── CacheException                # Cache driver errors
-├── NetworkException
-│   ├── FTPException              # FTP operation errors
-│   └── SSHException              # SSH/SFTP errors
-├── ContainerException (PSR-11)
-│   └── ContainerNotFoundException
+?��??� HttpException
+??  ?��??� RedirectException         # HTTP redirect (replaces exit())
+??  ?��??� NotFoundException         # 404 Not Found
+?��??� ConfigurationException        # Site/module config errors
+?��??� DatabaseException
+??  ?��??� ConnectionException       # DB connection failures
+??  ?��??� QueryException            # SQL execution errors
+?��??� TemplateException             # Template parsing/rendering
+?��??� ModuleException
+??  ?��??� ModuleLoadException       # Module load failures
+??  ?��??� ModuleConfigException     # Invalid module config
+?��??� CacheException                # Cache driver errors
+?��??� NetworkException
+??  ?��??� FTPException              # FTP operation errors
+??  ?��??� SSHException              # SSH/SFTP errors
+?��??� ContainerException (PSR-11)
+??  ?��??� ContainerNotFoundException
 ```
 
 ## PSR Compliance
 
 | Standard | Status |
 | --- | --- |
-| PSR-4 (Autoloading) | ✅ Composer autoload |
-| PSR-11 (Container) | ✅ `ContainerInterface extends Psr\Container\ContainerInterface` |
-| PSR-12 (Coding Style) | ✅ php-cs-fixer configured |
-| PSR-16 (Simple Cache) | ✅ `CacheInterface extends Psr\SimpleCache\CacheInterface` |
+| PSR-4 (Autoloading) | ??Composer autoload |
+| PSR-11 (Container) | ??`ContainerInterface extends Psr\Container\ContainerInterface` |
+| PSR-12 (Coding Style) | ??php-cs-fixer configured |
+| PSR-16 (Simple Cache) | ??`CacheInterface extends Psr\SimpleCache\CacheInterface` |
 
-[[Installation|
-← Previous
-Installation
-]]
-[[Module-System|
-Next →
-Module System
-]]
+[[?? Previous Installation|Installation]] [[Next ?? Module System|Module-System]]

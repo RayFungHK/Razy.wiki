@@ -16,7 +16,7 @@ The `XHR` class is a JSON API response builder with built-in CORS and Cross-Orig
 new XHR(bool $returnAsArray = false)
 ```
 
-When `$returnAsArray` is `false` (default), `send()` outputs the JSON response and terminates execution. When `true`, `send()` returns the response as a PHP array instead of outputting it — useful for testing or embedding.
+When `$returnAsArray` is `false` (default), `send()` outputs the JSON response and terminates execution. When `true`, `send()` returns the response as a PHP array instead of outputting it ??useful for testing or embedding.
 
 ## Methods
 
@@ -38,7 +38,7 @@ Every response follows this JSON structure:
     "result":    true | false,
     "hash":      "unique-request-hash",
     "timestamp": 1739712000,
-    "response":  /* mixed — the main content from data() */,
+    "response":  /* mixed ??the main content from data() */,
     "message":   "optional status message",
     "params":    { /* named parameters from set() */ }
 }
@@ -121,7 +121,7 @@ $xhr->data(['status' => 'ok'])->send();
 
 ## Post-Send Callback
 
-Use `onComplete()` to register a callback that runs after the JSON response is output — useful for logging or cleanup:
+Use `onComplete()` to register a callback that runs after the JSON response is output ??useful for logging or cleanup:
 
 ```php
 $xhr = new XHR();
@@ -133,5 +133,5 @@ $xhr->onComplete(function() {
 $xhr->data(['status' => 'ok'])->send();
 ```
 
-[[Template-Engine|← PreviousTemplate Engine]]
-[[SSE|Next →SSE]]
+[[??PreviousTemplate Engine|Template-Engine]]
+[[Next ?�SSE|SSE]]

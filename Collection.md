@@ -31,10 +31,10 @@ Use the invocable `$collection($selector)` to query with a CSS-like selector str
 
 ```php
 // Dot-path traversal
-$processor = $data('users.0.name');      // → "Alice"
+$processor = $data('users.0.name');      // ??"Alice"
 
-// Wildcard — matches all children at that level
-$names = $data('users.*.name');          // → ["Alice", "Bob", "Carol"]
+// Wildcard ??matches all children at that level
+$names = $data('users.*.name');          // ??["Alice", "Bob", "Carol"]
 
 // Comma-separated multiple selectors (results merged)
 $result = $data('users.*.name, meta.count');
@@ -51,7 +51,7 @@ $filtered = $data('users.*:istype(array)');
 | Pattern | Description |
 | --- | --- |
 | `key1.key2.key3` | Dot-separated path traversal |
-| `*` | Wildcard — matches all children at the current level |
+| `*` | Wildcard ??matches all children at the current level |
 | `:filterName(args)` | Apply a filter plugin inline |
 | `path1, path2` | Multiple selectors (merged results) |
 | `'key with spaces'` | Quoted keys for keys containing dots or special characters |
@@ -78,7 +78,7 @@ The `Processor` is returned by the selector query and provides chainable operati
 - Use `getArray()` to obtain a plain PHP array of the current matched data.
 
 ```php
-// Chain processor plugins — modifies original data
+// Chain processor plugins ??modifies original data
 $data('users.*.age')->int();
 
 // Get a new Collection from matched data
@@ -135,8 +135,8 @@ Create custom plugins by adding PHP files to a plugin folder. Plugin files follo
 
 ### Plugin Types
 
-- **`filter`** — Decides whether a value is included in the result set. Receives the value and any arguments from the selector.
-- **`processor`** — Transforms a value. Receives the value and any arguments from the processor call.
+- **`filter`** ??Decides whether a value is included in the result set. Receives the value and any arguments from the selector.
+- **`processor`** ??Transforms a value. Receives the value and any arguments from the processor call.
 
 ### Creating a Filter Plugin
 
@@ -227,5 +227,5 @@ $form->array();
 // ['age' => 25, 'score' => 98.5, 'name' => 'Alice']
 ```
 
-[[Database|← PreviousDatabase]]
-[[Template-Engine|Next →Template Engine]]
+[[??PreviousDatabase|Database]]
+[[Next ?�Template Engine|Template-Engine]]

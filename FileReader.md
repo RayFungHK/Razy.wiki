@@ -6,7 +6,7 @@ The `FileReader` class provides a memory-efficient, line-by-line file reader pow
 
 | Method | Return | Description |
 | --- | --- | --- |
-| `__construct(string $filePath)` | — | Open the first file for reading |
+| `__construct(string $filePath)` | ??| Open the first file for reading |
 | `append(string $filePath)` | `FileReader` | Append another file to the read queue |
 | `prepend(string $filePath)` | `FileReader` | Prepend another file before the current queue |
 | `fetch()` | `?string` | Return the next line, or `null` when exhausted |
@@ -26,7 +26,7 @@ while (($line = $reader->fetch()) !== null) {
 
 ## Multi-File Concatenation
 
-Chain multiple files together — they are read sequentially as a single stream:
+Chain multiple files together ??they are read sequentially as a single stream:
 
 ```php
 $reader = new FileReader('/logs/app-2026-01.log');
@@ -108,5 +108,5 @@ while ($reader->fetch() !== null) {
 echo "Processed $totalRows lines across 3 files";
 ```
 
-[[SimplifiedMessage|← PreviousSimplifiedMessage]]
-[[Crypt|Next →Crypt]]
+[[??PreviousSimplifiedMessage|SimplifiedMessage]]
+[[Next ?�Crypt|Crypt]]

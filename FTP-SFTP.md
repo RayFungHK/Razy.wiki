@@ -333,7 +333,7 @@ try {
 }
 ```
 
-Both clients auto-disconnect on `__destruct()` — no need for explicit cleanup in normal flows.
+Both clients auto-disconnect on `__destruct()` ??no need for explicit cleanup in normal flows.
 
 ---
 
@@ -414,5 +414,5 @@ Both clients auto-disconnect on `__destruct()` — no need for explicit cleanup 
 | **Log** | `getLogs` | `(): array` |
 | | `clearLogs` | `(): static` |
 
-[[Profiler|← Previous: Profiler]]
-[[Worker-Lifecycle|Next: Worker Lifecycle →]]
+[[??Previous: Profiler|Profiler]]
+[[Worker-Lifecycle|Next: Worker Lifecycle ?�]]

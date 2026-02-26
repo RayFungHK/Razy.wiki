@@ -85,24 +85,24 @@ All operations follow the PSR-16 `SimpleCacheInterface` contract:
 ```php
 use Razy\Cache;
 
-// SET — store a value with optional TTL
+// SET ??store a value with optional TTL
 Cache::set('key', 'value');                    // no expiry
 Cache::set('key', 'value', 3600);              // expires in 1 hour (seconds)
 Cache::set('key', 'value', new DateInterval('PT1H')); // DateInterval TTL
 
-// GET — retrieve with optional default
+// GET ??retrieve with optional default
 $value = Cache::get('key');                    // returns null if missing
 $value = Cache::get('key', 'fallback');        // returns 'fallback' if missing
 
-// HAS — check existence
+// HAS ??check existence
 if (Cache::has('key')) {
     // ...
 }
 
-// DELETE — remove a single entry
+// DELETE ??remove a single entry
 Cache::delete('key');
 
-// CLEAR — remove all entries
+// CLEAR ??remove all entries
 Cache::clear();
 ```
 
@@ -139,7 +139,7 @@ Cache::deleteMultiple(['user.1', 'user.2']);
 A unique Razy feature that ties cached data to a source file's modification time. If the file changes, the cache is automatically invalidated:
 
 ```php
-// Cache compiled template — auto-invalidates when template.html changes
+// Cache compiled template ??auto-invalidates when template.html changes
 Cache::setValidated(
     key: 'template.compiled.main',
     filePath: '/path/to/template.html',
@@ -147,20 +147,20 @@ Cache::setValidated(
     ttl: 86400
 );
 
-// Retrieve — returns null if file has been modified since caching
+// Retrieve ??returns null if file has been modified since caching
 $compiled = Cache::getValidated(
     key: 'template.compiled.main',
     filePath: '/path/to/template.html'
 );
 
 if ($compiled === null) {
-    // File changed or cache expired — recompile
+    // File changed or cache expired ??recompile
     $compiled = compileTemplate('/path/to/template.html');
     Cache::setValidated('template.compiled.main', '/path/to/template.html', $compiled);
 }
 ```
 
-**How it works:** `setValidated()` stores the file's `mtime` alongside the cached data. `getValidated()` compares the stored `mtime` with the current file's `mtime` — if they differ, the cache entry is considered stale and returns `$default`.
+**How it works:** `setValidated()` stores the file's `mtime` alongside the cached data. `getValidated()` compares the stored `mtime` with the current file's `mtime` ??if they differ, the cache entry is considered stale and returns `$default`.
 
 ---
 
@@ -183,7 +183,7 @@ $value = $adapter->get('key');
 $stats = $adapter->getStats();
 // Returns: ['directory' => '/var/cache/razy', 'files' => 142, 'size' => 1048576]
 
-// Garbage collection — removes expired entries, returns count removed
+// Garbage collection ??removes expired entries, returns count removed
 $removed = $adapter->gc();
 ```
 
@@ -294,5 +294,5 @@ When the cache is disabled via `Cache::setEnabled(false)`, all operations behave
 | `getStats` | `(): array{directory, files, size}` | Cache directory statistics |
 | `gc` | `(): int` | Garbage collect expired entries |
 
-[[Collection|← Previous: Collection]]
-[[Validation|Next: Validation →]]
+[[??Previous: Collection|Collection]]
+[[Validation|Next: Validation ?�]]

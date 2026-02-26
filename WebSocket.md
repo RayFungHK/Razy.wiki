@@ -1,8 +1,8 @@
 # WebSocket
 
-The `Razy\WebSocket` namespace provides a full RFC 6455 WebSocket implementation â€” an event-driven **Server**, a connecting **Client**, and the low-level **Frame** and **Connection** building blocks. All communication uses native PHP stream sockets with no external dependencies.
+The `Razy\WebSocket` namespace provides a full RFC 6455 WebSocket implementation ??an event-driven **Server**, a connecting **Client**, and the low-level **Frame** and **Connection** building blocks. All communication uses native PHP stream sockets with no external dependencies.
 
-## Quick Start â€” Server
+## Quick Start ??Server
 
 ```php
 use Razy\WebSocket\Server;
@@ -30,7 +30,7 @@ $server
 $server->start();
 ```
 
-## Quick Start â€” Client
+## Quick Start ??Client
 
 ```php
 use Razy\WebSocket\Client;
@@ -48,8 +48,8 @@ $client->close();
 
 | Class | Purpose |
 |-------|---------|
-| `Frame` | RFC 6455 frame encode/decode â€” opcodes, masking, payload length encoding |
-| `Connection` | Stream wrapper â€” handshake, frame I/O, ping/pong, close protocol |
+| `Frame` | RFC 6455 frame encode/decode ??opcodes, masking, payload length encoding |
+| `Connection` | Stream wrapper ??handshake, frame I/O, ping/pong, close protocol |
 | `Server` | Event-driven TCP server with `stream_select` loop |
 | `Client` | Connects to a remote server, performs handshake, send/receive |
 
@@ -118,7 +118,7 @@ new Frame(int $opcode, string $payload = '', bool $fin = true, bool $masked = fa
 ```php
 use Razy\WebSocket\Frame;
 
-// Encode a text frame (unmasked, for server â†’ client)
+// Encode a text frame (unmasked, for server ??client)
 $frame = Frame::text('Hello');
 $binary = $frame->encode(mask: false);
 
@@ -134,7 +134,7 @@ if ($result !== null) {
 
 ## Connection
 
-Wraps a PHP stream resource and provides bidirectional WebSocket communication â€” handshake, frame-level read/write, automatic ping/pong, and the close protocol.
+Wraps a PHP stream resource and provides bidirectional WebSocket communication ??handshake, frame-level read/write, automatic ping/pong, and the close protocol.
 
 ### Constructor
 
@@ -142,7 +142,7 @@ Wraps a PHP stream resource and provides bidirectional WebSocket communication â
 new Connection(resource $stream, bool $maskOutput = false)
 ```
 
-- `$maskOutput` â€” set to `true` for **client** connections (RFC 6455 Â§5.3 requires clients to mask outgoing frames)
+- `$maskOutput` ??set to `true` for **client** connections (RFC 6455 Â§5.3 requires clients to mask outgoing frames)
 
 ### Handshake Methods
 
@@ -197,7 +197,7 @@ A single-process, event-driven WebSocket server using `stream_socket_server` + `
 new Server(string $host = '0.0.0.0', int $port = 8080, int $timeout = 200000)
 ```
 
-- `$timeout` â€” `stream_select` timeout in **microseconds** (default 200 ms)
+- `$timeout` ??`stream_select` timeout in **microseconds** (default 200 ms)
 
 ### Event Callbacks
 
@@ -225,7 +225,7 @@ All callbacks return `$this` for fluent chaining:
 | `getConnections()` | `array<string, Connection>` | Active connections keyed by ID |
 | `broadcast(string $text, ?Connection $exclude = null)` | `void` | Send text to all connected clients |
 
-### Example â€” Chat Server
+### Example ??Chat Server
 
 ```php
 use Razy\WebSocket\Server;
@@ -249,7 +249,7 @@ $server
 $server->start();
 ```
 
-### Example â€” Periodic Heartbeat
+### Example ??Periodic Heartbeat
 
 ```php
 $server->onTick(function (Server $srv) {
@@ -276,9 +276,9 @@ Connects to a remote WebSocket server, performs the opening handshake, and provi
 $client = Client::connect(string $url, array $headers = [], int $timeout = 5): Client
 ```
 
-- `$url` â€” Full WebSocket URL (`ws://host:port/path` or `wss://...`)
-- `$headers` â€” Extra HTTP headers as `['Header-Name' => 'value']`
-- `$timeout` â€” Connection timeout in seconds
+- `$url` ??Full WebSocket URL (`ws://host:port/path` or `wss://...`)
+- `$headers` ??Extra HTTP headers as `['Header-Name' => 'value']`
+- `$timeout` ??Connection timeout in seconds
 
 ### Methods
 
@@ -294,7 +294,7 @@ $client = Client::connect(string $url, array $headers = [], int $timeout = 5): C
 | `isOpen()` | `bool` | Whether the connection is still open |
 | `getConnection()` | `Connection` | Access the underlying Connection |
 
-### Example â€” Receive Loop
+### Example ??Receive Loop
 
 ```php
 use Razy\WebSocket\Client;
@@ -312,7 +312,7 @@ $client->listen(function (Frame $frame) {
 });
 ```
 
-### Example â€” Custom Headers & TLS
+### Example ??Custom Headers & TLS
 
 ```php
 $client = Client::connect('wss://secure.example.com/ws', [
@@ -457,9 +457,9 @@ WantedBy=multi-user.target
 
 | Mistake | Why It Fails | Fix |
 |---------|-------------|-----|
-| Forgetting to mask client frames | RFC 6455 requires client â†’ server masking; server will reject | Use `Client::connect()` (auto-masks) or `new Connection($stream, maskOutput: true)` |
+| Forgetting to mask client frames | RFC 6455 requires client ??server masking; server will reject | Use `Client::connect()` (auto-masks) or `new Connection($stream, maskOutput: true)` |
 | Calling `readFrame()` on a blocking stream | Blocks indefinitely if no data | Set `stream_set_blocking($stream, false)` or use `receiveBlocking()` with a timeout |
-| Not handling ping frames | Connection may time out on the remote end | `Connection::readFrame()` auto-replies ping with pong â€” just keep reading |
+| Not handling ping frames | Connection may time out on the remote end | `Connection::readFrame()` auto-replies ping with pong ??just keep reading |
 | Ignoring the close handshake | Remote side waits for close echo before dropping TCP | `Connection::readFrame()` auto-echoes close; or call `sendClose()` explicitly |
 | Using `Server::broadcast()` before handshake completes | Sends frames to connections with no WebSocket layer | `broadcast()` already checks `isHandshakeCompleted()` before sending |
 
@@ -477,24 +477,24 @@ WantedBy=multi-user.target
 
 ```
 Client                              Server
-  â”‚                                    â”‚
-  â”‚â”€â”€ TCP connect â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–º  â”‚ stream_socket_accept()
-  â”‚                                    â”‚
-  â”‚â”€â”€ GET / HTTP/1.1 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–º  â”‚ performServerHandshake()
-  â”‚   Upgrade: websocket               â”‚
-  â”‚   Sec-WebSocket-Key: ...           â”‚
-  â”‚                                    â”‚
-  â”‚â—„â”€â”€ HTTP/1.1 101 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€  â”‚
-  â”‚    Sec-WebSocket-Accept: ...       â”‚
-  â”‚                                    â”‚
-  â”‚â•â• WebSocket frames â•â•â•â•â•â•â•â•â•â•â•â•â–º  â”‚ readFrame() â†’ onMessage()
-  â”‚â—„â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•  â”‚ sendText() / broadcast()
-  â”‚                                    â”‚
-  â”‚â”€â”€ Close(1000) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–º  â”‚ readFrame() auto-echoes close
-  â”‚â—„â”€â”€ Close(1000) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€  â”‚
-  â”‚                                    â”‚
-  â”‚â”€â”€ TCP FIN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–º  â”‚ removeConnection()
+  ??                                   ??
+  ?‚â??€ TCP connect ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?? ??stream_socket_accept()
+  ??                                   ??
+  ?‚â??€ GET / HTTP/1.1 ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?? ??performServerHandshake()
+  ??  Upgrade: websocket               ??
+  ??  Sec-WebSocket-Key: ...           ??
+  ??                                   ??
+  ?‚â??€?€ HTTP/1.1 101 ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€  ??
+  ??   Sec-WebSocket-Accept: ...       ??
+  ??                                   ??
+  ?‚â???WebSocket frames ?â??â??â??â??â??â??? ??readFrame() ??onMessage()
+  ?‚â??â??â??â??â??â??â??â??â??â??â??â??â??â??â??â??â?  ??sendText() / broadcast()
+  ??                                   ??
+  ?‚â??€ Close(1000) ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?? ??readFrame() auto-echoes close
+  ?‚â??€?€ Close(1000) ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€  ??
+  ??                                   ??
+  ?‚â??€ TCP FIN ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?? ??removeConnection()
 ```
 
-[[SSE|â† Previous SSE]]
-[[Mailer|Next â†’ Mailer]]
+[[??Previous SSE|SSE]]
+[[Next ??Mailer|Mailer]]

@@ -1,6 +1,6 @@
 # Getting Started Tutorial
 
-Build a working Razy application from scratch in under 10 minutes. By the end, you'll have a multi-page site with routing, templates, and a JSON API ‚Äî all running locally.
+Build a working Razy application from scratch in under 10 minutes. By the end, you'll have a multi-page site with routing, templates, and a JSON API ??all running locally.
 
 ## Prerequisites
 
@@ -30,14 +30,14 @@ This creates the directory structure:
 
 ```
 my-razy-app/
-‚îú‚îÄ‚îÄ Razy.phar              # Framework binary
-‚îú‚îÄ‚îÄ config.inc.php         # Global configuration
-‚îú‚îÄ‚îÄ sites.inc.php          # Domain ‚Üí distributor mapping
-‚îú‚îÄ‚îÄ index.php              # Web entry point
-‚îú‚îÄ‚îÄ shared/
-‚îÇ   ‚îî‚îÄ‚îÄ module/            # Shared modules (all distributors)
-‚îú‚îÄ‚îÄ sites/                 # Per-distributor sites
-‚îî‚îÄ‚îÄ data/                  # Global data storage
+?ú‚??Ä Razy.phar              # Framework binary
+?ú‚??Ä config.inc.php         # Global configuration
+?ú‚??Ä sites.inc.php          # Domain ??distributor mapping
+?ú‚??Ä index.php              # Web entry point
+?ú‚??Ä shared/
+??  ?î‚??Ä module/            # Shared modules (all distributors)
+?ú‚??Ä sites/                 # Per-distributor sites
+?î‚??Ä data/                  # Global data storage
 ```
 
 ## Step 3: Create a Distributor
@@ -59,24 +59,24 @@ Create the following directory structure inside `sites/mysite/`:
 
 ```
 sites/mysite/
-‚îî‚îÄ‚îÄ app/
-    ‚îî‚îÄ‚îÄ hello/
-        ‚îú‚îÄ‚îÄ module.php
-        ‚îî‚îÄ‚îÄ default/
-            ‚îú‚îÄ‚îÄ package.php
-            ‚îú‚îÄ‚îÄ controller/
-            ‚îÇ   ‚îú‚îÄ‚îÄ hello.php
-            ‚îÇ   ‚îú‚îÄ‚îÄ hello.home.php
-            ‚îÇ   ‚îú‚îÄ‚îÄ hello.about.php
-            ‚îÇ   ‚îî‚îÄ‚îÄ hello.greet.php
-            ‚îî‚îÄ‚îÄ view/
-                ‚îú‚îÄ‚îÄ home.tpl
-                ‚îî‚îÄ‚îÄ about.tpl
+?î‚??Ä app/
+    ?î‚??Ä hello/
+        ?ú‚??Ä module.php
+        ?î‚??Ä default/
+            ?ú‚??Ä package.php
+            ?ú‚??Ä controller/
+            ??  ?ú‚??Ä hello.php
+            ??  ?ú‚??Ä hello.home.php
+            ??  ?ú‚??Ä hello.about.php
+            ??  ?î‚??Ä hello.greet.php
+            ?î‚??Ä view/
+                ?ú‚??Ä home.tpl
+                ?î‚??Ä about.tpl
 ```
 
 Now create each file:
 
-### module.php ‚Äî Module Identity
+### module.php ??Module Identity
 
 This file declares who the module is. The `module_code` must match the directory path (`app/hello`).
 
@@ -91,7 +91,7 @@ return [
 ];
 ```
 
-### package.php ‚Äî Package Configuration
+### package.php ??Package Configuration
 
 This file defines what the module does at runtime. It sits inside the version folder (`default/`).
 
@@ -105,7 +105,7 @@ return [
 ];
 ```
 
-### hello.php ‚Äî Main Controller
+### hello.php ??Main Controller
 
 The main controller is an anonymous class extending `Controller`. The `__onInit` method is where you register routes, APIs, and event listeners.
 
@@ -124,14 +124,14 @@ return new class extends Controller {
     public function __onInit(Agent $agent): bool
     {
         // Lazy routes: map URL paths to handler files
-        // '/' ‚Üí hello.home.php, 'about' ‚Üí hello.about.php
+        // '/' ??hello.home.php, 'about' ??hello.about.php
         $agent->addLazyRoute([
             '/'     => 'home',
             'about' => 'about',
         ]);
 
         // Regex route: capture a name from the URL
-        // /hello/greet/Alice ‚Üí hello.greet.php with $name = 'Alice'
+        // /hello/greet/Alice ??hello.greet.php with $name = 'Alice'
         $agent->addRoute('/hello/greet/(:a)', 'greet');
 
         return true;
@@ -144,7 +144,7 @@ return new class extends Controller {
 - `addLazyRoute()` maps simple path segments to handler files. The paths are relative to the module's alias (`hello`), so `'/'` becomes `/hello/` and `'about'` becomes `/hello/about`.
 - `addRoute()` uses a regex pattern with the full path from the site root. `(:a)` captures any non-slash characters and passes them as a function argument.
 
-### hello.home.php ‚Äî Home Page Handler
+### hello.home.php ??Home Page Handler
 
 Route handler files return a `Closure`. Inside the closure, `$this` refers to the controller, giving you access to templates, APIs, and other module features.
 
@@ -169,7 +169,7 @@ return function (): void {
 };
 ```
 
-### hello.about.php ‚Äî About Page Handler
+### hello.about.php ??About Page Handler
 
 ```php
 <?php
@@ -188,7 +188,7 @@ return function (): void {
 };
 ```
 
-### hello.greet.php ‚Äî JSON API with URL Parameter
+### hello.greet.php ??JSON API with URL Parameter
 
 This handler demonstrates URL parameter capture. The `(:a)` token from `addRoute()` is passed as the `$name` argument.
 
@@ -203,7 +203,7 @@ return function (string $name): void {
 };
 ```
 
-### home.tpl ‚Äî Home Page Template
+### home.tpl ??Home Page Template
 
 Razy templates use `{$variable}` syntax for variable substitution and `<!-- START BLOCK: name -->` / `<!-- END BLOCK: name -->` for repeatable blocks.
 
@@ -236,14 +236,14 @@ Razy templates use `{$variable}` syntax for variable substitution and `<!-- STAR
 
     <h2>Try It</h2>
     <ul>
-        <li><a href="{$site_url}hello/greet/Alice">/hello/greet/Alice</a> ‚Äî JSON response</li>
-        <li><a href="{$site_url}hello/greet/Razy">/hello/greet/Razy</a> ‚Äî Another name</li>
+        <li><a href="{$site_url}hello/greet/Alice">/hello/greet/Alice</a> ??JSON response</li>
+        <li><a href="{$site_url}hello/greet/Razy">/hello/greet/Razy</a> ??Another name</li>
     </ul>
 </body>
 </html>
 ```
 
-### about.tpl ‚Äî About Page Template
+### about.tpl ??About Page Template
 
 ```html
 <!DOCTYPE html>
@@ -267,7 +267,7 @@ Razy templates use `{$variable}` syntax for variable substitution and `<!-- STAR
 
     <h1>{$title}</h1>
     <p>This is a simple Razy module demonstrating routing and templates.</p>
-    <p>Built with the <strong>Razy Framework</strong> ‚Äî a modular PHP framework for multi-site development.</p>
+    <p>Built with the <strong>Razy Framework</strong> ??a modular PHP framework for multi-site development.</p>
 </body>
 </html>
 ```
@@ -300,7 +300,7 @@ return [
 | `autoload_shared` | `false` | Don't auto-load from `shared/module/` |
 | `greedy` | `false` | Return 404 for unmatched routes (don't pass to next distributor) |
 | `modules` | `[...]` | Module list under the `'*'` (default) tag |
-| `'app/hello' => 'default'` | ‚Äî | Load `app/hello` using the `default/` version folder |
+| `'app/hello' => 'default'` | ??| Load `app/hello` using the `default/` version folder |
 
 ## Step 6: Configure Domain Mapping
 
@@ -334,13 +334,13 @@ php Razy.phar runapp mysite
 
 # Inside the shell, type a path to test:
 > hello/
-# ‚Üí Outputs the home page HTML
+# ??Outputs the home page HTML
 
 > hello/about
-# ‚Üí Outputs the about page HTML
+# ??Outputs the about page HTML
 
 > hello/greet/Alice
-# ‚Üí {"greeting": "Hello, Alice!", "time": "2026-02-25 12:00:00"}
+# ??{"greeting": "Hello, Alice!", "time": "2026-02-25 12:00:00"}
 
 # Type 'exit' to quit
 > exit
@@ -358,38 +358,38 @@ php -S localhost:8080 router.php
 
 Then open your browser:
 
-- `http://localhost:8080/mysite/hello/` ‚Äî Home page
-- `http://localhost:8080/mysite/hello/about` ‚Äî About page
-- `http://localhost:8080/mysite/hello/greet/World` ‚Äî JSON API
+- `http://localhost:8080/mysite/hello/` ??Home page
+- `http://localhost:8080/mysite/hello/about` ??About page
+- `http://localhost:8080/mysite/hello/greet/World` ??JSON API
 
 ## What You've Built
 
 ```
 Request: GET /mysite/hello/greet/Alice
-         ‚îÇ
-         ‚ñº
-‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê
-‚îÇ   Application    ‚îÇ  ‚Üê sites.inc.php: /mysite ‚Üí mysite distributor
-‚îî‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚î¨‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îò
-         ‚ñº
-‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê
-‚îÇ   Distributor    ‚îÇ  ‚Üê dist.php: loads app/hello module
-‚îÇ    (mysite)      ‚îÇ
-‚îî‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚î¨‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îò
-         ‚ñº
-‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê
-‚îÇ   app/hello      ‚îÇ  ‚Üê module.php: identity
-‚îÇ   Controller     ‚îÇ  ‚Üê hello.php: __onInit registers routes
-‚îî‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚î¨‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îò
-         ‚ñº
-‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê
-‚îÇ  Route Match     ‚îÇ  ‚Üê addRoute('/hello/greet/(:a)', 'greet')
-‚îÇ  (:a) = "Alice"  ‚îÇ
-‚îî‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚î¨‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îò
-         ‚ñº
-‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê
-‚îÇ hello.greet.php  ‚îÇ  ‚Üê function(string $name) ‚Üí JSON
-‚îî‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îò
+         ??
+         ??
+?å‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä??
+??  Application    ?? ??sites.inc.php: /mysite ??mysite distributor
+?î‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?¨‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä??
+         ??
+?å‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä??
+??  Distributor    ?? ??dist.php: loads app/hello module
+??   (mysite)      ??
+?î‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?¨‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä??
+         ??
+?å‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä??
+??  app/hello      ?? ??module.php: identity
+??  Controller     ?? ??hello.php: __onInit registers routes
+?î‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?¨‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä??
+         ??
+?å‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä??
+?? Route Match     ?? ??addRoute('/hello/greet/(:a)', 'greet')
+?? (:a) = "Alice"  ??
+?î‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?¨‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä??
+         ??
+?å‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä??
+??hello.greet.php  ?? ??function(string $name) ??JSON
+?î‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä??
 ```
 
 ## Common Mistakes
@@ -404,7 +404,7 @@ Request: GET /mysite/hello/greet/Alice
 
 ## Next Steps
 
-> **üìç See the [[Roadmap|Learning Roadmap]]** for a structured path: *30-minute intro ‚Üí 1-day hands-on ‚Üí 1-week mastery.*
+> **?? See the [[Learning Roadmap|Roadmap]]** for a structured path: *30-minute intro ??1-day hands-on ??1-week mastery.*
 
 Now that you have a working module, explore these topics to build more complex applications:
 
@@ -421,4 +421,4 @@ Now that you have a working module, explore these topics to build more complex a
 
 ---
 
-[[Home|‚Üê Home]] | [[Installation|Next ‚Üí Installation]]
+[[??Home|Home]] | [[Next ??Installation|Installation]]

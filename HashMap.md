@@ -79,16 +79,16 @@ foreach ($map->getGenerator() as $hash => $object) {
 ## Array Access
 
 ```php
-// offsetExists — isset check
+// offsetExists ??isset check
 isset($map['user-service']); // true
 
-// offsetGet — retrieve by hash
+// offsetGet ??retrieve by hash
 $obj = $map['user-service'];
 
-// offsetSet — add with hash key
+// offsetSet ??add with hash key
 $map['cache-service'] = $cacheService;
 
-// offsetUnset — remove by hash
+// offsetUnset ??remove by hash
 unset($map['cache-service']);
 ```
 
@@ -163,5 +163,5 @@ if ($entityPool->has($entity1)) {
 }
 ```
 
-[[Configuration|← PreviousConfiguration]]
-[[YAML|Next →YAML]]
+[[??PreviousConfiguration|Configuration]]
+[[Next ?�YAML|YAML]]

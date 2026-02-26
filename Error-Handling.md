@@ -23,31 +23,31 @@ Razy provides a structured exception hierarchy rooted in PHP's built-in `Runtime
 
 ```
 RuntimeException (PHP built-in)
-‚îú‚îÄ‚îÄ CacheException
-‚îú‚îÄ‚îÄ ConfigurationException
-‚îú‚îÄ‚îÄ ContainerException (PSR-11)
-‚îÇ   ‚îî‚îÄ‚îÄ ContainerNotFoundException (PSR-11)
-‚îú‚îÄ‚îÄ DatabaseException
-‚îÇ   ‚îú‚îÄ‚îÄ ConnectionException
-‚îÇ   ‚îú‚îÄ‚îÄ QueryException
-‚îÇ   ‚îî‚îÄ‚îÄ TransactionException
-‚îú‚îÄ‚îÄ FileException
-‚îú‚îÄ‚îÄ HttpException
-‚îÇ   ‚îú‚îÄ‚îÄ NotFoundException (404)
-‚îÇ   ‚îî‚îÄ‚îÄ RedirectException (301/302)
-‚îú‚îÄ‚îÄ MailerException
-‚îú‚îÄ‚îÄ ModelNotFoundException
-‚îú‚îÄ‚îÄ ModuleException
-‚îÇ   ‚îú‚îÄ‚îÄ ModuleConfigException
-‚îÇ   ‚îî‚îÄ‚îÄ ModuleLoadException
-‚îú‚îÄ‚îÄ NetworkException
-‚îÇ   ‚îú‚îÄ‚îÄ FTPException
-‚îÇ   ‚îî‚îÄ‚îÄ SSHException
-‚îú‚îÄ‚îÄ OAuthException
-‚îú‚îÄ‚îÄ PipelineException
-‚îú‚îÄ‚îÄ QueueException
-‚îú‚îÄ‚îÄ RoutingException
-‚îî‚îÄ‚îÄ TemplateException
+?ú‚??Ä CacheException
+?ú‚??Ä ConfigurationException
+?ú‚??Ä ContainerException (PSR-11)
+??  ?î‚??Ä ContainerNotFoundException (PSR-11)
+?ú‚??Ä DatabaseException
+??  ?ú‚??Ä ConnectionException
+??  ?ú‚??Ä QueryException
+??  ?î‚??Ä TransactionException
+?ú‚??Ä FileException
+?ú‚??Ä HttpException
+??  ?ú‚??Ä NotFoundException (404)
+??  ?î‚??Ä RedirectException (301/302)
+?ú‚??Ä MailerException
+?ú‚??Ä ModelNotFoundException
+?ú‚??Ä ModuleException
+??  ?ú‚??Ä ModuleConfigException
+??  ?î‚??Ä ModuleLoadException
+?ú‚??Ä NetworkException
+??  ?ú‚??Ä FTPException
+??  ?î‚??Ä SSHException
+?ú‚??Ä OAuthException
+?ú‚??Ä PipelineException
+?ú‚??Ä QueueException
+?ú‚??Ä RoutingException
+?î‚??Ä TemplateException
 ```
 
 ---
@@ -178,7 +178,7 @@ throw new HttpException('Service unavailable', 503);
 
 ### NotFoundException
 
-404 Not Found ‚Äî shorthand:
+404 Not Found ??shorthand:
 
 ```php
 use Razy\Exception\NotFoundException;
@@ -453,7 +453,7 @@ try {
 ### Granular vs. Broad Catching
 
 ```php
-// Granular ‚Äî catch specific exceptions
+// Granular ??catch specific exceptions
 try {
     $db->beginTransaction();
     $db->query($sql, $params);
@@ -465,7 +465,7 @@ try {
     log("TX error: {$e->getMessage()}");
 }
 
-// Broad ‚Äî catch by subsystem
+// Broad ??catch by subsystem
 try {
     $db->beginTransaction();
     $db->query($sql, $params);
@@ -475,7 +475,7 @@ try {
     log("DB error: {$e->getMessage()}");
 }
 
-// Broadest ‚Äî catch any Razy runtime error
+// Broadest ??catch any Razy runtime error
 try {
     // ...
 } catch (\RuntimeException $e) {
@@ -518,31 +518,31 @@ try {
 
 | Exception | Parent | HTTP Code | Key Feature |
 | --- | --- | --- | --- |
-| `CacheException` | `RuntimeException` | ‚Äî | Cache adapter errors |
-| `ConfigurationException` | `RuntimeException` | ‚Äî | Config file issues |
-| `ContainerException` | `RuntimeException` | ‚Äî | PSR-11 `ContainerExceptionInterface` |
-| `ContainerNotFoundException` | `ContainerException` | ‚Äî | PSR-11 `NotFoundExceptionInterface` |
-| `ConnectionException` | `DatabaseException` | ‚Äî | Database connection |
-| `DatabaseException` | `RuntimeException` | ‚Äî | Base DB error |
-| `FileException` | `RuntimeException` | ‚Äî | File I/O |
-| `FTPException` | `NetworkException` | ‚Äî | FTP operations |
+| `CacheException` | `RuntimeException` | ??| Cache adapter errors |
+| `ConfigurationException` | `RuntimeException` | ??| Config file issues |
+| `ContainerException` | `RuntimeException` | ??| PSR-11 `ContainerExceptionInterface` |
+| `ContainerNotFoundException` | `ContainerException` | ??| PSR-11 `NotFoundExceptionInterface` |
+| `ConnectionException` | `DatabaseException` | ??| Database connection |
+| `DatabaseException` | `RuntimeException` | ??| Base DB error |
+| `FileException` | `RuntimeException` | ??| File I/O |
+| `FTPException` | `NetworkException` | ??| FTP operations |
 | `HttpException` | `RuntimeException` | Any | HTTP status code |
-| `MailerException` | `RuntimeException` | ‚Äî | Email sending |
+| `MailerException` | `RuntimeException` | ??| Email sending |
 | `ModelNotFoundException` | `RuntimeException` | 404 | `setModel()` / `getModel()` / `getIds()` |
-| `ModuleConfigException` | `ModuleException` | ‚Äî | Module config |
-| `ModuleException` | `RuntimeException` | ‚Äî | Base module error |
-| `ModuleLoadException` | `ModuleException` | ‚Äî | Module loading |
-| `NetworkException` | `RuntimeException` | ‚Äî | Base network I/O |
+| `ModuleConfigException` | `ModuleException` | ??| Module config |
+| `ModuleException` | `RuntimeException` | ??| Base module error |
+| `ModuleLoadException` | `ModuleException` | ??| Module loading |
+| `NetworkException` | `RuntimeException` | ??| Base network I/O |
 | `NotFoundException` | `HttpException` | 404 | Page not found |
-| `OAuthException` | `RuntimeException` | ‚Äî | OAuth flow |
-| `PipelineException` | `RuntimeException` | ‚Äî | Pipeline execution |
-| `QueryException` | `DatabaseException` | ‚Äî | SQL execution |
-| `QueueException` | `RuntimeException` | ‚Äî | Job dispatch |
+| `OAuthException` | `RuntimeException` | ??| OAuth flow |
+| `PipelineException` | `RuntimeException` | ??| Pipeline execution |
+| `QueryException` | `DatabaseException` | ??| SQL execution |
+| `QueueException` | `RuntimeException` | ??| Job dispatch |
 | `RedirectException` | `HttpException` | 301/302 | HTTP redirect |
-| `RoutingException` | `RuntimeException` | ‚Äî | Route resolution |
-| `SSHException` | `NetworkException` | ‚Äî | SFTP/SSH operations |
-| `TemplateException` | `RuntimeException` | ‚Äî | Template rendering |
-| `TransactionException` | `DatabaseException` | ‚Äî | TX commit/rollback |
+| `RoutingException` | `RuntimeException` | ??| Route resolution |
+| `SSHException` | `NetworkException` | ??| SFTP/SSH operations |
+| `TemplateException` | `RuntimeException` | ??| Template rendering |
+| `TransactionException` | `DatabaseException` | ??| TX commit/rollback |
 
 ---
 
@@ -696,4 +696,4 @@ set_exception_handler(function (\Throwable $e) {
 });
 ```
 
-[[Worker-Lifecycle|‚Üê Previous: Worker Lifecycle]]
+[[??Previous: Worker Lifecycle|Worker-Lifecycle]]

@@ -1,6 +1,6 @@
 # ModuleInfo
 
-`ModuleInfo` is a read-only metadata object describing a loaded module. It is obtained via `$this->module` inside a Controller and is not instantiated directly — the framework creates it automatically when a module is loaded.
+`ModuleInfo` is a read-only metadata object describing a loaded module. It is obtained via `$this->module` inside a Controller and is not instantiated directly ??the framework creates it automatically when a module is loaded.
 
 ## Module Code Format
 
@@ -90,5 +90,5 @@ return [
 ];
 ```
 
-[[API-Reference|← PreviousAPI Reference]]
-[[Utility-Functions|Next →Utility Functions]]
+[[??PreviousAPI Reference|API-Reference]]
+[[Next ?�Utility Functions|Utility-Functions]]

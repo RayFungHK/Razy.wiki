@@ -26,7 +26,7 @@ Env::load(__DIR__ . '/.env');
 
 // Read values
 $dbHost = Env::get('DB_HOST', 'localhost');
-$debug  = Env::get('APP_DEBUG'); // auto-cast: 'true' → true
+$debug  = Env::get('APP_DEBUG'); // auto-cast: 'true' ??true
 
 // Required values (throws RuntimeException if missing)
 $secret = Env::getRequired('APP_SECRET');
@@ -39,13 +39,13 @@ $secret = Env::getRequired('APP_SECRET');
 ```php
 use Razy\Env;
 
-// Load — throws RuntimeException if file not found
+// Load ??throws RuntimeException if file not found
 Env::load('/path/to/.env');
 
-// Load with overwrite — overrides existing env variables
+// Load with overwrite ??overrides existing env variables
 Env::load('/path/to/.env', overwrite: true);
 
-// Load if exists — silently skip if file doesn't exist
+// Load if exists ??silently skip if file doesn't exist
 $loaded = Env::loadIfExists('/path/to/.env.local');     // returns bool
 $loaded = Env::loadIfExists('/path/to/.env.local', overwrite: true);
 
@@ -68,7 +68,7 @@ use Razy\Env;
 $host = Env::get('DB_HOST', 'localhost');
 
 // Get with auto-casting enabled (default)
-$debug = Env::get('APP_DEBUG');       // 'true' → true (bool)
+$debug = Env::get('APP_DEBUG');       // 'true' ??true (bool)
 $port  = Env::get('DB_PORT');          // remains string '3306'
 
 // Get without casting
@@ -79,7 +79,7 @@ if (Env::has('REDIS_URL')) {
     $redis = Env::get('REDIS_URL');
 }
 
-// Required — throws RuntimeException if not set
+// Required ??throws RuntimeException if not set
 $secret = Env::getRequired('APP_SECRET');
 $apiKey = Env::getRequired('API_KEY', cast: false);
 
@@ -87,7 +87,7 @@ $apiKey = Env::getRequired('API_KEY', cast: false);
 $all = Env::all(); // ['DB_HOST' => 'localhost', 'APP_DEBUG' => 'true', ...]
 ```
 
-**Resolution order:** loaded cache → `$_ENV` → `$_SERVER` → `getenv()`
+**Resolution order:** loaded cache ??`$_ENV` ??`$_SERVER` ??`getenv()`
 
 ---
 
@@ -118,14 +118,14 @@ DB_PORT=3306
 ### Quoted Values
 
 ```env
-# Double-quoted — supports escape sequences and interpolation
+# Double-quoted ??supports escape sequences and interpolation
 APP_TITLE="My Application"
 GREETING="Hello, ${APP_NAME}!"
 
-# Single-quoted — literal (no interpolation, no escapes)
+# Single-quoted ??literal (no interpolation, no escapes)
 REGEX='^[a-z]+$'
 
-# Unquoted — trimmed, no interpolation
+# Unquoted ??trimmed, no interpolation
 SIMPLE_VALUE=hello world
 ```
 
@@ -224,5 +224,5 @@ $level = Env::get('LOG_LEVEL', cast: false); // string 'null'
 | `getRequired` | `(string $key, bool $cast = true): mixed` | Get or throw RuntimeException |
 | `reset` | `(): void` | Clear all loaded state |
 
-[[Pipeline|← Previous: Pipeline]]
-[[Authenticator|Next: Authenticator →]]
+[[??Previous: Pipeline|Pipeline]]
+[[Authenticator|Next: Authenticator ?�]]

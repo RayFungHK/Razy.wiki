@@ -94,7 +94,7 @@ php Razy.phar remove example.com/api
 
 ### `link`
 
-Create a domain alias so that one domain points to another (e.g., `www.example.com` → `example.com`).
+Create a domain alias so that one domain points to another (e.g., `www.example.com` ??`example.com`).
 
 ```bash
 # Usage
@@ -156,7 +156,7 @@ php Razy.phar rewrite --caddy --no-worker
 php Razy.phar rewrite --caddy --document-root=/var/www/html
 ```
 
-See [[Caddy-Worker-Mode|Caddy Worker Mode]] for details on the generated Caddyfile structure.
+See [[Caddy Worker Mode|Caddy-Worker-Mode]] for details on the generated Caddyfile structure.
 
 ## Module Management
 
@@ -262,9 +262,9 @@ php Razy.phar compose <distcode>
 
 ```bash
 php Razy.phar compose main
-# → Collects prerequisites from all 'main' modules
-# → Downloads & extracts packages
-# → Writes autoload/lock.json
+# ??Collects prerequisites from all 'main' modules
+# ??Downloads & extracts packages
+# ??Writes autoload/lock.json
 ```
 
 ### `inspect`
@@ -581,5 +581,5 @@ php Razy.phar generate-skills
 |  | `bridge <json>` | Cross-distributor API call |
 | **Utilities** | `generate-skills` | Generate skills.md |
 
-[[Caddy-Worker-Mode|← PreviousCaddy Worker Mode]]
-[[API-Reference|Next →API Reference]]
+[[??PreviousCaddy Worker Mode|Caddy-Worker-Mode]]
+[[Next ?�API Reference|API-Reference]]

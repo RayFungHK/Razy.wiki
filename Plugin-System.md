@@ -37,19 +37,19 @@ Template modifiers transform output in the rendering pipeline. They are invoked 
 
 ```
 src/plugins/template/modifier/
-â”œâ”€â”€ upper.php
-â”œâ”€â”€ lower.php
-â”œâ”€â”€ escape.php
-â”œâ”€â”€ trim.php
-â”œâ”€â”€ nl2br.php
-â”œâ”€â”€ json.php
-â”œâ”€â”€ base64.php
-â”œâ”€â”€ md5.php
-â”œâ”€â”€ number_format.php
-â”œâ”€â”€ date.php
-â”œâ”€â”€ default.php
-â”œâ”€â”€ truncate.php
-â””â”€â”€ url_encode.php
+?œâ??€ upper.php
+?œâ??€ lower.php
+?œâ??€ escape.php
+?œâ??€ trim.php
+?œâ??€ nl2br.php
+?œâ??€ json.php
+?œâ??€ base64.php
+?œâ??€ md5.php
+?œâ??€ number_format.php
+?œâ??€ date.php
+?œâ??€ default.php
+?œâ??€ truncate.php
+?”â??€ url_encode.php
 ```
 
 A modifier plugin file returns a closure:
@@ -67,10 +67,10 @@ Function plugins provide control flow and utility within templates. Called using
 
 ```
 src/plugins/template/function/
-â”œâ”€â”€ if.php
-â”œâ”€â”€ include.php
-â”œâ”€â”€ url.php
-â””â”€â”€ asset.php
+?œâ??€ if.php
+?œâ??€ include.php
+?œâ??€ url.php
+?”â??€ asset.php
 ```
 
 ## Statement Builder Plugins
@@ -101,13 +101,13 @@ Shared plugins are loaded from `plugins/` directories in the workspace. Module-s
 
 ```
 playground/plugins/
-â”œâ”€â”€ template/
-â”‚   â”œâ”€â”€ modifier/
-â”‚   â””â”€â”€ function/
-â”œâ”€â”€ statement/
-â”‚   â””â”€â”€ builder/
-â””â”€â”€ collection/
-    â””â”€â”€ filter/
+?œâ??€ template/
+??  ?œâ??€ modifier/
+??  ?”â??€ function/
+?œâ??€ statement/
+??  ?”â??€ builder/
+?”â??€ collection/
+    ?”â??€ filter/
 ```
 
 ## Creating Custom Plugins
@@ -117,7 +117,7 @@ playground/plugins/
 3. The file must `return` a `Closure`
 4. The filename becomes the plugin name (without `.php`)
 
-> **ğŸ’¡ Tip:** Plugin files are lazy-loaded â€” they are only included when first referenced, keeping memory usage minimal.
+> **?’¡ Tip:** Plugin files are lazy-loaded ??they are only included when first referenced, keeping memory usage minimal.
 
-[[DOM-Builder|â† PreviousDOM Builder]]
-[[CLI-Commands|Next â†’CLI & Terminal]]
+[[??PreviousDOM Builder|DOM-Builder]]
+[[Next ?’CLI & Terminal|CLI-Commands]]

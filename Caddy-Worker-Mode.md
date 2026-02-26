@@ -1,10 +1,10 @@
 # Caddy Worker Mode
 
-Razy supports FrankenPHP worker mode for dramatic performance improvements. In worker mode, the framework boots once and handles requests in a persistent loop — achieving 3–10x throughput over traditional PHP-FPM.
+Razy supports FrankenPHP worker mode for dramatic performance improvements. In worker mode, the framework boots once and handles requests in a persistent loop ??achieving 3??0x throughput over traditional PHP-FPM.
 
 ## Overview
 
-FrankenPHP is a modern PHP application server built on Caddy. Its worker mode keeps the PHP process alive between requests, eliminating the boot-teardown cycle that dominates traditional PHP performance. Razy integrates natively with this model — no code changes required.
+FrankenPHP is a modern PHP application server built on Caddy. Its worker mode keeps the PHP process alive between requests, eliminating the boot-teardown cycle that dominates traditional PHP performance. Razy integrates natively with this model ??no code changes required.
 
 ## How It Works
 
@@ -12,18 +12,18 @@ Traditional PHP-FPM processes each request as an independent lifecycle:
 
 ```
 // Traditional PHP-FPM (per request)
-Boot → Load PHAR → Bootstrap → Autoloaders → Handle Request → Teardown
+Boot ??Load PHAR ??Bootstrap ??Autoloaders ??Handle Request ??Teardown
 
 // FrankenPHP Worker Mode
-Boot → Load PHAR → Bootstrap → Autoloaders  // One-time
-  └─→ Handle Request → Reset → Handle Request → Reset → ...  // Loop
+Boot ??Load PHAR ??Bootstrap ??Autoloaders  // One-time
+  ?��???Handle Request ??Reset ??Handle Request ??Reset ??...  // Loop
 ```
 
 The boot phase happens once. Each subsequent request enters the handler loop, skipping all initialization overhead.
 
 ## Auto-Detection
 
-Razy automatically detects worker mode — no manual configuration or code changes needed:
+Razy automatically detects worker mode ??no manual configuration or code changes needed:
 
 ```
 // Detection methods (checked automatically)
@@ -40,7 +40,7 @@ The worker mode architecture separates one-time boot from per-request handling:
 | Phase | What Happens | Frequency |
 | --- | --- | --- |
 | **Boot** | Load PHAR, bootstrap framework, register autoloaders | Once |
-| **Request Loop** | Create Application → match domain → load distributor → handle route | Per request |
+| **Request Loop** | Create Application ??match domain ??load distributor ??handle route | Per request |
 | **Dispose** | Clear request state, reset event bindings, garbage collect | Per request |
 
 ## State Management
@@ -58,21 +58,21 @@ The framework automatically handles resetting request-scoped state. Class defini
 
 Between requests, the framework performs these cleanup steps:
 
-1. `PluginManager::resetAll()` — clears all cached plugins
-2. **Re-registers default plugin folders** — Template, Collection, Statement, Pipeline (fixes the plugin folder bug)
-3. `CompiledTemplate::clearCache()` — prevents memory growth from cached template segments
+1. `PluginManager::resetAll()` ??clears all cached plugins
+2. **Re-registers default plugin folders** ??Template, Collection, Statement, Pipeline (fixes the plugin folder bug)
+3. `CompiledTemplate::clearCache()` ??prevents memory growth from cached template segments
 4. Application and Distributor state reset
 
 ## Best Practices
 
-- **Use request-scoped data** — Store request-specific data in controller instance variables, not static properties.
-- **Reset in `__onInit()`** — Always reset instance variables in your controller's `__onInit()` method. This runs at the start of each request.
-- **Avoid persistent state in controllers** — Don't rely on controller state surviving between requests. Treat each request as isolated.
-- **No static variables for request data** — Static variables persist across requests in worker mode. Use them only for truly global, immutable data.
-- **Close resources explicitly** — Database connections, file handles, and streams should be closed at the end of each request cycle.
+- **Use request-scoped data** ??Store request-specific data in controller instance variables, not static properties.
+- **Reset in `__onInit()`** ??Always reset instance variables in your controller's `__onInit()` method. This runs at the start of each request.
+- **Avoid persistent state in controllers** ??Don't rely on controller state surviving between requests. Treat each request as isolated.
+- **No static variables for request data** ??Static variables persist across requests in worker mode. Use them only for truly global, immutable data.
+- **Close resources explicitly** ??Database connections, file handles, and streams should be closed at the end of each request cycle.
 
 ```php
-// ✓ Correct: Reset state in __onInit()
+// ??Correct: Reset state in __onInit()
 class MyController extends Controller
 {
     private $requestData = [];
@@ -83,7 +83,7 @@ class MyController extends Controller
     }
 }
 
-// ✗ Wrong: Static variable leaks across requests
+// ??Wrong: Static variable leaks across requests
 class BadController extends Controller
 {
     private static $cache = [];  // Persists! Leaks data between requests
@@ -141,12 +141,12 @@ php Razy.phar rewrite --caddy --document-root=/var/www/html
 
 The generated Caddyfile includes:
 
-- **Global options** — `frankenphp` directive and `order php_server before file_server`
-- **Per-domain site blocks** — One block per domain in `sites.inc.php`, including domain aliases as additional addresses
-- **Webasset handlers** — Named matchers (`@webasset_*`) with `uri strip_prefix` + `file_server` for each module's `webassets/` directory
-- **Data mapping handlers** — Named matchers (`@data_*`) for distributor data directories
-- **Shared module paths** — Handler for `/*/shared/*` paths
-- **PHP execution** — Either `worker /app/public/index.php` (worker mode) or plain `php_server` (standard mode)
+- **Global options** ??`frankenphp` directive and `order php_server before file_server`
+- **Per-domain site blocks** ??One block per domain in `sites.inc.php`, including domain aliases as additional addresses
+- **Webasset handlers** ??Named matchers (`@webasset_*`) with `uri strip_prefix` + `file_server` for each module's `webassets/` directory
+- **Data mapping handlers** ??Named matchers (`@data_*`) for distributor data directories
+- **Shared module paths** ??Handler for `/*/shared/*` paths
+- **PHP execution** ??Either `worker /app/public/index.php` (worker mode) or plain `php_server` (standard mode)
 
 ### Generated Output Example
 
@@ -202,7 +202,7 @@ The Caddyfile generation pipeline:
 | `Application::updateCaddyfile()` | `src/library/Razy/Application.php` | Entry point, writes `Caddyfile` to project root |
 | `rewrite` CLI command | `src/system/terminal/rewrite.inc.php` | CLI interface with `--caddy` flag |
 
-This mirrors the existing Apache pipeline (`RewriteRuleCompiler` → `htaccess.tpl` → `Application::updateRewriteRules()`).
+This mirrors the existing Apache pipeline (`RewriteRuleCompiler` ??`htaccess.tpl` ??`Application::updateRewriteRules()`).
 
 ## Configuration
 
@@ -222,7 +222,7 @@ services:
 Caddyfile configuration (manual):
 
 ```bash
-# Caddyfile (manual example — or generate with: php Razy.phar rewrite --caddy)
+# Caddyfile (manual example ??or generate with: php Razy.phar rewrite --caddy)
 {
     frankenphp
     order php_server before file_server
@@ -250,12 +250,12 @@ localhost {
 
 Before deploying with worker mode, verify each item:
 
-- ☐ **Review static variables** — Audit all `static` properties in controllers and modules. Ensure they hold immutable data only.
-- ☐ **Reset instance variables** — Add or verify `__onInit()` resets in all controllers.
-- ☐ **Test sessions** — Confirm session data isolates correctly between concurrent requests.
-- ☐ **Check database lifecycle** — Ensure connections are created per-request or use connection pooling.
-- ☐ **Load test** — Run concurrent load tests (e.g., with `wrk` or `ab`) and verify correct responses under load.
-- ☐ **Monitor memory** — Watch memory usage over sustained load to detect leaks. Use `memory_get_usage()` logging if needed.
+- ??**Review static variables** ??Audit all `static` properties in controllers and modules. Ensure they hold immutable data only.
+- ??**Reset instance variables** ??Add or verify `__onInit()` resets in all controllers.
+- ??**Test sessions** ??Confirm session data isolates correctly between concurrent requests.
+- ??**Check database lifecycle** ??Ensure connections are created per-request or use connection pooling.
+- ??**Load test** ??Run concurrent load tests (e.g., with `wrk` or `ab`) and verify correct responses under load.
+- ??**Monitor memory** ??Watch memory usage over sustained load to detect leaks. Use `memory_get_usage()` logging if needed.
 
-[[Repository-Publishing|← PreviousRepository & Publishing]]
-[[CLI-Commands|Next →CLI Commands]]
+[[??PreviousRepository & Publishing|Repository-Publishing]]
+[[Next ?�CLI Commands|CLI-Commands]]

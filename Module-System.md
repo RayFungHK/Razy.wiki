@@ -6,21 +6,21 @@ Modules are the fundamental building blocks of a Razy application. Each module i
 
 ```
 sites/{distributor}/{vendor}/{module}/
-â”œâ”€â”€ module.php                     # REQUIRED: Module metadata
-â””â”€â”€ {version}/                     # e.g., "default", "1.0.0"
-    â”œâ”€â”€ package.php                # REQUIRED: Config & dependencies
-    â”œâ”€â”€ controller/
-    â”‚   â”œâ”€â”€ {module_code}.php      # REQUIRED: Main controller
-    â”‚   â”œâ”€â”€ {module_code}.main.php # Route handler
-    â”‚   â””â”€â”€ {subfolder}/           # Nested route handlers
-    â”œâ”€â”€ view/                      # Template files (.tpl)
-    â”œâ”€â”€ plugins/                   # Custom plugins
-    â”œâ”€â”€ api/                       # API command handlers
-    â”œâ”€â”€ webassets/                 # Client-side assets
-    â””â”€â”€ src/                       # Library source code
+?œâ??€ module.php                     # REQUIRED: Module metadata
+?”â??€ {version}/                     # e.g., "default", "1.0.0"
+    ?œâ??€ package.php                # REQUIRED: Config & dependencies
+    ?œâ??€ controller/
+    ??  ?œâ??€ {module_code}.php      # REQUIRED: Main controller
+    ??  ?œâ??€ {module_code}.main.php # Route handler
+    ??  ?”â??€ {subfolder}/           # Nested route handlers
+    ?œâ??€ view/                      # Template files (.tpl)
+    ?œâ??€ plugins/                   # Custom plugins
+    ?œâ??€ api/                       # API command handlers
+    ?œâ??€ webassets/                 # Client-side assets
+    ?”â??€ src/                       # Library source code
 ```
 
-> **ğŸš¨ Danger:** **Important:** Modules go directly under `sites/{dist}/{vendor}/{module}/` â€” do NOT create a `modules/` subfolder.
+> **?š¨ Danger:** **Important:** Modules go directly under `sites/{dist}/{vendor}/{module}/` ??do NOT create a `modules/` subfolder.
 
 ## module.php
 
@@ -54,7 +54,7 @@ return [
 ];
 ```
 
-> **`require` vs `prerequisite`:** The `require` key declares dependencies on **other Razy modules** (resolved by the module loader at startup). The `prerequisite` key declares dependencies on **Composer packages** from Packagist or a private mirror (resolved by `PrerequisiteResolver` + `PackageManager` when you run `php Razy.phar compose <distcode>`). Packages are extracted into `autoload/{distributor_code}/` with per-distributor isolation. See [[Packaging-Distribution|Packaging & Distribution]] for details.
+> **`require` vs `prerequisite`:** The `require` key declares dependencies on **other Razy modules** (resolved by the module loader at startup). The `prerequisite` key declares dependencies on **Composer packages** from Packagist or a private mirror (resolved by `PrerequisiteResolver` + `PackageManager` when you run `php Razy.phar compose <distcode>`). Packages are extracted into `autoload/{distributor_code}/` with per-distributor isolation. See [[Packaging & Distribution|Packaging-Distribution]] for details.
 
 ## Controller Pattern
 
@@ -143,7 +143,7 @@ Modules can have multiple version folders. The distributor's `dist.php` selects 
 Shared modules live in `shared/module/` and are accessible to all distributors:
 
 ```
-// dist.php â€” enable shared modules
+// dist.php ??enable shared modules
 'autoload_shared' => true,
 'modules' => [
     '*' => [
@@ -181,19 +181,19 @@ if ($status === ModuleStatus::Loaded) {
 ## Module Lifecycle Flow
 
 ```
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”    â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”    â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”    â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”    â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”    â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚ Unloaded â”‚â”€â”€â”€â–¶â”‚ Pending â”‚â”€â”€â”€â–¶â”‚ Initialing â”‚â”€â”€â”€â–¶â”‚ Processing â”‚â”€â”€â”€â–¶â”‚ InQueue â”‚â”€â”€â”€â–¶â”‚ Loaded â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜    â””â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”˜    â””â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”˜    â””â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”˜    â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜    â””â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                     â”‚               â”‚                 â”‚
-                     â–¼               â–¼                 â–¼
-                â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”    â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”       â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-                â”‚ Failed  â”‚    â”‚ Failed  â”‚       â”‚ Failed  â”‚
-                â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜    â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜       â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+?Œâ??€?€?€?€?€?€?€?€?€??   ?Œâ??€?€?€?€?€?€?€?€??   ?Œâ??€?€?€?€?€?€?€?€?€?€?€??   ?Œâ??€?€?€?€?€?€?€?€?€?€?€??   ?Œâ??€?€?€?€?€?€?€?€??   ?Œâ??€?€?€?€?€?€?€??
+??Unloaded ?‚â??€?€?¶â? Pending ?‚â??€?€?¶â? Initialing ?‚â??€?€?¶â? Processing ?‚â??€?€?¶â? InQueue ?‚â??€?€?¶â? Loaded ??
+?”â??€?€?€?€?€?€?€?€?€??   ?”â??€?€?€?¬â??€?€?€??   ?”â??€?€?€?€?¬â??€?€?€?€?€??   ?”â??€?€?€?€?¬â??€?€?€?€?€??   ?”â??€?€?€?€?€?€?€?€??   ?”â??€?€?€?€?€?€?€??
+                     ??              ??                ??
+                     ??              ??                ??
+                ?Œâ??€?€?€?€?€?€?€?€??   ?Œâ??€?€?€?€?€?€?€?€??      ?Œâ??€?€?€?€?€?€?€?€??
+                ??Failed  ??   ??Failed  ??      ??Failed  ??
+                ?”â??€?€?€?€?€?€?€?€??   ?”â??€?€?€?€?€?€?€?€??      ?”â??€?€?€?€?€?€?€?€??
 ```
 
-> **Initialing** â€” `__onInit()` is called.  
-> **Processing** â€” routes and event listeners are registered.  
-> **Loaded** â€” module is ready to handle requests.
+> **Initialing** ??`__onInit()` is called.  
+> **Processing** ??routes and event listeners are registered.  
+> **Loaded** ??module is ready to handle requests.
 
 ## Common Mistakes
 
@@ -201,8 +201,8 @@ if ($status === ModuleStatus::Loaded) {
 | --- | --- | --- |
 | Module not found | `module_code` in `module.php` doesn't match folder path | Align `module_code` to `vendor/module_name` exactly |
 | `__onInit` not called | Module status stuck at `Pending` | Ensure `module.php` returns a valid config array |
-| Route never matches | Module loaded after routing phase | Check module status â€” must reach `Loaded` before requests |
+| Route never matches | Module loaded after routing phase | Check module status ??must reach `Loaded` before requests |
 | Shared module not visible | `autoload_shared` is `false` in `dist.php` | Set `'autoload_shared' => true` or list the module explicitly |
 
-[[Architecture|â† PreviousArchitecture]]
-[[Routing|Next â†’Routing]]
+[[??PreviousArchitecture|Architecture]]
+[[Next ?’Routing|Routing]]

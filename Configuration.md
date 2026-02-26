@@ -6,11 +6,11 @@ The `Configuration` class extends `Collection` (which extends PHP's `ArrayObject
 
 ```
 ArrayObject
-  └─ Razy\Collection
-       └─ Razy\Configuration
+  ?��? Razy\Collection
+       ?��? Razy\Configuration
 ```
 
-Because `Configuration` extends `Collection`, every method available on Collection — selector queries, array access, iteration, counting, serialization — works identically on a Configuration instance.
+Because `Configuration` extends `Collection`, every method available on Collection ??selector queries, array access, iteration, counting, serialization ??works identically on a Configuration instance.
 
 ## Constructor
 
@@ -119,10 +119,10 @@ The `save()` method writes the current data back to the original file path in it
 
 | Method | Return | Description |
 | --- | --- | --- |
-| `__construct(string $path)` | — | Load config file; format auto-detected from extension |
+| `__construct(string $path)` | ??| Load config file; format auto-detected from extension |
 | `save()` | `Configuration` | Save current data back to the file |
 
-All other methods are inherited from `Collection` and `ArrayObject` — see the [[Collection|Collection]] documentation for the full API.
+All other methods are inherited from `Collection` and `ArrayObject` ??see the [[Collection|Collection]] documentation for the full API.
 
 ## Practical Example
 
@@ -143,5 +143,5 @@ $settings->save();
 $array = $settings->array();
 ```
 
-[[Collection|← PreviousCollection]]
-[[HashMap|Next →HashMap]]
+[[??PreviousCollection|Collection]]
+[[Next ?�HashMap|HashMap]]

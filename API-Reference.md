@@ -8,7 +8,7 @@ These classes are internal framework components. They are not typically used dir
 
 Application
 
-Framework boot and request lifecycle manager. Lazy initialization — no I/O in constructor.
+Framework boot and request lifecycle manager. Lazy initialization ??no I/O in constructor.
 
 [[Container|Container]]
 
@@ -28,7 +28,7 @@ Domain matching and routing bridge (7 methods: construct, getAlias, getDomainNam
 
 Error
 
-Error handling and display — delegates rendering to ErrorRenderer
+Error handling and display ??delegates rendering to ErrorRenderer
 
 ErrorRenderer
 
@@ -84,11 +84,11 @@ YAML parser and dumper (4 static methods)
 
 ## Rendering
 
-[[Template-Engine|Template]]
+[[Template|Template-Engine]]
 
 Template engine with blocks, function tags, modifiers, Entity system
 
-[[DOM-Builder|DOM]]
+[[DOM|DOM-Builder]]
 
 Programmatic HTML builder
 
@@ -122,27 +122,27 @@ AES-256-CBC encryption (2 static methods)
 
 ## Advanced
 
-[[Thread-ThreadManager|ThreadManager]]
+[[ThreadManager|Thread-ThreadManager]]
 
 Concurrent process execution with queue
 
-[[Thread-ThreadManager|Thread]]
+[[Thread|Thread-ThreadManager]]
 
 Individual thread state machine
 
-[[Simple-Syntax|SimpleSyntax]]
+[[SimpleSyntax|Simple-Syntax]]
 
 Query DSL parser (ParseSyntax, ParseParens)
 
-[[Repository-Publishing|RepoInstaller]]
+[[RepoInstaller|Repository-Publishing]]
 
 GitHub repository module installer
 
-[[Repository-Publishing|RepositoryManager]]
+[[RepositoryManager|Repository-Publishing]]
 
 Repository index generator
 
-[[Plugin-System|PluginManager]]
+[[PluginManager|Plugin-System]]
 
 Centralized plugin registry for Template, Collection, Statement, Pipeline
 
@@ -154,7 +154,7 @@ Fluent SQL query builder
 
 StatementExecutor
 
-Query execution — separated from building
+Query execution ??separated from building
 
 LazyResultSet
 
@@ -266,10 +266,10 @@ Per-module event listener registration and dispatching
 | --- | --- | --- |
 | `ContainerInterface` | `Psr\Container\ContainerInterface` (PSR-11) | DI container contract |
 | `CacheInterface` | `Psr\SimpleCache\CacheInterface` (PSR-16) | Simple cache contract |
-| `DatabaseInterface` | — | Core database access |
-| `EventDispatcherInterface` | — | Event dispatcher |
-| `ModuleInterface` | — | Module instance |
-| `TemplateInterface` | — | Template engine |
+| `DatabaseInterface` | ??| Core database access |
+| `EventDispatcherInterface` | ??| Event dispatcher |
+| `ModuleInterface` | ??| Module instance |
+| `TemplateInterface` | ??| Template engine |
 
 ## Exception Hierarchy
 
@@ -309,7 +309,7 @@ Per-module event listener registration and dispatching
 ### Controller & Agent (Module Setup)
 
 ```php
-// controller/my_module.php — Main controller
+// controller/my_module.php ??Main controller
 return new class extends Controller {
     protected function __onInit(Agent $agent): bool
     {
@@ -336,7 +336,7 @@ return new class extends Controller {
 
     protected function __onReady(): void
     {
-        // All modules loaded — safe to use cross-module APIs
+        // All modules loaded ??safe to use cross-module APIs
     }
 };
 ```
@@ -351,7 +351,7 @@ return function () {
     echo $template->output();
 };
 
-// controller/my_module.user.php — with captured parameter
+// controller/my_module.user.php ??with captured parameter
 return function (string $userId) {
     $xhr = $this->xhr();
     $xhr->setData(['id' => $userId, 'name' => 'Alice']);
@@ -422,8 +422,8 @@ $data = new Collection([
 ]);
 
 // Dot-path selector
-$name  = $data('app.name');                // → 'MyApp'
-$debug = $data('app.settings.debug');      // → true
+$name  = $data('app.name');                // ??'MyApp'
+$debug = $data('app.settings.debug');      // ??true
 
 // Modify nested values
 $data->set('app.settings.debug', false);
@@ -483,8 +483,8 @@ use Razy\Crypt;
 // Encrypt / Decrypt with AES-256-CBC
 $encrypted = Crypt::encrypt('sensitive data', 'my-secret-key');
 $decrypted = Crypt::decrypt($encrypted, 'my-secret-key');
-// → 'sensitive data'
+// ??'sensitive data'
 ```
 
-[[CLI-Commands|← Previous CLI Commands]]
-[[ModuleInfo|Next → ModuleInfo]]
+[[??Previous CLI Commands|CLI-Commands]]
+[[Next ??ModuleInfo|ModuleInfo]]

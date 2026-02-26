@@ -73,12 +73,12 @@ $validator->defaults([
 // Stop on first field failure
 $validator->stopOnFirstFailure();
 
-// Before hook — transform data before validation
+// Before hook ??transform data before validation
 $validator->before(function (array &$data) {
     $data['email'] = strtolower(trim($data['email'] ?? ''));
 });
 
-// After hook — post-validation processing
+// After hook ??post-validation processing
 $validator->after(function (array $validated, array $errors) {
     if (empty($errors)) {
         // log successful validation
@@ -135,7 +135,7 @@ $result = $field->validate('john_doe', $_POST);
 
 ## Validation Rules
 
-All 14 built-in rules extend `ValidationRule` and implement `ValidationRuleInterface`. Every rule (except `Required`) **skips validation on null/empty values** — add `Required` first if presence is mandatory.
+All 14 built-in rules extend `ValidationRule` and implement `ValidationRuleInterface`. Every rule (except `Required`) **skips validation on null/empty values** ??add `Required` first if presence is mandatory.
 
 ### Required
 
@@ -170,7 +170,7 @@ $validator->field('website')->rule(new Url());
 use Razy\Validation\Rule\Numeric;
 
 $validator->field('price')->rule(new Numeric());
-// Uses is_numeric() — accepts ints, floats, numeric strings
+// Uses is_numeric() ??accepts ints, floats, numeric strings
 ```
 
 ### MinLength / MaxLength
@@ -596,8 +596,8 @@ $filled = $request->filled('customer_email');     // present and non-empty
 | `Url` | *(none)* | Valid URL format |
 | `Numeric` | *(none)* | Numeric value |
 | `IsArray` | *(none)* | Array type |
-| `MinLength` | `(int $min)` | String length ≥ min |
-| `MaxLength` | `(int $max)` | String length ≤ max |
+| `MinLength` | `(int $min)` | String length ??min |
+| `MaxLength` | `(int $max)` | String length ??max |
 | `Between` | `(float\|int $min, float\|int $max)` | Numeric in [min, max] |
 | `Regex` | `(string $pattern)` | Matches regex |
 | `In` | `(array $allowed, bool $strict = false)` | Value in allowed list |
@@ -618,5 +618,5 @@ $filled = $request->filled('customer_email');     // present and non-empty
 | Custom callback not called | `Callback` returns `false` without a message | Return a string message on failure, or throw an exception |
 | `Confirmed` always fails | Confirmation field name doesn't match convention | Ensure `password_confirmation` field exists for `password` |
 
-[[Cache|← Previous: Cache]]
-[[Logging|Next: Logging →]]
+[[??Previous: Cache|Cache]]
+[[Logging|Next: Logging ?�]]

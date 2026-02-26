@@ -31,30 +31,30 @@ php Razy.phar init dist mysite
 php Razy.phar rewrite mysite
 ```
 
-> **ℹ️ Note:** Always run `php Razy.phar rewrite` after creating a new distributor, adding/removing sites, domains, or aliases.
+> **?��? Note:** Always run `php Razy.phar rewrite` after creating a new distributor, adding/removing sites, domains, or aliases.
 
 ## Directory Structure
 
 After building, your project will have this structure:
 
 ```
-├── Razy.phar              # Framework binary
-├── config.inc.php         # Global configuration
-├── sites.inc.php          # Domain → distributor mapping
-├── index.php              # Web entry point
-├── .htaccess              # Apache rewrite rules
-├── shared/
-│   └── module/            # Cross-distributor modules
-├── sites/
-│   └── mysite/            # Your distributor
-│       ├── dist.php       # Distributor config
-│       └── vendor/        # Modules
-│           └── module/
-│               ├── module.php
-│               └── default/
-│                   ├── package.php
-│                   └── controller/
-└── data/                  # Global data storage
+?��??� Razy.phar              # Framework binary
+?��??� config.inc.php         # Global configuration
+?��??� sites.inc.php          # Domain ??distributor mapping
+?��??� index.php              # Web entry point
+?��??� .htaccess              # Apache rewrite rules
+?��??� shared/
+??  ?��??� module/            # Cross-distributor modules
+?��??� sites/
+??  ?��??� mysite/            # Your distributor
+??      ?��??� dist.php       # Distributor config
+??      ?��??� vendor/        # Modules
+??          ?��??� module/
+??              ?��??� module.php
+??              ?��??� default/
+??                  ?��??� package.php
+??                  ?��??� controller/
+?��??� data/                  # Global data storage
 ```
 
 ## Site Configuration
@@ -190,18 +190,11 @@ php Razy.phar runapp mysite
 | `php Razy.phar` shows no output | PHP CLI version < 8.2 | Run `php -v` to verify; install PHP 8.2+ |
 | `ext-zip is missing` | Required extension not enabled | Uncomment `extension=zip` in `php.ini` and restart PHP |
 | White page after `build` | `index.php` or `.htaccess` not generated | Re-run `php Razy.phar rewrite <dist>` |
-| Route returns 404 | Domain not mapped in `sites.inc.php` | Add a matching domain → distributor entry |
+| Route returns 404 | Domain not mapped in `sites.inc.php` | Add a matching domain ??distributor entry |
 | Module not loaded | `module_code` mismatch or missing `dist.php` entry | Ensure `module.php` code matches the folder path and `dist.php` lists it |
 | Permission denied on `data/` | Web server user lacks write access | Run `chmod -R 775 data/` or adjust ownership |
 | `composer require` hangs | Network / proxy issue | Try `composer config --global repo.packagist composer https://packagist.org` or set `HTTP_PROXY` |
 
 > **Tip:** Run `php Razy.phar doctor` (if available) to diagnose common environment issues automatically.
 
-[[Home|
-← Previous
-Introduction
-]]
-[[Architecture|
-Next →
-Architecture
-]]
+[[?? Previous Introduction|Home]] [[Next ?? Architecture|Architecture]]

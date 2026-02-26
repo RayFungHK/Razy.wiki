@@ -59,17 +59,17 @@ $queue->process();
 ## Architecture
 
 ```
-‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê     dispatch()     ‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê     push()     ‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê
-‚îÇ  Application ‚îÇ ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ ‚Üí ‚îÇ QueueManager ‚îÇ ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ ‚Üí ‚îÇ  QueueStore    ‚îÇ
-‚îÇ  Code        ‚îÇ                    ‚îÇ              ‚îÇ                ‚îÇ  (Database)    ‚îÇ
-‚îî‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îò                    ‚îÇ              ‚îÇ                ‚îî‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îò
-                                   ‚îÇ  process()   ‚îÇ     reserve()        ‚Üë
-                                   ‚îÇ ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ ‚Üí‚îÇ ‚îÄ‚îÄ ‚îÄ‚îÄ‚îÄ ‚îÄ‚îÄ ‚îÄ‚îÄ‚îÄ ‚îÄ‚îÄ ‚îÄ‚îÄ ‚îò
-                                   ‚îÇ              ‚îÇ
-                                   ‚îÇ  resolve     ‚îÇ     ‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê
-                                   ‚îÇ  handler ‚îÄ‚îÄ ‚Üí‚îÇ ‚îÄ‚îÄ ‚Üí‚îÇ JobHandler     ‚îÇ
-                                   ‚îÇ              ‚îÇ     ‚îÇ handle($job)   ‚îÇ
-                                   ‚îî‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îò     ‚îî‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îò
+?å‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä??    dispatch()     ?å‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä??    push()     ?å‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä??
+?? Application ???Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä ????QueueManager ???Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä ???? QueueStore    ??
+?? Code        ??                   ??             ??               ?? (Database)    ??
+?î‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä??                   ??             ??               ?î‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä??
+                                   ?? process()   ??    reserve()        ??
+                                   ???Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä ?í‚? ?Ä?Ä ?Ä?Ä?Ä ?Ä?Ä ?Ä?Ä?Ä ?Ä?Ä ?Ä?Ä ??
+                                   ??             ??
+                                   ?? resolve     ??    ?å‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä??
+                                   ?? handler ?Ä?Ä ?í‚? ?Ä?Ä ?í‚? JobHandler     ??
+                                   ??             ??    ??handle($job)   ??
+                                   ?î‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä??    ?î‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä??
 ```
 
 ---
@@ -118,13 +118,13 @@ $queue->processJob($jobId);
 
 The processing flow for each job:
 
-1. **Reserve** ‚Äî mark job status as `Reserved` (prevents other workers picking it up)
-2. **Resolve handler** ‚Äî find the registered handler class for the job type
-3. **Execute** ‚Äî call `$handler->handle($job)`
-4. **Complete** ‚Äî on success, mark status as `Completed`
-5. **Fail** ‚Äî on exception, call `$handler->failed($job, $e)`, then:
-   - If attempts < maxAttempts ‚Üí **Release** back to queue (status `Pending`)
-   - If exhausted ‚Üí **Bury** the job (status `Buried`)
+1. **Reserve** ??mark job status as `Reserved` (prevents other workers picking it up)
+2. **Resolve handler** ??find the registered handler class for the job type
+3. **Execute** ??call `$handler->handle($job)`
+4. **Complete** ??on success, mark status as `Completed`
+5. **Fail** ??on exception, call `$handler->failed($job, $e)`, then:
+   - If attempts < maxAttempts ??**Release** back to queue (status `Pending`)
+   - If exhausted ??**Bury** the job (status `Buried`)
 
 ### Managing Jobs
 
@@ -163,7 +163,7 @@ $queue->on('completed', function (Job $job) {
 });
 
 $queue->on('failed', function (Job $job, \Throwable $e) {
-    Log::error("Job failed: {$job->id} ‚Äî {$e->getMessage()}");
+    Log::error("Job failed: {$job->id} ??{$e->getMessage()}");
 });
 
 $queue->on('buried', function (Job $job) {
@@ -240,19 +240,19 @@ The `Job` class is an immutable value object representing a queued job. It carri
 ```php
 use Razy\Queue\Job;
 
-$job->id;           // string ‚Äî unique identifier
-$job->type;         // string ‚Äî handler type key (e.g., 'send_email')
-$job->payload;      // array  ‚Äî job data
+$job->id;           // string ??unique identifier
+$job->type;         // string ??handler type key (e.g., 'send_email')
+$job->payload;      // array  ??job data
 $job->status;       // JobStatus enum
-$job->attempts;     // int    ‚Äî current attempt count
-$job->maxAttempts;  // int    ‚Äî maximum attempts before burying
-$job->createdAt;    // string ‚Äî ISO timestamp
-$job->updatedAt;    // string ‚Äî ISO timestamp
+$job->attempts;     // int    ??current attempt count
+$job->maxAttempts;  // int    ??maximum attempts before burying
+$job->createdAt;    // string ??ISO timestamp
+$job->updatedAt;    // string ??ISO timestamp
 $job->reservedAt;   // ?string
 $job->completedAt;  // ?string
 $job->failedAt;     // ?string
-$job->delay;        // int    ‚Äî delay in seconds
-$job->error;        // ?string ‚Äî last error message
+$job->delay;        // int    ??delay in seconds
+$job->error;        // ?string ??last error message
 ```
 
 ### State Transitions
@@ -270,30 +270,30 @@ $job->markBuried();              // status = Buried
 
 ```
    dispatch()
-      ‚îÇ
-      ‚ñº
-  ‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê
-  ‚îÇ Pending  ‚îÇ ‚óÑ‚îÄ‚îÄ‚îÄ‚îÄ release (retry)
-  ‚îî‚îÄ‚îÄ‚îÄ‚îÄ‚î¨‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îò
-       ‚îÇ reserve()
-       ‚ñº
-  ‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê
-  ‚îÇ Reserved ‚îÇ
-  ‚îî‚îÄ‚îÄ‚îÄ‚îÄ‚î¨‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îò
-       ‚îÇ
-  ‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚î¥‚îÄ‚îÄ‚îÄ‚îÄ‚îê
-  ‚îÇ         ‚îÇ
-  ‚ñº success ‚ñº failure
-‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê ‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê
-‚îÇCompltd‚îÇ ‚îÇ Failed ‚îÇ
-‚îî‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îò ‚îî‚îÄ‚îÄ‚îÄ‚î¨‚îÄ‚îÄ‚îÄ‚îÄ‚îò
-              ‚îÇ
-        ‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚î¥‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê
-        ‚îÇ            ‚îÇ
-        ‚ñº retry      ‚ñº exhausted
-    (Pending)    ‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê
-                 ‚îÇ Buried ‚îÇ
-                 ‚îî‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îò
+      ??
+      ??
+  ?å‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä??
+  ??Pending  ???Ñ‚??Ä?Ä?Ä release (retry)
+  ?î‚??Ä?Ä?Ä?¨‚??Ä?Ä?Ä?Ä??
+       ??reserve()
+       ??
+  ?å‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä?Ä??
+  ??Reserved ??
+  ?î‚??Ä?Ä?Ä?¨‚??Ä?Ä?Ä?Ä??
+       ??
+  ?å‚??Ä?Ä?Ä?¥‚??Ä?Ä?Ä??
+  ??        ??
+  ??success ??failure
+?å‚??Ä?Ä?Ä?Ä?Ä?Ä???å‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä??
+?ÇCompltd????Failed ??
+?î‚??Ä?Ä?Ä?Ä?Ä?Ä???î‚??Ä?Ä?¨‚??Ä?Ä?Ä??
+              ??
+        ?å‚??Ä?Ä?Ä?Ä?¥‚??Ä?Ä?Ä?Ä??
+        ??           ??
+        ??retry      ??exhausted
+    (Pending)    ?å‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä??
+                 ??Buried ??
+                 ?î‚??Ä?Ä?Ä?Ä?Ä?Ä?Ä??
 ```
 
 ### Serialisation
@@ -414,7 +414,7 @@ while (true) {
     $processed = $queue->processBatch(limit: 10);
     
     if ($processed === 0) {
-        // No work ‚Äî sleep to avoid busy loop
+        // No work ??sleep to avoid busy loop
         usleep(500_000);  // 500ms
     }
 }
@@ -511,5 +511,5 @@ stdout_logfile=/var/log/razy-worker.out.log
 | `clear` | `(?JobStatus $status): void` | Purge |
 | `ensureStorage` | `(): void` | Init storage |
 
-[[ORM|‚Üê Previous: ORM]]
-[[HttpClient|Next: HttpClient ‚Üí]]
+[[??Previous: ORM|ORM]]
+[[HttpClient|Next: HttpClient ?í]]

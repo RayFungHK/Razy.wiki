@@ -29,19 +29,19 @@ Razy provides a framework-native session system that is **fully decoupled** from
 
 ```
 SessionInterface (contract)
-  ‚îî‚îÄ‚îÄ Session (implementation)
-        ‚îú‚îÄ‚îÄ holds SessionConfig (immutable value object)
-        ‚îî‚îÄ‚îÄ delegates to SessionDriverInterface (contract)
-              ‚îú‚îÄ‚îÄ FileDriver     ‚Äî filesystem (production)
-              ‚îú‚îÄ‚îÄ DatabaseDriver ‚Äî PDO-backed (production)
-              ‚îú‚îÄ‚îÄ ArrayDriver    ‚Äî in-memory (testing)
-              ‚îî‚îÄ‚îÄ NullDriver     ‚Äî discard (stateless/API)
+  ?î‚??Ä Session (implementation)
+        ?ú‚??Ä holds SessionConfig (immutable value object)
+        ?î‚??Ä delegates to SessionDriverInterface (contract)
+              ?ú‚??Ä FileDriver     ??filesystem (production)
+              ?ú‚??Ä DatabaseDriver ??PDO-backed (production)
+              ?ú‚??Ä ArrayDriver    ??in-memory (testing)
+              ?î‚??Ä NullDriver     ??discard (stateless/API)
 ```
 
 Key design decisions:
 - **No dependency** on PHP's native `$_SESSION` or `session_start()`
 - **Strategy pattern** for swappable storage backends
-- **Two-generation flash data** ‚Äî set this request, available next request, auto-deleted after
+- **Two-generation flash data** ??set this request, available next request, auto-deleted after
 - **40-character hex session IDs** via `bin2hex(random_bytes(20))`
 
 ---
@@ -191,9 +191,9 @@ $session->keep(['success']);
 **Flash lifecycle:**
 
 ```
-Request 1: flash('msg', 'Hi')  ‚Üí stored in _flash.new
-Request 2: getFlash('msg')     ‚Üí 'Hi' (moved to _flash.old)
-Request 3: getFlash('msg')     ‚Üí null (deleted from _flash.old)
+Request 1: flash('msg', 'Hi')  ??stored in _flash.new
+Request 2: getFlash('msg')     ??'Hi' (moved to _flash.old)
+Request 3: getFlash('msg')     ??null (deleted from _flash.old)
 ```
 
 ---
@@ -216,7 +216,7 @@ $driver = new FileDriver(
 ```
 
 **Key features:**
-- **Atomic writes:** writes to temp file, then `rename()` ‚Äî prevents corruption
+- **Atomic writes:** writes to temp file, then `rename()` ??prevents corruption
 - **Auto-creates** the save path directory (mode `0700`)
 - **GC** scans directory, deletes files with matching prefix older than `maxLifetime`
 
@@ -253,10 +253,10 @@ CREATE TABLE sessions (
 ```
 
 **Key features:**
-- **Upsert pattern:** UPDATE first, INSERT if no rows affected ‚Äî driver-agnostic
+- **Upsert pattern:** UPDATE first, INSERT if no rows affected ??driver-agnostic
 - **Serialization:** uses PHP `serialize()`/`unserialize()`
 - **GC:** `DELETE WHERE last_activity < cutoff`
-- All operations wrapped in `try/catch` ‚Äî failures return empty/false gracefully
+- All operations wrapped in `try/catch` ??failures return empty/false gracefully
 
 ```php
 $driver->getTable();         // 'sessions'
@@ -286,7 +286,7 @@ $driver->getLastGcCount();     // number deleted
 
 ### NullDriver
 
-Discards all data ‚Äî for stateless contexts like APIs or CLI.
+Discards all data ??for stateless contexts like APIs or CLI.
 
 ```php
 use Razy\Session\Driver\NullDriver;
@@ -379,7 +379,7 @@ GC runs probabilistically on `start()`:
 
 ```php
 // With default config: gcProbability=1, gcDivisor=100
-// ‚Üí 1% chance of GC on each session start
+// ??1% chance of GC on each session start
 
 // High-traffic: lower probability
 $config = new SessionConfig(gcProbability: 1, gcDivisor: 1000);  // 0.1%
@@ -452,5 +452,5 @@ GC deletes sessions older than `gcMaxLifetime` seconds.
 | `destroy` | `(string $id): bool` | Delete session |
 | `gc` | `(int $maxLifetime): int` | Garbage collect, return count |
 
-[[Middleware|‚Üê Previous: Middleware]]
-[[CSRF|Next: CSRF Protection ‚Üí]]
+[[??Previous: Middleware|Middleware]]
+[[CSRF|Next: CSRF Protection ?í]]

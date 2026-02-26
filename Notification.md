@@ -60,7 +60,7 @@ class OrderShippedNotification extends Notification
         return ['mail', 'database'];
     }
 
-    // Channel-specific data — method name: to{ChannelName}()
+    // Channel-specific data ??method name: to{ChannelName}()
     public function toMail(object $notifiable): array
     {
         return [
@@ -93,7 +93,7 @@ class OrderShippedNotification extends Notification
 
 The `getData($channel, $notifiable)` method follows this resolution order:
 
-1. Call `to{Channel}($notifiable)` — e.g. `toMail()`, `toDatabase()`
+1. Call `to{Channel}($notifiable)` ??e.g. `toMail()`, `toDatabase()`
 2. Fall back to `toArray($notifiable)` if the channel-specific method doesn't exist
 3. Return empty array if neither exists
 
@@ -311,7 +311,7 @@ $manager->afterSend(function (object $notifiable, Notification $notification, st
     echo "Sent {$notification->getType()} via {$channel}\n";
 });
 
-// On channel error — IMPORTANT: swallows exceptions when hook is present
+// On channel error ??IMPORTANT: swallows exceptions when hook is present
 $manager->onError(function (object $notifiable, Notification $notification, string $channel, \Throwable $e) {
     error_log("Failed to send via {$channel}: {$e->getMessage()}");
     // Without this hook, the exception would propagate and stop remaining channels
@@ -384,5 +384,5 @@ $manager->clearSentLog();
 | `send` | `(object $notifiable, Notification $notification): void` | Deliver notification |
 | `getName` | `(): string` | Channel identifier |
 
-[[Logging|← Previous: Logging]]
-[[Pipeline|Next: Pipeline →]]
+[[??Previous: Logging|Logging]]
+[[Pipeline|Next: Pipeline ?�]]

@@ -48,7 +48,7 @@ use Razy\Pipeline\Action;
 
 $pipeline = new Pipeline();
 
-// Create actions via pipe() ‚Äî delegates to the plugin system
+// Create actions via pipe() ??delegates to the plugin system
 $validate = $pipeline->pipe('ValidateForm', $schema);
 $process  = $pipeline->pipe('ProcessOrder');
 $notify   = $pipeline->pipe('SendNotification');
@@ -59,7 +59,7 @@ if ($customAction) {
     $pipeline->add($customAction);
 }
 
-// Execute ‚Äî runs all actions in order
+// Execute ??runs all actions in order
 $success = $pipeline->execute($context);
 // Returns false immediately if any action's execute() returns false
 
@@ -128,11 +128,11 @@ $validate?->then('CheckFormat');
 
 // Result: tree structure
 // FormWorker
-//   ‚îú‚îÄ‚îÄ Validate
-//   ‚îÇ    ‚îú‚îÄ‚îÄ CheckRequired
-//   ‚îÇ    ‚îî‚îÄ‚îÄ CheckFormat
-//   ‚îú‚îÄ‚îÄ Sanitize
-//   ‚îî‚îÄ‚îÄ Store
+//   ?ú‚??Ä Validate
+//   ??   ?ú‚??Ä CheckRequired
+//   ??   ?î‚??Ä CheckFormat
+//   ?ú‚??Ä Sanitize
+//   ?î‚??Ä Store
 ```
 
 ### Conditional & Tap
@@ -140,12 +140,12 @@ $validate?->then('CheckFormat');
 ```php
 $action = $pipeline->pipe('Process');
 
-// When ‚Äî execute callback only if condition is true
+// When ??execute callback only if condition is true
 $action?->when($isAdmin, function (Action $action) {
     $action->then('AdminAudit');
 });
 
-// Tap ‚Äî execute callback for side-effects without affecting the chain
+// Tap ??execute callback for side-effects without affecting the chain
 $action?->tap(function (Action $action) {
     error_log("Processing action: " . $action->getActionType());
 });
@@ -184,7 +184,7 @@ $pipeline = new Pipeline();
 $pipeline->pipe('HandlerA');
 $pipeline->pipe('HandlerB');
 
-// Get relay ‚Äî lazy-initialized
+// Get relay ??lazy-initialized
 $relay = $pipeline->getRelay();
 
 // Broadcast to all actions via __call magic
@@ -308,5 +308,5 @@ class FlatProcessAction extends Action
 | `__construct` | `(Pipeline $pipeline)` | Create relay |
 | `__call` | `(string $method, array $arguments): static` | Broadcast to all actions |
 
-[[Notification|‚Üê Previous: Notification]]
-[[Env|Next: Env ‚Üí]]
+[[??Previous: Notification|Notification]]
+[[Env|Next: Env ?í]]

@@ -8,9 +8,9 @@ PSR-4 / PSR-11 / PSR-12 / PSR-16
 8,178 Assertions
 MIT License
 
-[[Getting-Started-Tutorial|🚀 Tutorial — Build Your First App →]]
-[[Roadmap|🗺️ Learning Roadmap — 30 min → 1 day → 1 week →]]
-[[Installation|Get Started →]]
+[[🚀 Tutorial — Build Your First App →|Getting-Started-Tutorial]]
+[[🗺️ Learning Roadmap — 30 min → 1 day → 1 week →|Roadmap]]
+[[Get Started →|Installation]]
 [GitHub](https://github.com/rayfunghk/razy)
 
 ## Features
@@ -100,7 +100,7 @@ Bootstrap→Application→Domain→Distributor→Modules→Routing
 
 The framework follows a pipeline from bootstrap to route execution. Each distributor manages its own set of modules, which are loaded in dependency order and go through a well-defined lifecycle.
 
-[[Architecture|Learn more about the architecture →]]
+[[Learn more about the architecture →|Architecture]]
 
 ## Roadmap to v1.0
 
@@ -118,7 +118,4 @@ The framework follows a pipeline from bootstrap to route execution. Each distrib
 | Statement Builder Refactor | ✅ Done |
 | Cross-Distributor Communication | Planned |
 
-[[Installation|
-Next →
-Installation
-]]
+[[Next → Installation|Installation]]
