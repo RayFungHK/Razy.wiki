@@ -14,7 +14,7 @@ When a request arrives, Razy resolves the target distributor using a three-step 
 
 The main domain-to-distributor mapping file, located at the project root. It returns an associative array with `domains` and optional `alias` keys:
 
-```
+```php
 return [
     'domains' => [
         'localhost' => [
@@ -38,7 +38,7 @@ Each domain maps URL path prefixes to distributor codes. The longest matching pr
 
 Global framework configuration, also at the project root:
 
-```
+```php
 return [
     'debug' => false,
     'phar_location' => '/path/to/razy',
@@ -56,7 +56,7 @@ return [
 
 The distributor configuration file — the most important config in any Razy project. Located inside the distributor's directory (e.g., `sites/testsite/dist.php`), it defines which modules to load and how:
 
-```
+```php
 return [
     'dist' => 'mysite',
     'modules' => [
@@ -73,6 +73,10 @@ return [
     'autoload_shared' => false,           // Auto-load shared modules
     'greedy' => true,                     // Load all modules in folder
     'strict' => false,                    // Strict mode
+    'fallback' => true,                   // Fallback routing to index.php
+    'data_mapping' => [                  // Cross-site data folder mapping
+        '/' => 'other.com:othersite',   // Serve data from another distributor
+    ],
     'internal_bridge' => [                 // Cross-distributor bridge
         'enabled' => true,
         'allow' => ['siteB' => true],
@@ -90,13 +94,15 @@ return [
 | `autoload_shared` | `bool` | Automatically load all shared modules |
 | `greedy` | `bool` | Load all modules found in the modules folder |
 | `strict` | `bool` | Strict mode — fail on missing modules |
+| `fallback` | `bool` | When `true` (default), unmatched requests are forwarded to `index.php` for PHP route matching. When `false`, unmatched requests return 404 at the server level. |
+| `data_mapping` | `array` | Cross-site data folder redirection. Maps URL path prefixes to another distributor's data folder. Format: `'/path' => 'domain.com:dist_code'`. Without this, data URLs resolve to the current distributor's own `data/{domain}-{code}/` folder. |
 | `internal_bridge` | `array` | Cross-distributor communication bridge settings |
 
 ## Dist Tagging
 
 Tags allow switching module version sets per-environment. In `sites.inc.php`, a distributor code can include a tag suffix using `@`:
 
-```
+```php
 // sites.inc.php
 'localhost' => [
     '/' => 'mysite@v2',   // Use the 'v2' tag
@@ -138,7 +144,12 @@ After modifying site mappings, regenerate the `.htaccess` file to match your con
 php Razy.phar rewrite
 ```
 
-This command reads the current `sites.inc.php` and rebuilds `.htaccess` with the correct rewrite rules for each domain and path mapping. Always run this after adding, removing, or modifying site entries to keep the web server routing in sync.
+This command reads the current `sites.inc.php` and rebuilds `.htaccess` with domain-aware rewrite rules. The generated file has two phases:
+
+1. **Domain Detection** — Sets the `RAZY_DOMAIN` environment variable based on `HTTP_HOST`, including aliases and wildcard domains.
+2. **Per-Distributor Rules** — Generates webassets, data, and fallback rewrite rules scoped to each domain via `RAZY_DOMAIN`.
+
+When `fallback` is enabled in `dist.php` (the default), any request under that distributor's path prefix that doesn't match an existing file or directory is forwarded to `index.php` for PHP route matching. When disabled, those requests receive a 404 from the web server without invoking PHP — useful for API-only distributors or static sites that should not accept arbitrary paths.
 
 [[Simple-Syntax|← PreviousSimple Syntax]]
 [[Packaging-Distribution|Next →Packaging & Distribution]]

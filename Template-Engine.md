@@ -8,6 +8,7 @@ Create a `Template` instance with a base directory, then load individual templat
 
 ```php
 use Razy\Template;
+use Razy\Exception\TemplateException;
 
 // Create a Template manager with a base directory
 $tpl = new Template('/path/to/templates');
@@ -20,6 +21,13 @@ $root = $source->getRoot();
 
 // Quick-load a standalone file without plugins or manager context
 $source = Template::LoadFile('/absolute/path/to/file.tpl');
+
+// Error handling — template errors throw TemplateException
+try {
+    $source = $tpl->load('missing.tpl');
+} catch (TemplateException $e) {
+    // Handle template parsing/loading error
+}
 ```
 
 ## Parameter Tags
@@ -358,10 +366,20 @@ Render a `TEMPLATE` block inline, passing parameters as attributes. This is the 
 
 The `Entity` class represents a single instance of a block. It provides methods for assigning parameters, creating child blocks, and processing output.
 
+### Parameter Scope Hierarchy
+
+The template engine resolves parameters through a 4-level scope chain (narrowest to widest):
+
+```
+Entity (narrowest) → Block → Source → Template (widest)
+```
+
+If a parameter is not found at the Entity scope, resolution walks upward through Block, then Source, then Template. Narrower scope always wins.
+
 | Method | Return | Description |
 | --- | --- | --- |
-| `assign($param, $value)` | `Entity` | Set parameter (accepts array or key/value pair) |
-| `bind($param, &$value)` | `Entity` | Bind a parameter by reference |
+| `assign($param, $value)` | `Entity` | Set parameter at entity (instance) scope. Value is copied immediately. |
+| `bind($param, &$value)` | `Entity` | Bind a parameter by reference. Value is **deferred** — not resolved until `process()` is called. |
 | `newBlock($name, $id)` | `Entity` | Create a child entity in the named sub-block |
 | `process()` | `string` | Render this entity and its children to HTML |
 | `hasBlock($name)` | `bool` | Check if a sub-block exists |
@@ -369,7 +387,7 @@ The `Entity` class represents a single instance of a block. It provides methods 
 | `getEntities($block)` | `array` | Get all entities in a sub-block |
 | `find($path)` | `array` | Find entities by dot-path |
 | `detach()` | `Entity` | Remove this entity from its parent |
-| `getValue($param)` | `mixed` | Get parameter value (bubbles up to parent if not found) |
+| `getValue($param)` | `mixed` | Get parameter value (resolves upward: Entity → Block → Source → Template) |
 
 ```php
 // Complete Entity usage example
@@ -392,13 +410,35 @@ $specific = $root->getEntity('widget', 'stats');
 echo $root->process();
 ```
 
+### assign() vs bind()
+
+Both methods set parameters, but differ in **when** the value is resolved:
+
+| Method | Timing | Behavior |
+| --- | --- | --- |
+| `assign($name, $value)` | Immediate | Copies the value at call time |
+| `bind($name, &$var)` | Deferred | Stores a reference pointer; value resolves at render time |
+
+```php
+$total = 0;
+$source->bind('total', $total);
+
+foreach ($items as $item) {
+    $root->newBlock('row')->assign($item);
+    $total += $item['price'];
+}
+
+// {$total} reflects the final accumulated value at render time
+echo $source->output();
+```
+
 ## Template Class API
 
 | Method | Description |
 | --- | --- |
 | `load(string $path)` | Load a template file relative to the base directory, returns `Source` |
-| `assign($param, $value)` | Set manager-level parameters (accessible by all loaded templates) |
-| `bind($param, &$value)` | Bind a reference variable at the manager level |
+| `assign($param, $value)` | Set manager-scope (global) parameters. Value is copied immediately. |
+| `bind($param, &$value)` | Bind a reference variable at manager scope. Value is **deferred** — not resolved until render time. |
 | `addQueue(Source $src, string $name)` | Queue a source for named output section |
 | `outputQueued(array $sections)` | Render all queued sections in order |
 | `getTemplate(string $name)` | Get a globally registered template block |
@@ -413,6 +453,18 @@ echo $root->process();
 | `Template::GetValueByPath($value, $path)` | Dot-path value accessor for nested arrays and objects |
 | `Template::LoadFile($path)` | Quick-load a template file without plugins or manager context |
 | `Template::ReadComment($path)` | Extract `{# ... }` comment blocks from a template file |
+
+---
+
+## Common Mistakes
+
+| Problem | Cause | Fix |
+| --- | --- | --- |
+| Block not rendered | Missing `<!-- END blockName -->` | Ensure every `<!-- BEGIN -->` has a matching `<!-- END -->` |
+| Modifier ignored | Writing `{variable\|modifier}` | Use `{$variable\|modifier}` — the `$` prefix is required |
+| Assigned value shows old data | Using `assign()` instead of `bind()` | Use `bind()` to pass a reference; value updates at render time |
+| Plugin not loaded | Plugin file not in the search path | Register with `loadPlugin()` or place in the configured directory |
+| Nested include shows blank | Inner template has unresolved tags | Assign parameters to the correct `Source` scope |
 
 [[Collection|← PreviousCollection]]
 [[DOM-Builder|Next →DOM Builder]]

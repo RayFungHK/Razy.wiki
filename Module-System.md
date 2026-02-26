@@ -14,9 +14,9 @@ sites/{distributor}/{vendor}/{module}/
     │   ├── {module_code}.main.php # Route handler
     │   └── {subfolder}/           # Nested route handlers
     ├── view/                      # Template files (.tpl)
-    ├── plugin/                    # Custom plugins
+    ├── plugins/                   # Custom plugins
     ├── api/                       # API command handlers
-    ├── webasset/                  # Client-side assets
+    ├── webassets/                 # Client-side assets
     └── src/                       # Library source code
 ```
 
@@ -88,6 +88,8 @@ return new class extends Controller {
     public function __onReady(): void
     {
         // Safe to access APIs here
+        // DI Container access via resolve()
+        $service = $this->resolve(MyService::class);
     }
 };
 ```
@@ -114,10 +116,12 @@ return function (): void {
 | --- | --- | --- |
 | `__onInit(Agent)` | `bool` | Register routes, APIs, events. Return false to unload module. |
 | `__onLoad(Agent)` | `bool` | Preload cross-module data. Return false to remove from queue. |
+| `__onDispatch()` | `bool` | Before verifying module requirements. Return false to remove from queue. |
 | `__onRequire()` | `bool` | Final validation. Return false to prevent execution. |
 | `__onReady()` | `void` | Post-await setup. All APIs are safe to access. |
 | `__onRouted()` | `void` | URL query matched this module's route. |
 | `__onEntry()` | `void` | Route handler about to execute. Pre-handler logic. |
+| `__onDispose()` | `void` | Cleanup after route/script completed. |
 | `__onAPICall()` | `bool` | Authorize incoming API call. Return false to deny. |
 
 ## Module Versioning
@@ -145,6 +149,58 @@ Shared modules live in `shared/module/` and are accessible to all distributors:
     ],
 ],
 ```
+
+## Module Status
+
+Module lifecycle status is tracked via the `ModuleStatus` enum:
+
+| Status | Value | Description |
+| --- | --- | --- |
+| `Failed` | -1 | Module failed to load |
+| `Disabled` | 0 | Module is disabled |
+| `Unloaded` | 1 | Module has not been loaded |
+| `Pending` | 2 | Module is queued for loading |
+| `Initialing` | 3 | Module is initializing |
+| `Processing` | 4 | Module is processing |
+| `InQueue` | 5 | Module is in the execution queue |
+| `Loaded` | 6 | Module is fully loaded |
+
+```php
+use Razy\Module\ModuleStatus;
+
+$status = $module->getStatus();
+if ($status === ModuleStatus::Loaded) {
+    // Module is ready
+}
+```
+
+---
+
+## Module Lifecycle Flow
+
+```
+┌──────────┐    ┌─────────┐    ┌────────────┐    ┌────────────┐    ┌─────────┐    ┌────────┐
+│ Unloaded │───▶│ Pending │───▶│ Initialing │───▶│ Processing │───▶│ InQueue │───▶│ Loaded │
+└──────────┘    └────┬────┘    └─────┬──────┘    └─────┬──────┘    └─────────┘    └────────┘
+                     │               │                 │
+                     ▼               ▼                 ▼
+                ┌─────────┐    ┌─────────┐       ┌─────────┐
+                │ Failed  │    │ Failed  │       │ Failed  │
+                └─────────┘    └─────────┘       └─────────┘
+```
+
+> **Initialing** — `__onInit()` is called.  
+> **Processing** — routes and event listeners are registered.  
+> **Loaded** — module is ready to handle requests.
+
+## Common Mistakes
+
+| Problem | Cause | Fix |
+| --- | --- | --- |
+| Module not found | `module_code` in `module.php` doesn't match folder path | Align `module_code` to `vendor/module_name` exactly |
+| `__onInit` not called | Module status stuck at `Pending` | Ensure `module.php` returns a valid config array |
+| Route never matches | Module loaded after routing phase | Check module status — must reach `Loaded` before requests |
+| Shared module not visible | `autoload_shared` is `false` in `dist.php` | Set `'autoload_shared' => true` or list the module explicitly |
 
 [[Architecture|← PreviousArchitecture]]
 [[Routing|Next →Routing]]

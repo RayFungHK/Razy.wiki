@@ -129,11 +129,34 @@ php Razy.phar unlink www.example.com
 
 ### `rewrite`
 
-Rebuild `.htaccess` rewrite rules from the current sites configuration in `sites.inc.php`.
+Rebuild server routing configuration from the current sites configuration in `sites.inc.php`. Supports Apache `.htaccess` (default) and Caddy/FrankenPHP `Caddyfile` output.
 
 ```bash
-php Razy.phar rewrite
+# Usage
+php Razy.phar rewrite [--caddy] [--no-worker] [--document-root=PATH]
 ```
+
+| Option | Required | Description |
+| --- | --- | --- |
+| `--caddy` | No | Generate `Caddyfile` instead of `.htaccess` |
+| `--no-worker` | No | Disable FrankenPHP worker mode (Caddy only) |
+| `--document-root=PATH` | No | Set server document root (Caddy only, default: `/app/public`) |
+
+```bash
+# Rebuild Apache .htaccess (default)
+php Razy.phar rewrite
+
+# Generate Caddyfile with FrankenPHP worker mode
+php Razy.phar rewrite --caddy
+
+# Caddyfile in standard mode (no worker)
+php Razy.phar rewrite --caddy --no-worker
+
+# Caddyfile with custom document root
+php Razy.phar rewrite --caddy --document-root=/var/www/html
+```
+
+See [[Caddy-Worker-Mode|Caddy Worker Mode]] for details on the generated Caddyfile structure.
 
 ## Module Management
 
@@ -281,6 +304,73 @@ php Razy.phar validate main
 # Validate a specific module and generate missing files
 php Razy.phar validate main vendor/auth --generate
 ```
+
+### `scaffold`
+
+Generate a complete module skeleton from a single command. Creates `module.php`, `package.php`, main controller, and index route handler with optional API, template, and event examples.
+
+```bash
+# Usage
+php Razy.phar scaffold <module_code> [options]
+```
+
+| Argument / Option | Required | Description |
+| --- | --- | --- |
+| `<module_code>` | Yes | Module code in `vendor/name` format (e.g., `app/hello`) |
+| `-d <dist>` | No | Target distributor code (creates under `sites/<dist>/`) |
+| `-s` | No | Create as a shared module (under `shared/module/`) |
+| `-n <name>` | No | Module display name (default: derived from module_code) |
+| `-a <author>` | No | Author name (default: "Your Name") |
+| `-desc <text>` | No | Module description |
+| `-v <version>` | No | Module version (default: 1.0.0) |
+| `--with-api` | No | Include an API command example |
+| `--with-template` | No | Include a template view example |
+| `--with-event` | No | Include an event listener example |
+| `--full` | No | Generate all optional files (api + template + event) |
+
+```bash
+# Generate a minimal module in a distributor
+php Razy.phar scaffold app/hello -d mysite
+
+# Generate with all optional files
+php Razy.phar scaffold app/blog -d mysite --full
+
+# Generate a shared module with custom name
+php Razy.phar scaffold shared/auth -s -n "Auth Module"
+
+# Generate with template and API only
+php Razy.phar scaffold app/dashboard -d mysite --with-template --with-api
+```
+
+**Generated structure (minimal):**
+
+```
+app/hello/
++-- module.php                    # Module identity
++-- default/
+    +-- package.php                # Package configuration
+    +-- controller/
+        +-- hello.php              # Main controller (routes, APIs, events)
+        +-- hello.index.php        # Index route handler
+```
+
+**Generated structure (--full):**
+
+```
+app/hello/
++-- module.php
++-- default/
+    +-- package.php
+    +-- view/
+    |   +-- index.tpl              # Template file
+    +-- controller/
+        +-- hello.php
+        +-- hello.index.php
+        +-- api/
+            +-- hello.hello.php    # API command handler
+```
+
+> **Tip:** After scaffolding, test immediately with `php Razy.phar runapp <dist>` then type `run /hello/` in the interactive shell.
 
 ## Packaging & Publishing
 
@@ -464,13 +554,14 @@ php Razy.phar generate-llm-docs
 |  | `remove <fqdn>` | Remove site mapping |
 |  | `link <alias> <domain>` | Create domain alias |
 |  | `unlink <alias>` | Remove domain alias |
-|  | `rewrite` | Rebuild .htaccess rules |
+|  | `rewrite [--caddy] [--no-worker]` | Rebuild .htaccess or Caddyfile |
 | **Modules** | `install <repo> [path] [opts]` | Install module from GitHub |
 |  | `search <query>` | Search repositories |
 |  | `sync <dist>` | Sync modules from config |
 |  | `compose <dist>` | Install dependencies |
 |  | `inspect <dist>` | Inspect distributor |
 |  | `validate <dist> [module]` | Validate module files |
+|  | `scaffold <module_code> [opts]` | Generate module skeleton |
 | **Packaging** | `pack <module> <ver>` | Create .phar package |
 |  | `publish [path] [opts]` | Publish repository index |
 | **Runtime** | `run <host/path>` | Execute a route |

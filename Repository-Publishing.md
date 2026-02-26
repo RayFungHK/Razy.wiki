@@ -15,7 +15,7 @@ The publishing and installation workflow:
 
 The repository configuration file at the project root lists GitHub repositories to fetch modules from:
 
-```
+```php
 return [
     'https://github.com/owner/module-repo/' => 'main',
     'https://github.com/owner/another-repo/' => 'releases',
@@ -60,7 +60,7 @@ Each module entry includes its description, author, latest version, and a list o
 
 Credentials for pushing to a GitHub repository. **Do not commit this file** — add it to `.gitignore`:
 
-```
+```php
 return [
     'token' => 'ghp_xxx',    // GitHub Personal Access Token
     'repo' => 'owner/repo',  // Target repository
@@ -139,7 +139,7 @@ php Razy.phar sync <distributor> [--dry-run] [--yes] [-v]
 
 The sync command reads the distributor's `repository.inc.php` and installs all defined modules. The distributor-level repository config uses an extended format:
 
-```
+```php
 return [
     'repositories' => [
         'https://github.com/owner/repo/' => 'main',
@@ -157,6 +157,62 @@ return [
 | `modules` | Modules to install — either a version string or an array with `version` and `is_shared` |
 
 The `--dry-run` flag previews which modules would be installed without making changes. Use `--yes` to skip confirmation prompts.
+
+## Complete Publishing & Installation Example
+
+Here’s a full workflow from packing a module to installing it on another project:
+
+```bash
+# === On the publisher’s machine ===
+
+# 1. Pack the module
+php Razy.phar pack vendor/blog 1.2.0
+# → packages/vendor/blog/1.2.0.phar
+
+# 2. Configure publish credentials (packages/publish.inc.php)
+# See publish.inc.php section above
+
+# 3. Scan, generate index, and push to GitHub
+php Razy.phar publish --scan --push --branch=main
+
+# 4. Preview without pushing (dry run)
+php Razy.phar publish --scan --dry-run -v
+```
+
+```bash
+# === On the consumer’s machine ===
+
+# 1. Install a specific module version
+php Razy.phar install vendor/blog --version=1.2.0 --from-repo
+
+# 2. Install latest version from a private repo
+php Razy.phar install vendor/blog --latest --token=ghp_xxx
+
+# 3. Sync all modules defined in distributor config
+php Razy.phar sync mysite --yes
+
+# 4. Search for available modules
+php Razy.phar search blog --verbose --refresh
+```
+
+```php
+// Consumer’s repository.inc.php (project root)
+return [
+    'https://github.com/myorg/razy-modules/' => 'main',
+];
+
+// Consumer’s distributor-level repository.inc.php (sites/mysite/repository.inc.php)
+return [
+    'repositories' => [
+        'https://github.com/myorg/razy-modules/' => 'main',
+    ],
+    'modules' => [
+        'vendor/blog'     => ['version' => '>=1.0.0', 'is_shared' => false],
+        'vendor/auth'     => 'latest',
+        'vendor/database' => ['version' => '2.0.0', 'is_shared' => true],
+    ],
+];
+```
 
 [[Packaging-Distribution|← PreviousPackaging & Distribution]]
 [[Caddy-Worker-Mode|Next →Caddy Worker Mode]]
