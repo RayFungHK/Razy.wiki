@@ -35,13 +35,39 @@ $agent->addRoute([
 ]);
 ```
 
-> **?¹ï? Note:** **Closure files:** The `$path` maps to a PHP file in `controller/`. E.g. `'showUser'` ??`controller/{module_code}.showUser.php`.
+> **?ï¿½ï¿½? Note:** **Closure files:** The `$path` maps to a PHP file in `controller/`. E.g. `'showUser'` ??`controller/{module_code}.showUser.php`.
 
 ### `addLazyRoute(mixed $route, mixed $path = null): static`
 
 Register a lazily-resolved route. The handler file is only loaded when the route is actually matched.
+Supports **nested arrays** to define hierarchical routes where each level corresponds to a URL path segment and folder level. Use `@self` as a key to map the current directory level itself.
 
-> **?’¡ Tip:** **Use for:** Large modules with many routes where loading all handlers upfront would hurt startup performance.
+**HTTP method prefixes** (e.g. `POST`, `GET|POST`) can appear at any nesting level. A method on a parent key is inherited by all children unless overridden:
+
+```php
+// Flat registration
+$agent->addLazyRoute('GET /users', 'list');
+
+// Nested â€” all children inherit POST
+$agent->addLazyRoute(['POST api' => [
+    'fetch'  => 'fetch',   // POST api/fetch
+    'add'    => 'add',     // POST api/add
+]]);
+
+// Nested â€” per-leaf methods
+$agent->addLazyRoute(['api' => [
+    'fetch'       => 'fetch',   // Any method
+    'POST add'    => 'add',     // POST only
+    'POST delete' => 'delete',  // POST only
+]]);
+
+// Override inherited method
+$agent->addLazyRoute(['GET api' => [
+    'list'        => 'list',    // GET (inherited)
+    'POST create' => 'create',  // POST (overridden)
+]]);
+```
+> **?ï¿½ï¿½ Tip:** **Use for:** Large modules with many routes where loading all handlers upfront would hurt startup performance.
 
 ### `addShadowRoute(string $route, string $moduleCode, string $path = ''): static`
 
@@ -112,4 +138,4 @@ $agent->await('auth_module', function(ModuleInfo $authInfo) {
 Get the module's `ThreadManager` for spawning background processes. See [[Thread & ThreadManager|Thread-ThreadManager]].
 
 [[??PreviousController|Controller]]
-[[Next ?’Routing|Routing]]
+[[Next ?ï¿½Routing|Routing]]

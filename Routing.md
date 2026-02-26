@@ -56,6 +56,59 @@ $agent->addLazyRoute([
 ]);
 ```
 
+### With Nested Lazy Routes
+
+HTTP method prefixes can be applied at **any nesting level** of a nested route array. A method prefix on a parent key is **inherited** by all its children unless a child declares its own prefix.
+
+**Method on the parent key** â€” all children inherit `POST`:
+
+```php
+$agent->addLazyRoute(['POST api' => [
+    'fetch'  => 'fetch',   // POST api/fetch  â†’ ./api/fetch.php
+    'add'    => 'add',     // POST api/add    â†’ ./api/add.php
+    'delete' => 'delete',  // POST api/delete â†’ ./api/delete.php
+]]);
+```
+
+**Method on individual leaf keys** â€” only the prefixed leaves are restricted:
+
+```php
+$agent->addLazyRoute(['api' => [
+    'fetch'       => 'fetch',   // *    api/fetch  â†’ ./api/fetch.php
+    'POST add'    => 'add',     // POST api/add    â†’ ./api/add.php
+    'POST delete' => 'delete',  // POST api/delete â†’ ./api/delete.php
+]]);
+```
+
+**Override inherited method** â€” a child prefix takes precedence over the parent:
+
+```php
+$agent->addLazyRoute(['GET api' => [
+    'list'        => 'list',    // GET  api/list   â†’ ./api/list.php  (inherited)
+    'POST create' => 'create',  // POST api/create â†’ ./api/create.php (overridden)
+]]);
+```
+
+**Deep nesting** â€” the method propagates through all levels:
+
+```php
+$agent->addLazyRoute(['POST api' => [
+    'v1' => [
+        'create' => 'create',  // POST api/v1/create â†’ ./api/v1/create.php
+    ],
+]]);
+```
+
+**Multi-method prefix** â€” pipe-separated methods also work:
+
+```php
+$agent->addLazyRoute(['GET|POST form' => [
+    'submit' => 'submit',  // GET|POST form/submit â†’ ./form/submit.php
+]]);
+```
+
+> **ðŸ“ Note:** The method prefix is stripped from the key before building the file path, so the handler file location is always clean (no `POST` in the directory name).
+
 ### With Regex Routes
 
 ```php
@@ -92,7 +145,7 @@ $route = (new Route('handler'))
 $agent->addRoute('/users/(:d)', $route);
 ```
 
-> **? ï? Priority:** When both a method prefix and a `Route` object's `method()` are set, the Route object's method takes precedence (unless it is wildcard `*`).
+> **?ï¿½ï¿½? Priority:** When both a method prefix and a `Route` object's `method()` are set, the Route object's method takes precedence (unless it is wildcard `*`).
 
 ### How Matching Works
 
@@ -168,7 +221,7 @@ public function __onInit(Agent $agent): bool
 
 At dispatch time, the matched route's `routedInfo` includes `'is_shadow' => true`, and the target module's closure is executed instead of the registering module's.
 
-> **?’¡ Tip:** Shadow routes are ideal for delegating URL segments to specialized modules (e.g. admin panels, reporting dashboards) without URL redirects.
+> **?ï¿½ï¿½ Tip:** Shadow routes are ideal for delegating URL segments to specialized modules (e.g. admin panels, reporting dashboards) without URL redirects.
 
 ## Event System Integration
 
@@ -197,7 +250,7 @@ return function (mixed $eventData): void {
 };
 ```
 
-> **?¹ï? Note:** **See also:** The [[Event System|Event-System]] page covers event dispatching, listener priority, and the full event lifecycle.
+> **?ï¿½ï¿½? Note:** **See also:** The [[Event System|Event-System]] page covers event dispatching, listener priority, and the full event lifecycle.
 
 ## API Commands
 
@@ -235,7 +288,7 @@ $user = $this->api('user_module', 'getUser', 42);
 // Returns: ['id' => 42, 'name' => 'John Doe']
 ```
 
-> **?¹ï? Note:** **See also:** The [[Cross-Module API|Cross-Module-API]] page covers the full API command lifecycle, return values, and error handling.
+> **?ï¿½ï¿½? Note:** **See also:** The [[Cross-Module API|Cross-Module-API]] page covers the full API command lifecycle, return values, and error handling.
 
 ## Bridge Commands
 
@@ -264,7 +317,7 @@ return function (mixed ...$args): mixed {
 };
 ```
 
-> **?¹ï? Note:** **See also:** The [[Sites Configuration|Sites-Configuration]] page covers how to configure distributors and bridge settings between them.
+> **?ï¿½ï¿½? Note:** **See also:** The [[Sites Configuration|Sites-Configuration]] page covers how to configure distributors and bridge settings between them.
 
 ## Script Registration
 
@@ -307,4 +360,4 @@ CLI scripts are invoked through the Razy CLI tool. See [[CLI Commands|CLI-Comman
 | `addScript()` | CLI-only route registration | CLI only |
 
 [[??PreviousAgent|Agent]]
-[[Next ?’Event System|Event-System]]
+[[Next ?ï¿½Event System|Event-System]]
